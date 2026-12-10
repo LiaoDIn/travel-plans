@@ -1,0 +1,2735 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026/11 日本 東京自駕遊 橫濱 鎌倉 箱根 富士山</title>
+  <style>
+    :root { --bg: #0f131a; --card: #171d27; --border: #263042; --text: #eef2f8; --muted: #94a3b8; --accent: #38bdf8; --accent-soft: rgba(56,189,248,0.14); }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1540px; margin: 0 auto; padding: 20px 16px 64px; }
+    header.hero { background: linear-gradient(135deg, #162033, #131823); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 20px; }
+    header.hero h1 { margin: 0 0 10px; font-size: 1.65rem; }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+    .stat-box { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; font-size: 0.9rem; }
+    .stat-box strong { display: block; font-size: 1.15rem; color: var(--accent); }
+    .main-nav { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
+    .nav-btn { background: transparent; color: var(--muted); border: 1px solid transparent; padding: 8px 16px; border-radius: 10px; cursor: pointer; font-size: 0.95rem; white-space: nowrap; }
+    .nav-btn.active { background: var(--accent-soft); color: var(--accent); border-color: rgba(56,189,248,0.35); font-weight: 600; }
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+    .day-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 16px; }
+    .day-tab { background: var(--card); color: var(--muted); border: 1px solid var(--border); padding: 7px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; font-size: 0.9rem; }
+    .day-tab.active { background: var(--accent); color: #081018; border-color: var(--accent); font-weight: 700; }
+    .day-tab .badge { font-size: 0.75rem; opacity: 0.8; margin-left: 4px; }
+    .day-panel { display: none; flex-direction: column; gap: 14px; }
+    .day-panel.active { display: flex; }
+    .board-grid { display: flex; gap: 16px; overflow-x: auto; align-items: flex-start; padding-bottom: 12px; }
+    .board-col { width: 310px; flex: 0 0 310px; background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 16px; padding: 12px; }
+    .board-col-head { display: flex; justify-content: space-between; align-items: center; padding: 4px 6px 10px; margin-bottom: 10px; border-bottom: 1px solid var(--border); font-weight: 700; font-size: 0.95rem; }
+    .col-count { background: #263042; color: var(--muted); font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; }
+    .board-col-body { display: flex; flex-direction: column; gap: 12px; }
+    .img-grid.compact { grid-template-columns: 1fr; }
+    .card-img.compact { height: 145px; }
+    .detail-box { margin-top: 10px; background: rgba(56,189,248,0.06); border: 1px solid rgba(56,189,248,0.22); border-radius: 10px; padding: 8px 10px; font-size: 0.85rem; }
+    .detail-box summary { cursor: pointer; color: var(--accent); font-weight: 600; user-select: none; }
+    .detail-body { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.08); color: #dbe5f3; line-height: 1.65; word-break: break-word; }
+    .empty.small { padding: 20px; font-size: 0.85rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .card.backup { border-style: dashed; opacity: 0.9; }
+    .card-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; font-size: 0.78rem; }
+    .time-pill { background: #1e293b; color: #f8fafc; padding: 2px 8px; border-radius: 6px; font-weight: 600; }
+    .cat-pill { background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 6px; }
+    .area-pill { background: rgba(148,163,184,0.14); color: #cbd5e1; padding: 2px 8px; border-radius: 6px; }
+    .backup-pill { background: rgba(245,158,11,0.18); color: #fbbf24; padding: 2px 8px; border-radius: 6px; }
+    .card h3 { margin: 0 0 8px; font-size: 1.1rem; }
+    .notes { margin: 8px 0 0; color: #cbd5e1; font-size: 0.92rem; }
+    .img-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; }
+    .card-img { width: 100%; height: 130px; object-fit: cover; border-radius: 10px; cursor: zoom-in; border: 1px solid var(--border); }
+    .card-actions { display: flex; gap: 8px; margin-top: 12px; }
+    .btn-link { display: inline-block; background: var(--accent); color: #081018; padding: 6px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; }
+    .btn-link.secondary { background: #263042; color: var(--text); }
+    .exp-group { background: var(--card); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 16px; overflow: hidden; }
+    .exp-group-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 12px 16px; background: rgba(255,255,255,0.03); border-bottom: 1px solid var(--border); }
+    .exp-group-head h3 { margin: 0; font-size: 1rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th.num, td.num { text-align: right; white-space: nowrap; }
+    td.highlight { color: var(--accent); font-weight: 600; }
+    td.note-cell { color: var(--muted); max-width: 260px; font-size: 0.85rem; }
+    .chk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .chk-card, .info-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+    .chk-card h3, .info-card h3 { margin: 0 0 12px; font-size: 1rem; color: var(--accent); }
+    .chk-card ul, .ref-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+    .chk-card label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.92rem; }
+    .vjw-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.9rem; }
+    .copy-btn { background: #263042; color: var(--text); border: none; padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; }
+    .plain-note { white-space: pre-wrap; font-family: inherit; margin: 0; color: #cbd5e1; font-size: 0.9rem; }
+    .map-frame { width: 100%; height: 420px; border: 0; border-radius: 10px; }
+    .empty { text-align: center; color: var(--muted); padding: 36px; border: 1px dashed var(--border); border-radius: 14px; }
+    #lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 999; align-items: center; justify-content: center; padding: 20px; }
+    #lightbox.open { display: flex; }
+    #lightbox img { max-width: 95vw; max-height: 92vh; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <h1>2026/11 日本 東京自駕遊 橫濱 鎌倉 箱根 富士山</h1>
+      <div style="color: var(--muted); font-size: 0.92rem;">
+        共 5 天 ｜ 匯率基準：1 JPY = 0.2 TWD
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box">已確認總花費<strong>NT$ 84,085</strong></div>
+        <div class="stat-box">單人預估總花費<strong>NT$ 30,876</strong></div>
+        <div class="stat-box">行程節點數<strong>71 項</strong></div>
+      </div>
+    </header>
+
+    <nav class="main-nav">
+      <button class="nav-btn active" data-view="itinerary">每日行程</button>
+      <button class="nav-btn" data-view="expenses">費用分攤 (16)</button>
+      <button class="nav-btn" data-view="prep">打包清單與行前資料</button>
+    </nav>
+
+    <main>
+      <div class="view-section active" data-view-panel="itinerary">
+        <div class="day-tabs"><button class="day-tab active" data-day="ALL">全部 <span class="badge">71</span></button><button class="day-tab" data-day="Day01">Day01 <span class="badge">12</span></button><button class="day-tab" data-day="Day02">Day02 <span class="badge">11</span></button><button class="day-tab" data-day="Day03">Day03 <span class="badge">19</span></button><button class="day-tab" data-day="Day04">Day04 <span class="badge">20</span></button><button class="day-tab" data-day="Day05">Day05 <span class="badge">5</span></button><button class="day-tab" data-day="考慮中">考慮中 <span class="badge">4</span></button></div>
+        <section class="day-panel active" data-day-panel="ALL">
+    <div class="board-grid">
+      <div class="board-col">
+            <div class="board-col-head"><span>Day01</span><span class="col-count">12</span></div>
+            <div class="board-col-body">
+              
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            
+            <span class="cat-pill">交通</span>
+            
+            
+          </div>
+          <h3>重點備註</h3>
+        </div>
+        
+        
+        <details class="detail-box"><summary>查看詳細紀錄</summary><div class="detail-body">もしもし。TOCOO!で予約した、廖です。予約番号は TC260704002300 です。成田(Narita)空港(kūkō)にいます<br/><br/>## 即時地點直播<br/><a href="https://doitwell.app/CCTVs/world/日本・富士山/" target="_blank" rel="noopener">https://doitwell.app/CCTVs/world/日本・富士山/</a> (<a href="https://doitwell.app/CCTVs/world/%E6%97%A5%E6%9C%AC%E3%83%BB%E5%AF%8C%E5%A3%AB%E5%B1%B1/" target="_blank" rel="noopener">https://doitwell.app/CCTVs/world/%E6%97%A5%E6%9C%AC%E3%83%BB%E5%AF%8C%E5%A3%AB%E5%B1%B1/</a>)<br/><br/>## 航班編號<br/>【去程 | MM626】- Standard（QSD）<br/>├ 台北 (桃園)　第1航廈<br/>├ 2026/11/25 (三) 10:40<br/>｜ ↓<br/>├ 東京 (成田)　第1航廈<br/>└ 2026/11/25 (三) 14:55<br/>【回程 | MM623】- Standard（NSD）<br/>├ 東京 (成田)　第1航廈<br/>├ 2026/11/29 (日) 16:40<br/>｜ ↓<br/>├ 台北 (桃園)　第1航廈<br/>└ 2026/11/29 (日) 20:00<br/><br/>## 抵達成田機場後領取設備<br/>教學影片:<a href="https://youtu.be/UuLwZoq-2t8?t=683" target="_blank" rel="noopener">https://youtu.be/UuLwZoq-2t8?t=683</a><br/>打電話位置 日産レンタカー成田空港第１ビルカウンター店 (<a href="https://maps.app.goo.gl/Be1umRnYmGNB4JK97" target="_blank" rel="noopener">https://maps.app.goo.gl/Be1umRnYmGNB4JK97</a>)<br/>影片1 <a href="https://youtu.be/eHIz9lW82p8" target="_blank" rel="noopener">https://youtu.be/eHIz9lW82p8</a><br/>影片2 <a href="https://youtu.be/zutasp9fP7w" target="_blank" rel="noopener">https://youtu.be/zutasp9fP7w</a><br/>領ETC卡的位置 羅森 成田國際機場第壹航站樓Ｂ1 (<a href="https://maps.app.goo.gl/GzFczQFKhgjrv3AU6" target="_blank" rel="noopener">https://maps.app.goo.gl/GzFczQFKhgjrv3AU6</a>)<br/>高速公路 Pass 日本全國【已包含ETC卡租賃】+ 車用Wi-Fi器<br/>領取人姓名: LIAO YU SIANG<br/>領取地點: 成田國際機場第1航廈 - Nov 25, 2026 Wed 00:00<br/>營業時間: 【Lawson 成田國際機場第 1 航廈 B1 店】<br/>第 1 航廈 B1<br/>&lt;&lt;包裹領取用QR碼&gt;&gt;<br/><a href="https://pickup.lawson.jp/bcd/vw.php?JN=448487969543&amp;NN=1345205&amp;CP=017" target="_blank" rel="noopener">https://pickup.lawson.jp/bcd/vw.php?JN=448487969543&amp;NN=1345205&amp;CP=017</a><br/>信封記得保留，返還卡片要用到<br/><br/>### 取車時需要的文件<br/><a href="https://mail.google.com/mail/u/0/?ogbl#label/旅遊紀錄/FMfcgzQgMgMkrKVdzqlGxsZxpHCJgwJM" target="_blank" rel="noopener">https://mail.google.com/mail/u/0/?ogbl#label/旅遊紀錄/FMfcgzQgMgMkrKVdzqlGxsZxpHCJgwJM</a> (<a href="https://mail.google.com/mail/u/0/?ogbl=#label/%E6%97%85%E9%81%8A%E7%B4%80%E9%8C%84/FMfcgzQgMgMkrKVdzqlGxsZxpHCJgwJM" target="_blank" rel="noopener">https://mail.google.com/mail/u/0/?ogbl=#label/%E6%97%85%E9%81%8A%E7%B4%80%E9%8C%84/FMfcgzQgMgMkrKVdzqlGxsZxpHCJgwJM</a>)<br/>・國際駕駛執照（部份國家需日文翻譯本）正本<br/>・母國駕照正本<br/>・護照正本<br/>・信用卡(已信用卡預先付款了的話則不需要)<br/>・ToCoo! 預約成立郵件<br/><br/>## 加油教學<br/><a href="https://youtu.be/rmnTXLU6Ga0?t=645" target="_blank" rel="noopener">https://youtu.be/rmnTXLU6Ga0?t=645</a><br/><a href="https://youtu.be/7n4IoE9kV60?t=738" target="_blank" rel="noopener">https://youtu.be/7n4IoE9kV60?t=738</a><br/><br/>## 購買成田特快<br/>從 SHIBUYA 到 NARITA AIRPORT TERMINAL1<br/>回程班機時間16:40<br/>預計要在14:40前回到機場<br/>如果還要退稅的話建議可以更早點回來<br/>11/29 出發時間<br/>10:44 &gt; 11:57<br/>11:14 &gt; 12:31<br/>11:44 &gt; 12:58<br/>12:14 &gt; 13:26<br/><a href="https://www.youtube.com/shorts/WVJ53TKgeso" target="_blank" rel="noopener">https://www.youtube.com/shorts/WVJ53TKgeso</a><br/><a href="https://www.youtube.com/shorts/FI3EiuadlVY" target="_blank" rel="noopener">https://www.youtube.com/shorts/FI3EiuadlVY</a><br/><br/>## 退稅教學<br/><a href="https://youtu.be/AiAzC2_2tLE" target="_blank" rel="noopener">https://youtu.be/AiAzC2_2tLE</a></div></details>
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">10:40 ~14:55</span>
+            <span class="cat-pill">交通</span>
+            <span class="area-pill">千葉縣</span>
+            
+          </div>
+          <h3>【抵達】成田機場</h3>
+        </div>
+        
+        <p class="notes">├ 台北 (桃園)　第1航廈<br/>├ 2026/11/25 (三) 10:40<br/>｜ ↓<br/>├ 東京 (成田)　第1航廈<br/>└ 2026/11/25 (三) 14:55</p>
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">14:55 ~17:00</span>
+            <span class="cat-pill">交通</span>
+            <span class="area-pill">千葉縣</span>
+            
+          </div>
+          <h3>【交通】入境+機場租車 Nissan Car Rental</h3>
+        </div>
+        
+        <p class="notes">入境+行李+租車<br/>透過ToCoo!預約<br/>先抓2個小時</p>
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">17:00 ~ 19:00</span>
+            <span class="cat-pill">交通</span>
+            <span class="area-pill">移動中</span>
+            
+          </div>
+          <h3>開車 前往 橫濱地標大廈</h3>
+        </div>
+        
+        <p class="notes">在抓2小時<br/>停車場1:横浜ランドマーク地下駐車場<br/>停車場2:クイーンズスクエア横浜 地下駐車場 さくら通り側入口</p>
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">19:00 ~ 20:00</span>
+            <span class="cat-pill">覓食</span>
+            <span class="area-pill">神奈川縣</span>
+            
+          </div>
+          <h3>【美食】AFURI 橫濱地標廣場</h3>
+        </div>
+        <div class="img-grid compact"><img src="./assets/img_5058248aec02.jpg" alt="【美食】AFURI 橫濱地標廣場" class="card-img compact" onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">六本木排隊的拉麵名店<br/>主打清爽的柚子鹽拉麵</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=12897582313893747685" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://youtu.be/ysDizW2aF4A?t=176" target="_blank" rel="noopener">參考資料</a></div>
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">19:00 ~ 20:00</span>
+            <span class="cat-pill">覓食</span>
+            <span class="area-pill">神奈川縣</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>【美食】SHAKE SHACK 港未來店</h3>
+        </div>
+        <div class="img-grid compact"><img src="./assets/img_f500c7ccd8d5.jpg" alt="【美食】SHAKE SHACK 港未來店" class="card-img compact" onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">紐約有名的美式漢堡<br/>在東京也有不少分店，但都要排隊<br/>這邊好像人比較少</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=10004402267350698737" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://youtu.be/ysDizW2aF4A?t=336" target="_blank" rel="noopener">參考資料</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">20:00 ~ 21:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">神奈川縣</span>
+            
+          </div>
+          <h3>【景點】橫濱地標大廈</h3>
+        </div>
+        <div class="img-grid compact"><img src="./assets/img_b61b531c5e73.jpg" alt="【景點】橫濱地標大廈" class="card-img compact" onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">吃飽後可以來這邊看夜景+逛街<br/>不過根據時間決定要不要先check in</p>
+        <details class="detail-box"><summary>查看詳細紀錄</summary><div class="detail-body">橫濱地標塔<br/>是橫濱最具代表性的摩天大樓與綜合商業設施<br/>為橫濱都市景觀的重要象徵</div></details>
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=3918675977910405319" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">21:00 ~ 22:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">神奈川縣</span>
+            
+          </div>
+          <h3>【景點】YOKOHAMA AIR CABIN Sakuragicho Station 空中纜車</h3>
+        </div>
+        <div class="img-grid compact"><img src="./assets/img_130d1fba8234.png" alt="【景點】YOKOHAMA AIR CABIN Sakuragicho Station 空中纜車" class="card-img compact" onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">(可選) 可以搭到對面去走走逛逛<br/>纜車最後營業時間是22:00<br/>在那之前搭回來就好<br/>或是也可以走路來回，畢竟不遠</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=9225832996649389793" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">21:00 ~ 22:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">神奈川縣</span>
+            
+          </div>
+          <h3>【景點】橫濱紅磚倉庫</h3>
+        </div>
+        <div class="img-grid compact"><img src="./assets/img_a24f5c1aeb27.webp" alt="【景點】橫濱紅磚倉庫" class="card-img compact" onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">(可選) 如果有來的話</p>
+        <details class="detail-box"><summary>查看詳細紀錄</summary><div class="detail-body">橫濱紅磚倉庫（横浜赤レンガ倉庫，Yokohama Red Brick Warehouse）是位於日本神奈川縣橫濱市中區新港地區的歷史建築群，現為結合商業、餐飲與文化活動的地標性複合設施。它象徵了橫濱自明治時期以來的現代化歷程與港灣城市風貌，亦是觀光與地方文化的重要據點。</div></details>
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=338496384588480150" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">21:00 ~ 22:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">神奈川縣</span>
+            
+          </div>
+          <h3>【景點】摩天輪 COSMOCLOCK 21</h3>
+        </div>
+        <div class="img-grid compact"><img src="./assets/img_b78b0c65366a.jpg" alt="【景點】摩天輪 COSMOCLOCK 21" class="card-img compact" onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">(可選) 如果有來的話</p>
+        <details class="detail-box"><summary>查看詳細紀錄</summary><div class="detail-body">橫濱紅磚倉庫（横浜赤レンガ倉庫，Yokohama Red Brick Warehouse）是位於日本神奈川縣橫濱市中區新港地區的歷史建築群，現為結合商業、餐飲與文化活動的地標性複合設施。它象徵了橫濱自明治時期以來的現代化歷程與港灣城市風貌，亦是觀光與地方文化的重要據點。</div></details>
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=17344898812111166866" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">神奈川縣</span>
+            
+          </div>
+          <h3>【住宿】橫濱伊勢佐木町伊瑪樂酒店</h3>
+        </div>
+        
+        <p class="notes">入住時間 14:00-23:00</p>
+        <details class="detail-box"><summary>查看詳細紀錄</summary><div class="detail-body">停車場1 三井のリパーク 横浜永楽町２丁目第２ 駐車場 (<a href="https://maps.app.goo.gl/oVwL7F4fwEG9eYFs8" target="_blank" rel="noopener">https://maps.app.goo.gl/oVwL7F4fwEG9eYFs8</a>)<br/>停車場2 三井のリパーク 横浜永楽町２丁目 駐車場 (<a href="https://maps.app.goo.gl/52Kx6kBqQcjV6zHB9" target="_blank" rel="noopener">https://maps.app.goo.gl/52Kx6kBqQcjV6zHB9</a>)<br/>停車場2 三井のリパーク 横浜永楽町２丁目第３ 駐車場 (<a href="https://maps.app.goo.gl/v5aPe4gKdtGz7wtXA" target="_blank" rel="noopener">https://maps.app.goo.gl/v5aPe4gKdtGz7wtXA</a>)</div></details>
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">神奈川縣</span>
+            
+          </div>
+          <h3>【宵夜】未定</h3>
+        </div>
+        
+        
+        
+        
+      </article>
+    
+            </div>
+          </div><div class="board-col">
+            <div class="board-col-head"><span>Day02</span><span class="col-count">11</span></div>
+            <div class="board-col-body">
+              
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">09:00 ~ 10:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">神奈川縣</span>
+            
+          </div>
+          <h3>【早餐】未定</h3>
+        </div>
+        
+        
+        <details class="detail-box"><summary>查看詳細紀錄</summary><div class="detail-body">珈琲館 伊勢佐木町店 <br/>tabelog 3.09<br/><a href="https://maps.app.goo.gl/USJ3RbEjiZWSsfc29" target="_blank" rel="noopener">https://maps.app.goo.gl/USJ3RbEjiZWSsfc29</a><br/>在飯店旁邊，走路就能到<br/>客美多咖啡 大和ROYNET飯店橫濱關內店 <br/>tabelog 3.12<br/><a href="https://maps.app.goo.gl/gshwmJeyMD5dzmSt8" target="_blank" rel="noopener">https://maps.app.goo.gl/gshwmJeyMD5dzmSt8</a><br/>離飯店不遠，退房後可以開車去<br/>お食事処 一番 真金町店 <br/>tabelog 3.49<br/><a href="https://maps.app.goo.gl/oQJ3p88874TPwqyA7" target="_blank" rel="noopener">https://maps.app.goo.gl/oQJ3p88874TPwqyA7</a><br/>在飯店旁邊，走路就能到，就怕早餐吃這個太重口味<br/>bills 橫濱紅磚倉庫 <br/>tabelog 3.55<br/><a href="https://maps.app.goo.gl/CFP6Ds3HaXfuUZV7A" target="_blank" rel="noopener">https://maps.app.goo.gl/CFP6Ds3HaXfuUZV7A</a><br/>享受海景早午餐再上高速公路的安排，紅磚倉庫旁就有大型平面停車場</div></details>
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">10:00 ~ 11:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            
+          </div>
+          <h3>開車 前往 江之島</h3>
+        </div>
+        
+        <p class="notes">抓1小時<br/>停車場1:江の島なぎさ駐車場<br/>停車場2:藤沢市観光協会 江の島駐車場</p>
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">11:00 ~ 13:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">神奈川縣</span>
+            
+          </div>
+          <h3>【景點】江之島</h3>
+        </div>
+        
+        <p class="notes">這邊周邊很多可以選的景點<br/>可以在這邊走走+吃午餐</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=359823462250470124" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">11:00 ~ 13:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">神奈川縣</span>
+            
+          </div>
+          <h3>【景點】江島神社 三神社 邊津宮 中津宮 奧津宮</h3>
+        </div>
+        <div class="img-grid compact"><img src="./assets/img_df4cca6a27fc.webp" alt="【景點】江島神社 三神社 邊津宮 中津宮 奧津宮" class="card-img compact" onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">江之島如果早點結束<br/>也可以早點去箱根纜車</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.app.goo.gl/CWXntx2mYcanWRgY7" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">11:00 ~ 13:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">神奈川縣</span>
+            
+          </div>
+          <h3>【景點】江之島海蠟燭展望燈塔</h3>
+        </div>
+        <div class="img-grid compact"><img src="./assets/img_9bf1629a2c6e.jpg" alt="【景點】江之島海蠟燭展望燈塔" class="card-img compact" onclick="openLightbox(this.src)" loading="lazy" /></div>
+        
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.app.goo.gl/4d5NqXozngkh8RKQ8" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">11:00 ~ 13:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">神奈川縣</span>
+            
+          </div>
+          <h3>【午餐】未定</h3>
+        </div>
+        
+        
+        <details class="detail-box"><summary>查看詳細紀錄</summary><div class="detail-body">海鮮丼 とびっちょ 本店 <br/>tabelog 3.49<br/><a href="https://maps.app.goo.gl/7nnVyoQnk5AmScqMA" target="_blank" rel="noopener">https://maps.app.goo.gl/7nnVyoQnk5AmScqMA</a><br/>這個好像是純海鮮<br/>江之島亭 <br/>tabelog 3.49<br/><a href="https://maps.app.goo.gl/1b6Fk1MoYVrRtrmx5" target="_blank" rel="noopener">https://maps.app.goo.gl/1b6Fk1MoYVrRtrmx5</a><br/>這個應該有豬肉丼的樣子<br/>魚見亭 <br/>tabelog 3.49<br/><a href="https://maps.app.goo.gl/5tKEGhXf1W4HvK8b6" target="_blank" rel="noopener">https://maps.app.goo.gl/5tKEGhXf1W4HvK8b6</a><br/>在山上，風景應該不錯，也有非海鮮類食物的樣子<br/>紀伊国屋食堂 <br/>tabelog 3.46<br/><a href="https://maps.app.goo.gl/ou8k5ahRwhRJmreP6" target="_blank" rel="noopener">https://maps.app.goo.gl/ou8k5ahRwhRJmreP6</a><br/>由當地老牌旅館經營，位置就在過橋後的片瀨海岸區</div></details>
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">13:00 ~ 14:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            
+          </div>
+          <h3>開車 前往 早雲山站 (箱根纜車)</h3>
+        </div>
+        
+        <p class="notes">抓1小時半<br/>停車場1:タイムズ箱根ロープウェイ早雲山駅第１<br/>停車場2:タイムズ箱根ロープウェイ早雲山駅第２</p>
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">14:30 ~ 16:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">神奈川縣</span>
+            
+          </div>
+          <h3>【纜車】早雲山站 (箱根纜車)</h3>
+        </div>
+        <div class="img-grid compact"><img src="./assets/img_0552d9d80e5b.webp" alt="【纜車】早雲山站 (箱根纜車)" class="card-img compact" onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">只搭兩站的話，來回是30分鐘<br/>早雲山站 &gt; 大湧谷站<br/>末班車是16:45</p>
+        <details class="detail-box"><summary>查看詳細紀錄</summary><div class="detail-body"><a href="https://gototravel.tw/hakone-ropeaway" target="_blank" rel="noopener">https://gototravel.tw/hakone-ropeaway</a><br/><a href="https://www.hakonenavi.jp/hakone-ropeway/" target="_blank" rel="noopener">https://www.hakonenavi.jp/hakone-ropeway/</a><br/>來搭纜車看景<br/>可以視天氣決定要不要來<br/>單趟30分鐘，來回1小時<br/>早雲山站 &gt; 大湧谷站 &gt; 姥子站 &gt; 桃園台站<br/>如果沒有要搭海賊船，可以在 早雲山站 &gt; 大湧谷站 來回即可<br/>兩站來回只要30分鐘</div></details>
+        <div class="card-actions"><a class="btn-link" href="https://maps.app.goo.gl/vXH68pZxNNoWEsN4A" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://gototravel.tw/hakone-ropeaway" target="_blank" rel="noopener">參考資料</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">17:00 ~ 18:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">神奈川縣</span>
+            
+          </div>
+          <h3>【晚餐】炸豆腐排老店 田むら銀かつ亭 (可選)</h3>
+        </div>
+        
+        <p class="notes">炸豆腐炸豬排看起來很讚<br/>可以看要不要在這裡吃晚餐</p>
+        <details class="detail-box"><summary>查看詳細紀錄</summary><div class="detail-body">炸豆腐排老店  田むら銀かつ亭 tabelog 3.49<br/><a href="https://maps.app.goo.gl/4WZCELnkqmMYzgcX8" target="_blank" rel="noopener">https://maps.app.goo.gl/4WZCELnkqmMYzgcX8</a><br/>排隊名店<br/>GORA BREWERY PUBLIC HOUSE tabelog 3.46<br/><a href="https://maps.app.goo.gl/zfmoW3n2UvkKcdL57" target="_blank" rel="noopener">https://maps.app.goo.gl/zfmoW3n2UvkKcdL57</a><br/>飯店附近 義式餐廳 開到21:00<br/>喜之助 tabelog 3.44<br/><a href="https://maps.app.goo.gl/bhF7NVMqzXpNS3xG6" target="_blank" rel="noopener">https://maps.app.goo.gl/bhF7NVMqzXpNS3xG6</a><br/>飯店附近 招牌炭火烤雞肉串、烤豬肉定食與日式炸物，開到20:30</div></details>
+        <div class="card-actions"><a class="btn-link" href="https://maps.app.goo.gl/MrY82rgW1oJvs5Tu9" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://youtu.be/PHmDh3-GtQY?t=282" target="_blank" rel="noopener">參考資料</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">18:00 ~ 18:40</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            
+          </div>
+          <h3>開車 前往 南風莊酒店</h3>
+        </div>
+        
+        <p class="notes">抓從纜車出發 要40分鐘<br/>最晚18點出發，在在入住時間內抵達</p>
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">18:40 ~ 隨意</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">神奈川縣</span>
+            
+          </div>
+          <h3>【住宿】南風莊酒店 (南普蘇酒店)</h3>
+        </div>
+        
+        <p class="notes">入住時間 15:00~19:00 (不吃晚餐23:00前)<br/>室外溫泉浴池<br/>開放時間為15:00 - 01:00 和 05:30 - 10:30</p>
+        <details class="detail-box"><summary>查看詳細紀錄</summary><div class="detail-body">包含晚餐的客人請於晚上7:30前抵達（晚餐最後供應時間）<br/>不包含晚餐的客人請於晚上11:00前抵達。</div></details>
+        
+      </article>
+    
+            </div>
+          </div><div class="board-col">
+            <div class="board-col-head"><span>Day03</span><span class="col-count">19</span></div>
+            <div class="board-col-body">
+              
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">08:00 ~ 09:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">神奈川縣</span>
+            
+          </div>
+          <h3>【早餐】未定</h3>
+        </div>
+        
+        <p class="notes">可以找小田原市裡面的餐廳</p>
+        <details class="detail-box"><summary>查看詳細紀錄</summary><div class="detail-body">燉肉麵包 渡邊麵包<br/>tabelog 3.65<br/><a href="https://maps.app.goo.gl/dsnHXxQG2KHGTf9UA" target="_blank" rel="noopener">https://maps.app.goo.gl/dsnHXxQG2KHGTf9UA</a><br/>溫泉燉牛肉麵包，好像很讚<br/>むさしの森珈琲 小田原店<br/>tabelog 3.07<br/><a href="https://maps.app.goo.gl/jnH13FpVrc7pHMHW6" target="_blank" rel="noopener">https://maps.app.goo.gl/jnH13FpVrc7pHMHW6</a><br/>吃完可直接上高速公路往御殿場與山中湖<br/>客美多咖啡 御殿場店<br/>tabelog 3.06<br/><a href="https://maps.app.goo.gl/MgEtFDkV4jH6V7t27" target="_blank" rel="noopener">https://maps.app.goo.gl/MgEtFDkV4jH6V7t27</a><br/>這間動線最順且不走回頭路</div></details>
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">09:00 ~ 10:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            
+          </div>
+          <h3>開車 前往 明神山 Panorama 台</h3>
+        </div>
+        
+        <p class="notes">抓1小時半</p>
+        
+        
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">10:30 ~ 11:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>【景點】明神山 Panorama 台</h3>
+        </div>
+        <div class="img-grid compact"><img src="./assets/img_b2da294a6669.jpg" alt="【景點】明神山 Panorama 台" class="card-img compact" onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">簡單拍照的路，拍個照就能走了<br/>旁邊就有停車場</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=8576195523640194789" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://www.threads.com/@aididigo/post/DbKsNGKiSet" target="_blank" rel="noopener">參考資料</a></div>
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">11:00 ~ 11:10</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>開車 前往 山中湖交流廣場Kirara</h3>
+        </div>
+        
+        <p class="notes">抓10分鐘<br/>停車場:Parking lot</p>
+        
+        
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">11:10 ~ 11:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>【景點】山中湖交流廣場Kirara</h3>
+        </div>
+        <div class="img-grid compact"><img src="./assets/img_7173e0ecdb5f.jpg" alt="【景點】山中湖交流廣場Kirara" class="card-img compact" onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">一個拍照的小公園</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=633137610743814398" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://www.threads.com/@aididigo/post/DbKsNGKiSet" target="_blank" rel="noopener">參考資料</a></div>
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">12:00 ~ 12:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>開車 前往 北口本宮富士淺間神社</h3>
+        </div>
+        
+        <p class="notes">抓30分鐘<br/>停車場:北口本宮冨士浅間神社 駐車場</p>
+        
+        
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">12:00 ~ 12:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>開車 前往 新倉山淺間公園</h3>
+        </div>
+        
+        <p class="notes">抓30分鐘<br/>停車場1:新倉山 入り口駐車場<br/>周邊好像也很多民房可以當停車場(要付費)</p>
+        
+        
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">12:30 ~ 13:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>【景點】(1) 北口本宮富士淺間神社</h3>
+        </div>
+        <div class="img-grid compact"><img src="./assets/img_f82fe59fa125.webp" alt="【景點】(1) 北口本宮富士淺間神社" class="card-img compact" onclick="openLightbox(this.src)" loading="lazy" /></div>
+        
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=3827357306305158654" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://www.threads.com/@aididigo/post/DbKsNGKiSet" target="_blank" rel="noopener">參考資料</a></div>
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">12:30 ~ 13:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>【景點】(2) 新倉山淺間公園</h3>
+        </div>
+        <div class="img-grid compact"><img src="./assets/img_fdddefb66c5c.webp" alt="【景點】(2) 新倉山淺間公園" class="card-img compact" onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">(1)(2) 二擇一，看要去(1)人少的，還是去(2)看富士山與塔，只是好像人真的爆多<br/>可以看到五重塔 吉田市景 富士山 同框<br/>神社+美景，但要爬樓梯</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.app.goo.gl/YftYw8LiTGep5UeFA" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://youtu.be/FJ83KwZUBMk?t=70" target="_blank" rel="noopener">參考資料</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">13:30 ~ 14:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            
+          </div>
+          <h3>【午餐】未定</h3>
+        </div>
+        
+        
+        <details class="detail-box"><summary>查看詳細紀錄</summary><div class="detail-body">餺飥藏 步成 河口湖店<br/>tabelog 3.49<br/><a href="https://maps.app.goo.gl/Bq6xASvWB9zdsKTe9" target="_blank" rel="noopener">https://maps.app.goo.gl/Bq6xASvWB9zdsKTe9</a><br/>店內空間寬敞、天氣好時可直接望見富士山，是當地人氣極高的排隊名店<br/>ほうとう不動 東恋路店<br/>tabelog 3.49<br/><a href="https://maps.app.goo.gl/ZwgKPReQX5vFnDGV7" target="_blank" rel="noopener">https://maps.app.goo.gl/ZwgKPReQX5vFnDGV7</a><br/>造型如白色雲朵的知名地標餐廳<br/>冨士天ぷら いだ天 河口湖本店<br/>tabelog 3.29<br/><a href="https://maps.app.goo.gl/74NEPT8FvqfpEgJk6" target="_blank" rel="noopener">https://maps.app.goo.gl/74NEPT8FvqfpEgJk6</a><br/>招牌大蝦與海鮮天婦羅外，也提供雞肉天婦羅、季節野菜天婦羅丼飯以及在地的吉田烏龍麵<br/>うどんほうとう天野<br/>tabelog 3.29<br/><a href="https://maps.app.goo.gl/iHqvPMTuB66vDPsL6" target="_blank" rel="noopener">https://maps.app.goo.gl/iHqvPMTuB66vDPsL6</a><br/>可以同時吃得到「吉田烏龍麵」與「餺飥」</div></details>
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">14:30 ~ 14:50</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            
+          </div>
+          <h3>開車 前往 河口湖 富士山纜車</h3>
+        </div>
+        
+        <p class="notes">約20分鐘<br/>停車場1:県営 船津浜無料駐車場<br/>停車場2:船津浜平浜駐車場</p>
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">14:50 ~ 17:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            
+          </div>
+          <h3>【景點】河口湖天上山公園</h3>
+        </div>
+        <div class="img-grid compact"><img src="./assets/img_bf5568dee3db.jpg" alt="【景點】河口湖天上山公園" class="card-img compact" onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">抓1小時半<br/>排隊纜車上下，走走拍照</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=18411347041651092919" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">14:50 ~ 17:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>【纜車】河口湖 富士山纜車</h3>
+        </div>
+        <div class="img-grid compact"><img src="./assets/img_9c28fc82b342.jpg" alt="【纜車】河口湖 富士山纜車" class="card-img compact" onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">抓1小時半<br/>排隊纜車上下，走走拍照</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=18411347041651092919" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">19:00 ~19:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            
+          </div>
+          <h3>【住宿】松傑山酒店 (精進マウントホテル)</h3>
+        </div>
+        
+        <p class="notes">入住時間 15:00-20:00<br/>最好抓19:30抵達<br/></p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=4699896832611963442" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            
+          </div>
+          <h3>開車 前往 富士山遙拜所</h3>
+        </div>
+        
+        
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            
+          </div>
+          <h3>【景點】河口湖楓葉迴廊 (備案)</h3>
+        </div>
+        <div class="img-grid compact"><img src="./assets/img_5395025c5a1b.webp" alt="【景點】河口湖楓葉迴廊 (備案)" class="card-img compact" onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">如果天氣不好看不到富士山<br/>最後不去富士山遙拜所的話<br/>可以考慮來這邊<br/>或是先入住旅館，再開車回來這邊走走</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=1915856053424014205" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            
+          </div>
+          <h3>開車 前往 松傑山酒店</h3>
+        </div>
+        
+        <p class="notes">抓30分鐘</p>
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            
+          </div>
+          <h3>【晚餐】未定</h3>
+        </div>
+        
+        
+        <details class="detail-box"><summary>查看詳細紀錄</summary><div class="detail-body">55steak<br/>tabelog 3.46<br/><a href="https://maps.app.goo.gl/j6JPwUuUpqAajRPm7" target="_blank" rel="noopener">https://maps.app.goo.gl/j6JPwUuUpqAajRPm7</a><br/>當地評價相當高的熟成牛排與日式漢堡排專賣店<br/>Moose Hills Burger<br/>tabelog 3.55<br/><a href="https://maps.app.goo.gl/xAAw9MQUu4JYT4Fm6" target="_blank" rel="noopener">https://maps.app.goo.gl/xAAw9MQUu4JYT4Fm6</a><br/>木屋風格的人氣手工漢堡店，推薦酪梨起司堡、松露蘑菇起司堡，也有美式炸雞可點<br/>焼肉ひまわり亭<br/>tabelog 3.45<br/><a href="https://maps.app.goo.gl/kVmQ8MGmokTUstn38" target="_blank" rel="noopener">https://maps.app.goo.gl/kVmQ8MGmokTUstn38</a><br/>燒肉，主打高品質和牛燒肉、厚切牛舌、牛小排<br/>炭火焼き＆富士山溶岩焼き 達磨ミート<br/>tabelog 3.09<br/><a href="https://maps.app.goo.gl/ChRd4aHvHPDxg6MQA" target="_blank" rel="noopener">https://maps.app.goo.gl/ChRd4aHvHPDxg6MQA</a><br/>燒肉，特色是使用富士山熔岩石板進行炭火燒烤</div></details>
+        
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>【景點】富士山遙拜所 (河口淺間神社遙拜所)</h3>
+        </div>
+        <div class="img-grid compact"><img src="./assets/img_84115d78caa7.jpg" alt="【景點】富士山遙拜所 (河口淺間神社遙拜所)" class="card-img compact" onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">天空中的鳥居<br/>河口淺間神社遙拜所即時影像：<br/>ttps://live.fujigoko.tv/?n=38<br/>如果來不及，可能就不去了<br/>這邊跟富士山纜車 大概只能擇一</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=12497809727370112236" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://youtu.be/Zyrl5WhjjrE?t=717" target="_blank" rel="noopener">參考資料</a></div>
+      </article>
+    
+            </div>
+          </div><div class="board-col">
+            <div class="board-col-head"><span>Day04</span><span class="col-count">20</span></div>
+            <div class="board-col-body">
+              
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">09:00 ~ 10:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            
+          </div>
+          <h3>【早餐】未定</h3>
+        </div>
+        
+        <p class="notes">飯店周邊能吃的就三間餐廳<br/>但最早都是10點開<br/>目前最好的方法應該是前一天晚上在便利商店買好早餐</p>
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">10:00 ~ 10:15</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            
+          </div>
+          <h3>開車 前往 西湖 療癒之里 根場</h3>
+        </div>
+        
+        <p class="notes">約15分鐘<br/>停車場1:西湖根場浜駐車場<br/>停車場2:いやしの里根場登山者駐車場</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=16397440285013634023" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">10:15 ~ 11:15</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>【景點】西湖 療癒之里 根場</h3>
+        </div>
+        <div class="img-grid compact"><img src="./assets/img_69f0c5eb7740.webp" alt="【景點】西湖 療癒之里 根場" class="card-img compact" onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">合掌屋聚落 + 湖景 + 富士山<br/>氛圍寧靜，人少好拍照</p>
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">11:15 ~ 11:20</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            
+          </div>
+          <h3>開車 前往 西湖</h3>
+        </div>
+        
+        <p class="notes">約5分鐘<br/>停車場:西湖駐車場</p>
+        
+        
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">11:20 ~ 11:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>【景點】西湖</h3>
+        </div>
+        <div class="img-grid compact"><img src="./assets/img_c39ac4b03a80.jpg" alt="【景點】西湖" class="card-img compact" onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">路過可以拍個照<br/>停車場看起來就是路邊停車</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=3965890516147199940" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">11:30 ~ 11:45</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            
+          </div>
+          <h3>開車 前往 大石公園</h3>
+        </div>
+        
+        <p class="notes">約15分鐘<br/>停車場:大石公園駐車場 無料</p>
+        
+        
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">11:45 ~ 12:15</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>【景點】大石公園</h3>
+        </div>
+        <div class="img-grid compact"><img src="./assets/img_7d11be04d406.jpg" alt="【景點】大石公園" class="card-img compact" onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">天氣好的話富士山好像挺美的</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=11686369390762469636" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://youtu.be/ZDWqLiFv-n8?t=457" target="_blank" rel="noopener">參考資料</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">12:15 ~ 13:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            
+          </div>
+          <h3>開車 前往 談合坂服務區 (上行）</h3>
+        </div>
+        
+        <p class="notes">約45分鐘</p>
+        
+        
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">13:00 ~ 13:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>【休息站】談合坂服務區 (上行）</h3>
+        </div>
+        
+        <p class="notes">休息一下</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=7605333912133672490" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">13:30 ~ 14:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            
+          </div>
+          <h3>開車 前往 還車+加油</h3>
+        </div>
+        
+        <p class="notes">約1小時<br/>加油站:ENEOS Takagichō Service Station</p>
+        
+        
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">16:00 ~ 16:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">澀谷區</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>【還車】Nissan Rent-a-car 澀谷</h3>
+        </div>
+        
+        <p class="notes">預計在16:00之前還車</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.app.goo.gl/RthrMskbCh8VVaoj6" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">16:30 ~ 17:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            
+          </div>
+          <h3>走路或叫車 前往 airbnb 放置行李</h3>
+        </div>
+        
+        
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">19:20 ~ </span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            
+          </div>
+          <h3>JR+走路 前往 澀谷SKY</h3>
+        </div>
+        
+        <p class="notes">票買到19:20的</p>
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">22:00 ~ 結束</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">澀谷區</span>
+            
+          </div>
+          <h3>【表演】Rokusan Angel (Burlesque Tokyo)</h3>
+        </div>
+        <div class="img-grid compact"><img src="./assets/img_7d8a7ff5b7af.png" alt="【表演】Rokusan Angel (Burlesque Tokyo)" class="card-img compact" onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">63ANGLE 三個時段 18、20、22<br/>這次預約11/28 22:00場次</p>
+        
+        <div class="card-actions"><a class="btn-link secondary" href="https://youtu.be/1eyDsUxof8o" target="_blank" rel="noopener">參考資料</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">澀谷區</span>
+            
+          </div>
+          <h3>【住宿】日本東京都澀谷的房間 (Airbnb)</h3>
+        </div>
+        
+        
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">澀谷區</span>
+            
+          </div>
+          <h3>【宵夜】未定</h3>
+        </div>
+        
+        
+        <details class="detail-box"><summary>查看詳細紀錄</summary><div class="detail-body">麺匠 竹虎 六本木店<br/><a href="https://maps.app.goo.gl/QtsDBkB8x4NdCJ9m7" target="_blank" rel="noopener">https://maps.app.goo.gl/QtsDBkB8x4NdCJ9m7</a><br/>焼き鳥 ショウチャン 六本木店<br/><a href="https://maps.app.goo.gl/6BnL2SN83GKGqcq87" target="_blank" rel="noopener">https://maps.app.goo.gl/6BnL2SN83GKGqcq87</a><br/>izakaya東京 Shibuya<br/><a href="https://maps.app.goo.gl/HcCkPc8daxqnkXm48" target="_blank" rel="noopener">https://maps.app.goo.gl/HcCkPc8daxqnkXm48</a></div></details>
+        
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>【美食】食事処 里山</h3>
+        </div>
+        
+        <p class="notes">如果餓的話可以吃點蕎麥麵</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=10047254265192756672" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>【美食】ソバ店みずも</h3>
+        </div>
+        
+        <p class="notes">手打蕎麥麵<br/>兩間店可以2選一</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=1161106035196895315" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>【午餐】未定</h3>
+        </div>
+        
+        
+        
+        
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">澀谷區</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>【景點+逛街】澀谷SKY</h3>
+        </div>
+        
+        
+        
+        
+      </article>
+    
+            </div>
+          </div><div class="board-col">
+            <div class="board-col-head"><span>Day05</span><span class="col-count">5</span></div>
+            <div class="board-col-body">
+              
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">09:00 ~ 10:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">澀谷區</span>
+            
+          </div>
+          <h3>【早餐】未定</h3>
+        </div>
+        
+        
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">10:00 ~ 12:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">澀谷區</span>
+            
+          </div>
+          <h3>【景點】未定</h3>
+        </div>
+        
+        <p class="notes">早上如果有想去的地方<br/>可能還有一點時間可以跑</p>
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">10:00 ~ 12:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">澀谷區</span>
+            
+          </div>
+          <h3>【午餐】未定</h3>
+        </div>
+        
+        <p class="notes">到時候看要先吃玩午餐再去機場<br/>還是先去機場，之後再吃東西<br/>畢竟成田機場也是有一些餐廳可以吃</p>
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">12:14 ~ 13:26</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            
+          </div>
+          <h3>JR 前往 成田機場</h3>
+        </div>
+        
+        <p class="notes">搭乘 成田特快 N&#39;EX 回去，可以直達<br/>因為還要退稅，所以早點回去比較好<br/>抓 12:14 的班次<br/>單趟 3,330日幣<br/>26/10/29 可以線上購票</p>
+        <details class="detail-box"><summary>查看詳細紀錄</summary><div class="detail-body">從 SHIBUYA 到 NARITA AIRPORT TERMINAL1<br/>一個月前開放線上購票<br/>購票連結 <a href="https://www.eki-net.com/en/jreast-train-reservation/reserve/wb/RouteSearchConditionInputByStation/Index" target="_blank" rel="noopener">https://www.eki-net.com/en/jreast-train-reservation/reserve/wb/RouteSearchConditionInputByStation/Index</a></div></details>
+        
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">13:26 ~ 20:00</span>
+            <span class="cat-pill">交通</span>
+            <span class="area-pill">千葉縣</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>【返程】成田機場</h3>
+        </div>
+        
+        <p class="notes">├ 東京 (成田)　第1航廈<br/>├ 2026/11/29 (日) 16:40<br/>｜ ↓<br/>├ 台北 (桃園)　第1航廈<br/>└ 2026/11/29 (日) 20:00<br/>提前到機場上行李+退稅</p>
+        
+        
+      </article>
+    
+            </div>
+          </div><div class="board-col">
+            <div class="board-col-head"><span>考慮中</span><span class="col-count">4</span></div>
+            <div class="board-col-body">
+              
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">10:30 ~ 11:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            
+          </div>
+          <h3>【美食】天下茶屋</h3>
+        </div>
+        
+        <p class="notes">以「富士見三景」之一的絕佳視角聞名<br/>更是日本昭和文豪太宰治曾滯留執筆的名作朝聖聖地<br/>如果還有時間又不介意開山路<br/>有機會可以來邊吃邊賞景</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=12247845102712867305" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">12:30 ~13:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            
+          </div>
+          <h3>【午餐】富士淺間屋 (暫定)</h3>
+        </div>
+        
+        <p class="notes">如果時間差不多又會餓的話<br/>可以直接在這邊吃午餐</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=4771165513761036926" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">17:01 ~ 17:20</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            
+          </div>
+          <h3>開車 前往 箱根神社</h3>
+        </div>
+        
+        <p class="notes">抓20分鐘<br/>停車場1:箱根神社 参拝者第１駐車場<br/>停車場2:二輪車駐車場</p>
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">17:20 ~ 18:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">神奈川縣</span>
+            
+          </div>
+          <h3>【景點】箱根神社</h3>
+        </div>
+        <div class="img-grid compact"><img src="./assets/img_30325a995bc3.jpg" alt="【景點】箱根神社" class="card-img compact" onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">水上鳥居</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=12314146949413986458" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+            </div>
+          </div>
+    </div>
+  </section><section class="day-panel" data-day-panel="Day01">
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            
+            <span class="cat-pill">交通</span>
+            
+            
+          </div>
+          <h3>重點備註</h3>
+        </div>
+        
+        
+        <details class="detail-box"><summary>查看詳細紀錄</summary><div class="detail-body">もしもし。TOCOO!で予約した、廖です。予約番号は TC260704002300 です。成田(Narita)空港(kūkō)にいます<br/><br/>## 即時地點直播<br/><a href="https://doitwell.app/CCTVs/world/日本・富士山/" target="_blank" rel="noopener">https://doitwell.app/CCTVs/world/日本・富士山/</a> (<a href="https://doitwell.app/CCTVs/world/%E6%97%A5%E6%9C%AC%E3%83%BB%E5%AF%8C%E5%A3%AB%E5%B1%B1/" target="_blank" rel="noopener">https://doitwell.app/CCTVs/world/%E6%97%A5%E6%9C%AC%E3%83%BB%E5%AF%8C%E5%A3%AB%E5%B1%B1/</a>)<br/><br/>## 航班編號<br/>【去程 | MM626】- Standard（QSD）<br/>├ 台北 (桃園)　第1航廈<br/>├ 2026/11/25 (三) 10:40<br/>｜ ↓<br/>├ 東京 (成田)　第1航廈<br/>└ 2026/11/25 (三) 14:55<br/>【回程 | MM623】- Standard（NSD）<br/>├ 東京 (成田)　第1航廈<br/>├ 2026/11/29 (日) 16:40<br/>｜ ↓<br/>├ 台北 (桃園)　第1航廈<br/>└ 2026/11/29 (日) 20:00<br/><br/>## 抵達成田機場後領取設備<br/>教學影片:<a href="https://youtu.be/UuLwZoq-2t8?t=683" target="_blank" rel="noopener">https://youtu.be/UuLwZoq-2t8?t=683</a><br/>打電話位置 日産レンタカー成田空港第１ビルカウンター店 (<a href="https://maps.app.goo.gl/Be1umRnYmGNB4JK97" target="_blank" rel="noopener">https://maps.app.goo.gl/Be1umRnYmGNB4JK97</a>)<br/>影片1 <a href="https://youtu.be/eHIz9lW82p8" target="_blank" rel="noopener">https://youtu.be/eHIz9lW82p8</a><br/>影片2 <a href="https://youtu.be/zutasp9fP7w" target="_blank" rel="noopener">https://youtu.be/zutasp9fP7w</a><br/>領ETC卡的位置 羅森 成田國際機場第壹航站樓Ｂ1 (<a href="https://maps.app.goo.gl/GzFczQFKhgjrv3AU6" target="_blank" rel="noopener">https://maps.app.goo.gl/GzFczQFKhgjrv3AU6</a>)<br/>高速公路 Pass 日本全國【已包含ETC卡租賃】+ 車用Wi-Fi器<br/>領取人姓名: LIAO YU SIANG<br/>領取地點: 成田國際機場第1航廈 - Nov 25, 2026 Wed 00:00<br/>營業時間: 【Lawson 成田國際機場第 1 航廈 B1 店】<br/>第 1 航廈 B1<br/>&lt;&lt;包裹領取用QR碼&gt;&gt;<br/><a href="https://pickup.lawson.jp/bcd/vw.php?JN=448487969543&amp;NN=1345205&amp;CP=017" target="_blank" rel="noopener">https://pickup.lawson.jp/bcd/vw.php?JN=448487969543&amp;NN=1345205&amp;CP=017</a><br/>信封記得保留，返還卡片要用到<br/><br/>### 取車時需要的文件<br/><a href="https://mail.google.com/mail/u/0/?ogbl#label/旅遊紀錄/FMfcgzQgMgMkrKVdzqlGxsZxpHCJgwJM" target="_blank" rel="noopener">https://mail.google.com/mail/u/0/?ogbl#label/旅遊紀錄/FMfcgzQgMgMkrKVdzqlGxsZxpHCJgwJM</a> (<a href="https://mail.google.com/mail/u/0/?ogbl=#label/%E6%97%85%E9%81%8A%E7%B4%80%E9%8C%84/FMfcgzQgMgMkrKVdzqlGxsZxpHCJgwJM" target="_blank" rel="noopener">https://mail.google.com/mail/u/0/?ogbl=#label/%E6%97%85%E9%81%8A%E7%B4%80%E9%8C%84/FMfcgzQgMgMkrKVdzqlGxsZxpHCJgwJM</a>)<br/>・國際駕駛執照（部份國家需日文翻譯本）正本<br/>・母國駕照正本<br/>・護照正本<br/>・信用卡(已信用卡預先付款了的話則不需要)<br/>・ToCoo! 預約成立郵件<br/><br/>## 加油教學<br/><a href="https://youtu.be/rmnTXLU6Ga0?t=645" target="_blank" rel="noopener">https://youtu.be/rmnTXLU6Ga0?t=645</a><br/><a href="https://youtu.be/7n4IoE9kV60?t=738" target="_blank" rel="noopener">https://youtu.be/7n4IoE9kV60?t=738</a><br/><br/>## 購買成田特快<br/>從 SHIBUYA 到 NARITA AIRPORT TERMINAL1<br/>回程班機時間16:40<br/>預計要在14:40前回到機場<br/>如果還要退稅的話建議可以更早點回來<br/>11/29 出發時間<br/>10:44 &gt; 11:57<br/>11:14 &gt; 12:31<br/>11:44 &gt; 12:58<br/>12:14 &gt; 13:26<br/><a href="https://www.youtube.com/shorts/WVJ53TKgeso" target="_blank" rel="noopener">https://www.youtube.com/shorts/WVJ53TKgeso</a><br/><a href="https://www.youtube.com/shorts/FI3EiuadlVY" target="_blank" rel="noopener">https://www.youtube.com/shorts/FI3EiuadlVY</a><br/><br/>## 退稅教學<br/><a href="https://youtu.be/AiAzC2_2tLE" target="_blank" rel="noopener">https://youtu.be/AiAzC2_2tLE</a></div></details>
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">10:40 ~14:55</span>
+            <span class="cat-pill">交通</span>
+            <span class="area-pill">千葉縣</span>
+            
+          </div>
+          <h3>【抵達】成田機場</h3>
+        </div>
+        
+        <p class="notes">├ 台北 (桃園)　第1航廈<br/>├ 2026/11/25 (三) 10:40<br/>｜ ↓<br/>├ 東京 (成田)　第1航廈<br/>└ 2026/11/25 (三) 14:55</p>
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">14:55 ~17:00</span>
+            <span class="cat-pill">交通</span>
+            <span class="area-pill">千葉縣</span>
+            
+          </div>
+          <h3>【交通】入境+機場租車 Nissan Car Rental</h3>
+        </div>
+        
+        <p class="notes">入境+行李+租車<br/>透過ToCoo!預約<br/>先抓2個小時</p>
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">17:00 ~ 19:00</span>
+            <span class="cat-pill">交通</span>
+            <span class="area-pill">移動中</span>
+            
+          </div>
+          <h3>開車 前往 橫濱地標大廈</h3>
+        </div>
+        
+        <p class="notes">在抓2小時<br/>停車場1:横浜ランドマーク地下駐車場<br/>停車場2:クイーンズスクエア横浜 地下駐車場 さくら通り側入口</p>
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">19:00 ~ 20:00</span>
+            <span class="cat-pill">覓食</span>
+            <span class="area-pill">神奈川縣</span>
+            
+          </div>
+          <h3>【美食】AFURI 橫濱地標廣場</h3>
+        </div>
+        <div class="img-grid "><img src="./assets/img_5058248aec02.jpg" alt="【美食】AFURI 橫濱地標廣場" class="card-img " onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">六本木排隊的拉麵名店<br/>主打清爽的柚子鹽拉麵</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=12897582313893747685" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://youtu.be/ysDizW2aF4A?t=176" target="_blank" rel="noopener">參考資料</a></div>
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">19:00 ~ 20:00</span>
+            <span class="cat-pill">覓食</span>
+            <span class="area-pill">神奈川縣</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>【美食】SHAKE SHACK 港未來店</h3>
+        </div>
+        <div class="img-grid "><img src="./assets/img_f500c7ccd8d5.jpg" alt="【美食】SHAKE SHACK 港未來店" class="card-img " onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">紐約有名的美式漢堡<br/>在東京也有不少分店，但都要排隊<br/>這邊好像人比較少</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=10004402267350698737" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://youtu.be/ysDizW2aF4A?t=336" target="_blank" rel="noopener">參考資料</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">20:00 ~ 21:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">神奈川縣</span>
+            
+          </div>
+          <h3>【景點】橫濱地標大廈</h3>
+        </div>
+        <div class="img-grid "><img src="./assets/img_b61b531c5e73.jpg" alt="【景點】橫濱地標大廈" class="card-img " onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">吃飽後可以來這邊看夜景+逛街<br/>不過根據時間決定要不要先check in</p>
+        <details class="detail-box"><summary>查看詳細紀錄</summary><div class="detail-body">橫濱地標塔<br/>是橫濱最具代表性的摩天大樓與綜合商業設施<br/>為橫濱都市景觀的重要象徵</div></details>
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=3918675977910405319" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">21:00 ~ 22:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">神奈川縣</span>
+            
+          </div>
+          <h3>【景點】YOKOHAMA AIR CABIN Sakuragicho Station 空中纜車</h3>
+        </div>
+        <div class="img-grid "><img src="./assets/img_130d1fba8234.png" alt="【景點】YOKOHAMA AIR CABIN Sakuragicho Station 空中纜車" class="card-img " onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">(可選) 可以搭到對面去走走逛逛<br/>纜車最後營業時間是22:00<br/>在那之前搭回來就好<br/>或是也可以走路來回，畢竟不遠</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=9225832996649389793" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">21:00 ~ 22:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">神奈川縣</span>
+            
+          </div>
+          <h3>【景點】橫濱紅磚倉庫</h3>
+        </div>
+        <div class="img-grid "><img src="./assets/img_a24f5c1aeb27.webp" alt="【景點】橫濱紅磚倉庫" class="card-img " onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">(可選) 如果有來的話</p>
+        <details class="detail-box"><summary>查看詳細紀錄</summary><div class="detail-body">橫濱紅磚倉庫（横浜赤レンガ倉庫，Yokohama Red Brick Warehouse）是位於日本神奈川縣橫濱市中區新港地區的歷史建築群，現為結合商業、餐飲與文化活動的地標性複合設施。它象徵了橫濱自明治時期以來的現代化歷程與港灣城市風貌，亦是觀光與地方文化的重要據點。</div></details>
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=338496384588480150" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">21:00 ~ 22:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">神奈川縣</span>
+            
+          </div>
+          <h3>【景點】摩天輪 COSMOCLOCK 21</h3>
+        </div>
+        <div class="img-grid "><img src="./assets/img_b78b0c65366a.jpg" alt="【景點】摩天輪 COSMOCLOCK 21" class="card-img " onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">(可選) 如果有來的話</p>
+        <details class="detail-box"><summary>查看詳細紀錄</summary><div class="detail-body">橫濱紅磚倉庫（横浜赤レンガ倉庫，Yokohama Red Brick Warehouse）是位於日本神奈川縣橫濱市中區新港地區的歷史建築群，現為結合商業、餐飲與文化活動的地標性複合設施。它象徵了橫濱自明治時期以來的現代化歷程與港灣城市風貌，亦是觀光與地方文化的重要據點。</div></details>
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=17344898812111166866" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">神奈川縣</span>
+            
+          </div>
+          <h3>【住宿】橫濱伊勢佐木町伊瑪樂酒店</h3>
+        </div>
+        
+        <p class="notes">入住時間 14:00-23:00</p>
+        <details class="detail-box"><summary>查看詳細紀錄</summary><div class="detail-body">停車場1 三井のリパーク 横浜永楽町２丁目第２ 駐車場 (<a href="https://maps.app.goo.gl/oVwL7F4fwEG9eYFs8" target="_blank" rel="noopener">https://maps.app.goo.gl/oVwL7F4fwEG9eYFs8</a>)<br/>停車場2 三井のリパーク 横浜永楽町２丁目 駐車場 (<a href="https://maps.app.goo.gl/52Kx6kBqQcjV6zHB9" target="_blank" rel="noopener">https://maps.app.goo.gl/52Kx6kBqQcjV6zHB9</a>)<br/>停車場2 三井のリパーク 横浜永楽町２丁目第３ 駐車場 (<a href="https://maps.app.goo.gl/v5aPe4gKdtGz7wtXA" target="_blank" rel="noopener">https://maps.app.goo.gl/v5aPe4gKdtGz7wtXA</a>)</div></details>
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">神奈川縣</span>
+            
+          </div>
+          <h3>【宵夜】未定</h3>
+        </div>
+        
+        
+        
+        
+      </article>
+    </section><section class="day-panel" data-day-panel="Day02">
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">09:00 ~ 10:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">神奈川縣</span>
+            
+          </div>
+          <h3>【早餐】未定</h3>
+        </div>
+        
+        
+        <details class="detail-box"><summary>查看詳細紀錄</summary><div class="detail-body">珈琲館 伊勢佐木町店 <br/>tabelog 3.09<br/><a href="https://maps.app.goo.gl/USJ3RbEjiZWSsfc29" target="_blank" rel="noopener">https://maps.app.goo.gl/USJ3RbEjiZWSsfc29</a><br/>在飯店旁邊，走路就能到<br/>客美多咖啡 大和ROYNET飯店橫濱關內店 <br/>tabelog 3.12<br/><a href="https://maps.app.goo.gl/gshwmJeyMD5dzmSt8" target="_blank" rel="noopener">https://maps.app.goo.gl/gshwmJeyMD5dzmSt8</a><br/>離飯店不遠，退房後可以開車去<br/>お食事処 一番 真金町店 <br/>tabelog 3.49<br/><a href="https://maps.app.goo.gl/oQJ3p88874TPwqyA7" target="_blank" rel="noopener">https://maps.app.goo.gl/oQJ3p88874TPwqyA7</a><br/>在飯店旁邊，走路就能到，就怕早餐吃這個太重口味<br/>bills 橫濱紅磚倉庫 <br/>tabelog 3.55<br/><a href="https://maps.app.goo.gl/CFP6Ds3HaXfuUZV7A" target="_blank" rel="noopener">https://maps.app.goo.gl/CFP6Ds3HaXfuUZV7A</a><br/>享受海景早午餐再上高速公路的安排，紅磚倉庫旁就有大型平面停車場</div></details>
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">10:00 ~ 11:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            
+          </div>
+          <h3>開車 前往 江之島</h3>
+        </div>
+        
+        <p class="notes">抓1小時<br/>停車場1:江の島なぎさ駐車場<br/>停車場2:藤沢市観光協会 江の島駐車場</p>
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">11:00 ~ 13:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">神奈川縣</span>
+            
+          </div>
+          <h3>【景點】江之島</h3>
+        </div>
+        
+        <p class="notes">這邊周邊很多可以選的景點<br/>可以在這邊走走+吃午餐</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=359823462250470124" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">11:00 ~ 13:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">神奈川縣</span>
+            
+          </div>
+          <h3>【景點】江島神社 三神社 邊津宮 中津宮 奧津宮</h3>
+        </div>
+        <div class="img-grid "><img src="./assets/img_df4cca6a27fc.webp" alt="【景點】江島神社 三神社 邊津宮 中津宮 奧津宮" class="card-img " onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">江之島如果早點結束<br/>也可以早點去箱根纜車</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.app.goo.gl/CWXntx2mYcanWRgY7" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">11:00 ~ 13:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">神奈川縣</span>
+            
+          </div>
+          <h3>【景點】江之島海蠟燭展望燈塔</h3>
+        </div>
+        <div class="img-grid "><img src="./assets/img_9bf1629a2c6e.jpg" alt="【景點】江之島海蠟燭展望燈塔" class="card-img " onclick="openLightbox(this.src)" loading="lazy" /></div>
+        
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.app.goo.gl/4d5NqXozngkh8RKQ8" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">11:00 ~ 13:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">神奈川縣</span>
+            
+          </div>
+          <h3>【午餐】未定</h3>
+        </div>
+        
+        
+        <details class="detail-box"><summary>查看詳細紀錄</summary><div class="detail-body">海鮮丼 とびっちょ 本店 <br/>tabelog 3.49<br/><a href="https://maps.app.goo.gl/7nnVyoQnk5AmScqMA" target="_blank" rel="noopener">https://maps.app.goo.gl/7nnVyoQnk5AmScqMA</a><br/>這個好像是純海鮮<br/>江之島亭 <br/>tabelog 3.49<br/><a href="https://maps.app.goo.gl/1b6Fk1MoYVrRtrmx5" target="_blank" rel="noopener">https://maps.app.goo.gl/1b6Fk1MoYVrRtrmx5</a><br/>這個應該有豬肉丼的樣子<br/>魚見亭 <br/>tabelog 3.49<br/><a href="https://maps.app.goo.gl/5tKEGhXf1W4HvK8b6" target="_blank" rel="noopener">https://maps.app.goo.gl/5tKEGhXf1W4HvK8b6</a><br/>在山上，風景應該不錯，也有非海鮮類食物的樣子<br/>紀伊国屋食堂 <br/>tabelog 3.46<br/><a href="https://maps.app.goo.gl/ou8k5ahRwhRJmreP6" target="_blank" rel="noopener">https://maps.app.goo.gl/ou8k5ahRwhRJmreP6</a><br/>由當地老牌旅館經營，位置就在過橋後的片瀨海岸區</div></details>
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">13:00 ~ 14:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            
+          </div>
+          <h3>開車 前往 早雲山站 (箱根纜車)</h3>
+        </div>
+        
+        <p class="notes">抓1小時半<br/>停車場1:タイムズ箱根ロープウェイ早雲山駅第１<br/>停車場2:タイムズ箱根ロープウェイ早雲山駅第２</p>
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">14:30 ~ 16:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">神奈川縣</span>
+            
+          </div>
+          <h3>【纜車】早雲山站 (箱根纜車)</h3>
+        </div>
+        <div class="img-grid "><img src="./assets/img_0552d9d80e5b.webp" alt="【纜車】早雲山站 (箱根纜車)" class="card-img " onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">只搭兩站的話，來回是30分鐘<br/>早雲山站 &gt; 大湧谷站<br/>末班車是16:45</p>
+        <details class="detail-box"><summary>查看詳細紀錄</summary><div class="detail-body"><a href="https://gototravel.tw/hakone-ropeaway" target="_blank" rel="noopener">https://gototravel.tw/hakone-ropeaway</a><br/><a href="https://www.hakonenavi.jp/hakone-ropeway/" target="_blank" rel="noopener">https://www.hakonenavi.jp/hakone-ropeway/</a><br/>來搭纜車看景<br/>可以視天氣決定要不要來<br/>單趟30分鐘，來回1小時<br/>早雲山站 &gt; 大湧谷站 &gt; 姥子站 &gt; 桃園台站<br/>如果沒有要搭海賊船，可以在 早雲山站 &gt; 大湧谷站 來回即可<br/>兩站來回只要30分鐘</div></details>
+        <div class="card-actions"><a class="btn-link" href="https://maps.app.goo.gl/vXH68pZxNNoWEsN4A" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://gototravel.tw/hakone-ropeaway" target="_blank" rel="noopener">參考資料</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">17:00 ~ 18:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">神奈川縣</span>
+            
+          </div>
+          <h3>【晚餐】炸豆腐排老店 田むら銀かつ亭 (可選)</h3>
+        </div>
+        
+        <p class="notes">炸豆腐炸豬排看起來很讚<br/>可以看要不要在這裡吃晚餐</p>
+        <details class="detail-box"><summary>查看詳細紀錄</summary><div class="detail-body">炸豆腐排老店  田むら銀かつ亭 tabelog 3.49<br/><a href="https://maps.app.goo.gl/4WZCELnkqmMYzgcX8" target="_blank" rel="noopener">https://maps.app.goo.gl/4WZCELnkqmMYzgcX8</a><br/>排隊名店<br/>GORA BREWERY PUBLIC HOUSE tabelog 3.46<br/><a href="https://maps.app.goo.gl/zfmoW3n2UvkKcdL57" target="_blank" rel="noopener">https://maps.app.goo.gl/zfmoW3n2UvkKcdL57</a><br/>飯店附近 義式餐廳 開到21:00<br/>喜之助 tabelog 3.44<br/><a href="https://maps.app.goo.gl/bhF7NVMqzXpNS3xG6" target="_blank" rel="noopener">https://maps.app.goo.gl/bhF7NVMqzXpNS3xG6</a><br/>飯店附近 招牌炭火烤雞肉串、烤豬肉定食與日式炸物，開到20:30</div></details>
+        <div class="card-actions"><a class="btn-link" href="https://maps.app.goo.gl/MrY82rgW1oJvs5Tu9" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://youtu.be/PHmDh3-GtQY?t=282" target="_blank" rel="noopener">參考資料</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">18:00 ~ 18:40</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            
+          </div>
+          <h3>開車 前往 南風莊酒店</h3>
+        </div>
+        
+        <p class="notes">抓從纜車出發 要40分鐘<br/>最晚18點出發，在在入住時間內抵達</p>
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">18:40 ~ 隨意</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">神奈川縣</span>
+            
+          </div>
+          <h3>【住宿】南風莊酒店 (南普蘇酒店)</h3>
+        </div>
+        
+        <p class="notes">入住時間 15:00~19:00 (不吃晚餐23:00前)<br/>室外溫泉浴池<br/>開放時間為15:00 - 01:00 和 05:30 - 10:30</p>
+        <details class="detail-box"><summary>查看詳細紀錄</summary><div class="detail-body">包含晚餐的客人請於晚上7:30前抵達（晚餐最後供應時間）<br/>不包含晚餐的客人請於晚上11:00前抵達。</div></details>
+        
+      </article>
+    </section><section class="day-panel" data-day-panel="Day03">
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">08:00 ~ 09:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">神奈川縣</span>
+            
+          </div>
+          <h3>【早餐】未定</h3>
+        </div>
+        
+        <p class="notes">可以找小田原市裡面的餐廳</p>
+        <details class="detail-box"><summary>查看詳細紀錄</summary><div class="detail-body">燉肉麵包 渡邊麵包<br/>tabelog 3.65<br/><a href="https://maps.app.goo.gl/dsnHXxQG2KHGTf9UA" target="_blank" rel="noopener">https://maps.app.goo.gl/dsnHXxQG2KHGTf9UA</a><br/>溫泉燉牛肉麵包，好像很讚<br/>むさしの森珈琲 小田原店<br/>tabelog 3.07<br/><a href="https://maps.app.goo.gl/jnH13FpVrc7pHMHW6" target="_blank" rel="noopener">https://maps.app.goo.gl/jnH13FpVrc7pHMHW6</a><br/>吃完可直接上高速公路往御殿場與山中湖<br/>客美多咖啡 御殿場店<br/>tabelog 3.06<br/><a href="https://maps.app.goo.gl/MgEtFDkV4jH6V7t27" target="_blank" rel="noopener">https://maps.app.goo.gl/MgEtFDkV4jH6V7t27</a><br/>這間動線最順且不走回頭路</div></details>
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">09:00 ~ 10:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            
+          </div>
+          <h3>開車 前往 明神山 Panorama 台</h3>
+        </div>
+        
+        <p class="notes">抓1小時半</p>
+        
+        
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">10:30 ~ 11:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>【景點】明神山 Panorama 台</h3>
+        </div>
+        <div class="img-grid "><img src="./assets/img_b2da294a6669.jpg" alt="【景點】明神山 Panorama 台" class="card-img " onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">簡單拍照的路，拍個照就能走了<br/>旁邊就有停車場</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=8576195523640194789" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://www.threads.com/@aididigo/post/DbKsNGKiSet" target="_blank" rel="noopener">參考資料</a></div>
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">11:00 ~ 11:10</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>開車 前往 山中湖交流廣場Kirara</h3>
+        </div>
+        
+        <p class="notes">抓10分鐘<br/>停車場:Parking lot</p>
+        
+        
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">11:10 ~ 11:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>【景點】山中湖交流廣場Kirara</h3>
+        </div>
+        <div class="img-grid "><img src="./assets/img_7173e0ecdb5f.jpg" alt="【景點】山中湖交流廣場Kirara" class="card-img " onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">一個拍照的小公園</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=633137610743814398" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://www.threads.com/@aididigo/post/DbKsNGKiSet" target="_blank" rel="noopener">參考資料</a></div>
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">12:00 ~ 12:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>開車 前往 北口本宮富士淺間神社</h3>
+        </div>
+        
+        <p class="notes">抓30分鐘<br/>停車場:北口本宮冨士浅間神社 駐車場</p>
+        
+        
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">12:00 ~ 12:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>開車 前往 新倉山淺間公園</h3>
+        </div>
+        
+        <p class="notes">抓30分鐘<br/>停車場1:新倉山 入り口駐車場<br/>周邊好像也很多民房可以當停車場(要付費)</p>
+        
+        
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">12:30 ~ 13:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>【景點】(1) 北口本宮富士淺間神社</h3>
+        </div>
+        <div class="img-grid "><img src="./assets/img_f82fe59fa125.webp" alt="【景點】(1) 北口本宮富士淺間神社" class="card-img " onclick="openLightbox(this.src)" loading="lazy" /></div>
+        
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=3827357306305158654" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://www.threads.com/@aididigo/post/DbKsNGKiSet" target="_blank" rel="noopener">參考資料</a></div>
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">12:30 ~ 13:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>【景點】(2) 新倉山淺間公園</h3>
+        </div>
+        <div class="img-grid "><img src="./assets/img_fdddefb66c5c.webp" alt="【景點】(2) 新倉山淺間公園" class="card-img " onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">(1)(2) 二擇一，看要去(1)人少的，還是去(2)看富士山與塔，只是好像人真的爆多<br/>可以看到五重塔 吉田市景 富士山 同框<br/>神社+美景，但要爬樓梯</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.app.goo.gl/YftYw8LiTGep5UeFA" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://youtu.be/FJ83KwZUBMk?t=70" target="_blank" rel="noopener">參考資料</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">13:30 ~ 14:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            
+          </div>
+          <h3>【午餐】未定</h3>
+        </div>
+        
+        
+        <details class="detail-box"><summary>查看詳細紀錄</summary><div class="detail-body">餺飥藏 步成 河口湖店<br/>tabelog 3.49<br/><a href="https://maps.app.goo.gl/Bq6xASvWB9zdsKTe9" target="_blank" rel="noopener">https://maps.app.goo.gl/Bq6xASvWB9zdsKTe9</a><br/>店內空間寬敞、天氣好時可直接望見富士山，是當地人氣極高的排隊名店<br/>ほうとう不動 東恋路店<br/>tabelog 3.49<br/><a href="https://maps.app.goo.gl/ZwgKPReQX5vFnDGV7" target="_blank" rel="noopener">https://maps.app.goo.gl/ZwgKPReQX5vFnDGV7</a><br/>造型如白色雲朵的知名地標餐廳<br/>冨士天ぷら いだ天 河口湖本店<br/>tabelog 3.29<br/><a href="https://maps.app.goo.gl/74NEPT8FvqfpEgJk6" target="_blank" rel="noopener">https://maps.app.goo.gl/74NEPT8FvqfpEgJk6</a><br/>招牌大蝦與海鮮天婦羅外，也提供雞肉天婦羅、季節野菜天婦羅丼飯以及在地的吉田烏龍麵<br/>うどんほうとう天野<br/>tabelog 3.29<br/><a href="https://maps.app.goo.gl/iHqvPMTuB66vDPsL6" target="_blank" rel="noopener">https://maps.app.goo.gl/iHqvPMTuB66vDPsL6</a><br/>可以同時吃得到「吉田烏龍麵」與「餺飥」</div></details>
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">14:30 ~ 14:50</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            
+          </div>
+          <h3>開車 前往 河口湖 富士山纜車</h3>
+        </div>
+        
+        <p class="notes">約20分鐘<br/>停車場1:県営 船津浜無料駐車場<br/>停車場2:船津浜平浜駐車場</p>
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">14:50 ~ 17:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            
+          </div>
+          <h3>【景點】河口湖天上山公園</h3>
+        </div>
+        <div class="img-grid "><img src="./assets/img_bf5568dee3db.jpg" alt="【景點】河口湖天上山公園" class="card-img " onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">抓1小時半<br/>排隊纜車上下，走走拍照</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=18411347041651092919" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">14:50 ~ 17:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>【纜車】河口湖 富士山纜車</h3>
+        </div>
+        <div class="img-grid "><img src="./assets/img_9c28fc82b342.jpg" alt="【纜車】河口湖 富士山纜車" class="card-img " onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">抓1小時半<br/>排隊纜車上下，走走拍照</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=18411347041651092919" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">19:00 ~19:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            
+          </div>
+          <h3>【住宿】松傑山酒店 (精進マウントホテル)</h3>
+        </div>
+        
+        <p class="notes">入住時間 15:00-20:00<br/>最好抓19:30抵達<br/></p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=4699896832611963442" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            
+          </div>
+          <h3>開車 前往 富士山遙拜所</h3>
+        </div>
+        
+        
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            
+          </div>
+          <h3>【景點】河口湖楓葉迴廊 (備案)</h3>
+        </div>
+        <div class="img-grid "><img src="./assets/img_5395025c5a1b.webp" alt="【景點】河口湖楓葉迴廊 (備案)" class="card-img " onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">如果天氣不好看不到富士山<br/>最後不去富士山遙拜所的話<br/>可以考慮來這邊<br/>或是先入住旅館，再開車回來這邊走走</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=1915856053424014205" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            
+          </div>
+          <h3>開車 前往 松傑山酒店</h3>
+        </div>
+        
+        <p class="notes">抓30分鐘</p>
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            
+          </div>
+          <h3>【晚餐】未定</h3>
+        </div>
+        
+        
+        <details class="detail-box"><summary>查看詳細紀錄</summary><div class="detail-body">55steak<br/>tabelog 3.46<br/><a href="https://maps.app.goo.gl/j6JPwUuUpqAajRPm7" target="_blank" rel="noopener">https://maps.app.goo.gl/j6JPwUuUpqAajRPm7</a><br/>當地評價相當高的熟成牛排與日式漢堡排專賣店<br/>Moose Hills Burger<br/>tabelog 3.55<br/><a href="https://maps.app.goo.gl/xAAw9MQUu4JYT4Fm6" target="_blank" rel="noopener">https://maps.app.goo.gl/xAAw9MQUu4JYT4Fm6</a><br/>木屋風格的人氣手工漢堡店，推薦酪梨起司堡、松露蘑菇起司堡，也有美式炸雞可點<br/>焼肉ひまわり亭<br/>tabelog 3.45<br/><a href="https://maps.app.goo.gl/kVmQ8MGmokTUstn38" target="_blank" rel="noopener">https://maps.app.goo.gl/kVmQ8MGmokTUstn38</a><br/>燒肉，主打高品質和牛燒肉、厚切牛舌、牛小排<br/>炭火焼き＆富士山溶岩焼き 達磨ミート<br/>tabelog 3.09<br/><a href="https://maps.app.goo.gl/ChRd4aHvHPDxg6MQA" target="_blank" rel="noopener">https://maps.app.goo.gl/ChRd4aHvHPDxg6MQA</a><br/>燒肉，特色是使用富士山熔岩石板進行炭火燒烤</div></details>
+        
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>【景點】富士山遙拜所 (河口淺間神社遙拜所)</h3>
+        </div>
+        <div class="img-grid "><img src="./assets/img_84115d78caa7.jpg" alt="【景點】富士山遙拜所 (河口淺間神社遙拜所)" class="card-img " onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">天空中的鳥居<br/>河口淺間神社遙拜所即時影像：<br/>ttps://live.fujigoko.tv/?n=38<br/>如果來不及，可能就不去了<br/>這邊跟富士山纜車 大概只能擇一</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=12497809727370112236" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://youtu.be/Zyrl5WhjjrE?t=717" target="_blank" rel="noopener">參考資料</a></div>
+      </article>
+    </section><section class="day-panel" data-day-panel="Day04">
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">09:00 ~ 10:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            
+          </div>
+          <h3>【早餐】未定</h3>
+        </div>
+        
+        <p class="notes">飯店周邊能吃的就三間餐廳<br/>但最早都是10點開<br/>目前最好的方法應該是前一天晚上在便利商店買好早餐</p>
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">10:00 ~ 10:15</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            
+          </div>
+          <h3>開車 前往 西湖 療癒之里 根場</h3>
+        </div>
+        
+        <p class="notes">約15分鐘<br/>停車場1:西湖根場浜駐車場<br/>停車場2:いやしの里根場登山者駐車場</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=16397440285013634023" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">10:15 ~ 11:15</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>【景點】西湖 療癒之里 根場</h3>
+        </div>
+        <div class="img-grid "><img src="./assets/img_69f0c5eb7740.webp" alt="【景點】西湖 療癒之里 根場" class="card-img " onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">合掌屋聚落 + 湖景 + 富士山<br/>氛圍寧靜，人少好拍照</p>
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">11:15 ~ 11:20</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            
+          </div>
+          <h3>開車 前往 西湖</h3>
+        </div>
+        
+        <p class="notes">約5分鐘<br/>停車場:西湖駐車場</p>
+        
+        
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">11:20 ~ 11:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>【景點】西湖</h3>
+        </div>
+        <div class="img-grid "><img src="./assets/img_c39ac4b03a80.jpg" alt="【景點】西湖" class="card-img " onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">路過可以拍個照<br/>停車場看起來就是路邊停車</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=3965890516147199940" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">11:30 ~ 11:45</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            
+          </div>
+          <h3>開車 前往 大石公園</h3>
+        </div>
+        
+        <p class="notes">約15分鐘<br/>停車場:大石公園駐車場 無料</p>
+        
+        
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">11:45 ~ 12:15</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>【景點】大石公園</h3>
+        </div>
+        <div class="img-grid "><img src="./assets/img_7d11be04d406.jpg" alt="【景點】大石公園" class="card-img " onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">天氣好的話富士山好像挺美的</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=11686369390762469636" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://youtu.be/ZDWqLiFv-n8?t=457" target="_blank" rel="noopener">參考資料</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">12:15 ~ 13:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            
+          </div>
+          <h3>開車 前往 談合坂服務區 (上行）</h3>
+        </div>
+        
+        <p class="notes">約45分鐘</p>
+        
+        
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">13:00 ~ 13:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>【休息站】談合坂服務區 (上行）</h3>
+        </div>
+        
+        <p class="notes">休息一下</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=7605333912133672490" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">13:30 ~ 14:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            
+          </div>
+          <h3>開車 前往 還車+加油</h3>
+        </div>
+        
+        <p class="notes">約1小時<br/>加油站:ENEOS Takagichō Service Station</p>
+        
+        
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">16:00 ~ 16:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">澀谷區</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>【還車】Nissan Rent-a-car 澀谷</h3>
+        </div>
+        
+        <p class="notes">預計在16:00之前還車</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.app.goo.gl/RthrMskbCh8VVaoj6" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">16:30 ~ 17:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            
+          </div>
+          <h3>走路或叫車 前往 airbnb 放置行李</h3>
+        </div>
+        
+        
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">19:20 ~ </span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            
+          </div>
+          <h3>JR+走路 前往 澀谷SKY</h3>
+        </div>
+        
+        <p class="notes">票買到19:20的</p>
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">22:00 ~ 結束</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">澀谷區</span>
+            
+          </div>
+          <h3>【表演】Rokusan Angel (Burlesque Tokyo)</h3>
+        </div>
+        <div class="img-grid "><img src="./assets/img_7d8a7ff5b7af.png" alt="【表演】Rokusan Angel (Burlesque Tokyo)" class="card-img " onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">63ANGLE 三個時段 18、20、22<br/>這次預約11/28 22:00場次</p>
+        
+        <div class="card-actions"><a class="btn-link secondary" href="https://youtu.be/1eyDsUxof8o" target="_blank" rel="noopener">參考資料</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">澀谷區</span>
+            
+          </div>
+          <h3>【住宿】日本東京都澀谷的房間 (Airbnb)</h3>
+        </div>
+        
+        
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">澀谷區</span>
+            
+          </div>
+          <h3>【宵夜】未定</h3>
+        </div>
+        
+        
+        <details class="detail-box"><summary>查看詳細紀錄</summary><div class="detail-body">麺匠 竹虎 六本木店<br/><a href="https://maps.app.goo.gl/QtsDBkB8x4NdCJ9m7" target="_blank" rel="noopener">https://maps.app.goo.gl/QtsDBkB8x4NdCJ9m7</a><br/>焼き鳥 ショウチャン 六本木店<br/><a href="https://maps.app.goo.gl/6BnL2SN83GKGqcq87" target="_blank" rel="noopener">https://maps.app.goo.gl/6BnL2SN83GKGqcq87</a><br/>izakaya東京 Shibuya<br/><a href="https://maps.app.goo.gl/HcCkPc8daxqnkXm48" target="_blank" rel="noopener">https://maps.app.goo.gl/HcCkPc8daxqnkXm48</a></div></details>
+        
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>【美食】食事処 里山</h3>
+        </div>
+        
+        <p class="notes">如果餓的話可以吃點蕎麥麵</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=10047254265192756672" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>【美食】ソバ店みずも</h3>
+        </div>
+        
+        <p class="notes">手打蕎麥麵<br/>兩間店可以2選一</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=1161106035196895315" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>【午餐】未定</h3>
+        </div>
+        
+        
+        
+        
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">澀谷區</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>【景點+逛街】澀谷SKY</h3>
+        </div>
+        
+        
+        
+        
+      </article>
+    </section><section class="day-panel" data-day-panel="Day05">
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">09:00 ~ 10:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">澀谷區</span>
+            
+          </div>
+          <h3>【早餐】未定</h3>
+        </div>
+        
+        
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">10:00 ~ 12:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">澀谷區</span>
+            
+          </div>
+          <h3>【景點】未定</h3>
+        </div>
+        
+        <p class="notes">早上如果有想去的地方<br/>可能還有一點時間可以跑</p>
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">10:00 ~ 12:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">澀谷區</span>
+            
+          </div>
+          <h3>【午餐】未定</h3>
+        </div>
+        
+        <p class="notes">到時候看要先吃玩午餐再去機場<br/>還是先去機場，之後再吃東西<br/>畢竟成田機場也是有一些餐廳可以吃</p>
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">12:14 ~ 13:26</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            
+          </div>
+          <h3>JR 前往 成田機場</h3>
+        </div>
+        
+        <p class="notes">搭乘 成田特快 N&#39;EX 回去，可以直達<br/>因為還要退稅，所以早點回去比較好<br/>抓 12:14 的班次<br/>單趟 3,330日幣<br/>26/10/29 可以線上購票</p>
+        <details class="detail-box"><summary>查看詳細紀錄</summary><div class="detail-body">從 SHIBUYA 到 NARITA AIRPORT TERMINAL1<br/>一個月前開放線上購票<br/>購票連結 <a href="https://www.eki-net.com/en/jreast-train-reservation/reserve/wb/RouteSearchConditionInputByStation/Index" target="_blank" rel="noopener">https://www.eki-net.com/en/jreast-train-reservation/reserve/wb/RouteSearchConditionInputByStation/Index</a></div></details>
+        
+      </article>
+    
+      <article class="card backup">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">13:26 ~ 20:00</span>
+            <span class="cat-pill">交通</span>
+            <span class="area-pill">千葉縣</span>
+            <span class="backup-pill">備案</span>
+          </div>
+          <h3>【返程】成田機場</h3>
+        </div>
+        
+        <p class="notes">├ 東京 (成田)　第1航廈<br/>├ 2026/11/29 (日) 16:40<br/>｜ ↓<br/>├ 台北 (桃園)　第1航廈<br/>└ 2026/11/29 (日) 20:00<br/>提前到機場上行李+退稅</p>
+        
+        
+      </article>
+    </section><section class="day-panel" data-day-panel="考慮中">
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">10:30 ~ 11:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            
+          </div>
+          <h3>【美食】天下茶屋</h3>
+        </div>
+        
+        <p class="notes">以「富士見三景」之一的絕佳視角聞名<br/>更是日本昭和文豪太宰治曾滯留執筆的名作朝聖聖地<br/>如果還有時間又不介意開山路<br/>有機會可以來邊吃邊賞景</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=12247845102712867305" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">12:30 ~13:30</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">山梨縣</span>
+            
+          </div>
+          <h3>【午餐】富士淺間屋 (暫定)</h3>
+        </div>
+        
+        <p class="notes">如果時間差不多又會餓的話<br/>可以直接在這邊吃午餐</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=4771165513761036926" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">17:01 ~ 17:20</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">移動中</span>
+            
+          </div>
+          <h3>開車 前往 箱根神社</h3>
+        </div>
+        
+        <p class="notes">抓20分鐘<br/>停車場1:箱根神社 参拝者第１駐車場<br/>停車場2:二輪車駐車場</p>
+        
+        
+      </article>
+    
+      <article class="card ">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="time-pill">17:20 ~ 18:00</span>
+            <span class="cat-pill">景點</span>
+            <span class="area-pill">神奈川縣</span>
+            
+          </div>
+          <h3>【景點】箱根神社</h3>
+        </div>
+        <div class="img-grid "><img src="./assets/img_30325a995bc3.jpg" alt="【景點】箱根神社" class="card-img " onclick="openLightbox(this.src)" loading="lazy" /></div>
+        <p class="notes">水上鳥居</p>
+        
+        <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=12314146949413986458" target="_blank" rel="noopener">開啟地圖</a></div>
+      </article>
+    </section>
+      </div>
+
+      <div class="view-section" data-view-panel="expenses">
+        
+            <div class="exp-group">
+              <div class="exp-group-head">
+                <h3>交通</h3>
+                <span>小計 NT$ 31,856 ｜ 單人合計 NT$ 16,019</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>項目</th>
+                      <th>天數</th>
+                      <th class="num">JPY</th>
+                      <th class="num">換算台幣</th>
+                      <th class="num">分攤</th>
+                      <th class="num">單人費用</th>
+                      <th>備註</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    
+                        <tr>
+                          <td>樂桃機票 去程</td>
+                          <td>Day01</td>
+                          <td class="num">-</td>
+                          <td class="num">NT$ 5,190</td>
+                          <td class="num">1 人</td>
+                          <td class="num highlight">NT$ 5,190</td>
+                          <td class="note-cell"></td>
+                        </tr>
+                        <tr>
+                          <td>樂桃機票 回程</td>
+                          <td>Day01</td>
+                          <td class="num">-</td>
+                          <td class="num">NT$ 6,210</td>
+                          <td class="num">1 人</td>
+                          <td class="num highlight">NT$ 6,210</td>
+                          <td class="note-cell"></td>
+                        </tr>
+                        <tr>
+                          <td><a href="https://www2.tocoo.jp/cn/" target="_blank" rel="noopener">日本租車 4日 tocoo  (只會有同等級的車 不保證什麼車)</a></td>
+                          <td>Day01</td>
+                          <td class="num">91,291</td>
+                          <td class="num">NT$ 18,196</td>
+                          <td class="num">5 人</td>
+                          <td class="num highlight">NT$ 3,639</td>
+                          <td class="note-cell">這個雖然比tabirai貴一點
+但包了高速公路Pass
+只是要去便利商店另外領ETC卡
+含高速Pass+T.A.S補償+免責輔助險</td>
+                        </tr>
+                        <tr>
+                          <td>旅程加油費用 (預估)</td>
+                          <td>Day01</td>
+                          <td class="num">8,000</td>
+                          <td class="num">NT$ 1,600</td>
+                          <td class="num">5 人</td>
+                          <td class="num highlight">NT$ 320</td>
+                          <td class="note-cell">出發前初步抓8000日幣
+Googlg map 搜尋 gasoline station</td>
+                        </tr>
+                        <tr>
+                          <td><a href="https://www.jreast.co.jp/zh-CHT/multi/" target="_blank" rel="noopener">成田特快 N&#39;EX</a></td>
+                          <td>Day05</td>
+                          <td class="num">3,300</td>
+                          <td class="num">NT$ 660</td>
+                          <td class="num">1 人</td>
+                          <td class="num highlight">NT$ 660</td>
+                          <td class="note-cell">從澀谷直達成田機場
+預計搭乘13:00左右的成田特快</td>
+                        </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="exp-group">
+              <div class="exp-group-head">
+                <h3>住宿</h3>
+                <span>小計 NT$ 46,715 ｜ 單人合計 NT$ 9,343</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>項目</th>
+                      <th>天數</th>
+                      <th class="num">JPY</th>
+                      <th class="num">換算台幣</th>
+                      <th class="num">分攤</th>
+                      <th class="num">單人費用</th>
+                      <th>備註</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    
+                        <tr>
+                          <td><a href="https://www.booking.com/hotel/jp/imalle-yokohama-isezakicho.zh-tw.html?aid=2127568&amp;label=metagha-link-MRTW-hotel-1987096_dev-desktop_los-1_bw-124_dow-Wednesday_defdate-0_room-0_gstadt-3_rateid-ig_aud-0_gacid-_mcid-50_bc-AB5SGA_ppa-0_clrid-0_ad-0_gstkid-0_checkin-20261125_ppt-GB&amp;sid=5e27fcae4268c4c4296b17c96abcb7cd&amp;all_sr_blocks=198709602_429014845_0_0_0%2C198709602_429014845_0_0_0%2C198709602_429014845_0_0_0&amp;checkin=2026-11-25&amp;checkout=2026-11-26&amp;dest_id=1987096&amp;dest_type=hotel&amp;dist=0&amp;group_adults=3&amp;group_children=0&amp;hapos=1&amp;highlighted_blocks=198709602_429014845_0_0_0%2C198709602_429014845_0_0_0%2C198709602_429014845_0_0_0&amp;hpos=1&amp;matching_block_id=198709602_429014845_0_0_0&amp;no_rooms=3&amp;req_adults=3&amp;req_children=0&amp;room1=A&amp;room2=A&amp;room3=A&amp;sb_price_type=total&amp;sr_order=popularity&amp;sr_pri_blocks=198709602_429014845_0_0_0__288967%2C198709602_429014845_0_0_0__288967%2C198709602_429014845_0_0_0__288967&amp;srepoch=1784902065&amp;srpvid=0e96635791f9083c&amp;type=total&amp;ucfs=1&amp;#_" target="_blank" rel="noopener">橫濱伊勢佐木町伊瑪樂酒店</a></td>
+                          <td>Day01</td>
+                          <td class="num">-</td>
+                          <td class="num">NT$ 3,854</td>
+                          <td class="num">5 人</td>
+                          <td class="num highlight">NT$ 771</td>
+                          <td class="note-cell">不含餐</td>
+                        </tr>
+                        <tr>
+                          <td><a href="https://www.booking.com/hotel/jp/nanpuso.zh-tw.html?aid=367380&amp;label=tian-kong-nowen-quan-vuirachou-fu-shi-he-kou-hu-Z5w6DR365iukH4ZQYZN1TwSM714281892887%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg%3Afi%3Atikwd-16411981836%3Alp9215117%3Ali%3Adem%3Adm%3Appccp%3DUmFuZG9tSVYkc2RlIyh9YfOICo1LOVmedCheM5IsVuI&amp;sid=8d0e63fbc231b1e9b2b45fe562de4f97&amp;all_sr_blocks=36167312_394451789_3_0_0%2C36167312_394451789_2_0_0&amp;checkin=2026-11-26&amp;checkout=2026-11-27&amp;dest_id=-228233&amp;dest_type=city&amp;group_adults=5&amp;group_children=0&amp;hapos=10&amp;highlighted_blocks=36167312_394451789_3_0_0%2C36167312_394451789_2_0_0&amp;hpos=10&amp;matching_block_id=36167312_394451789_3_0_0&amp;no_rooms=2&amp;req_adults=5&amp;req_children=0&amp;room1=A%2CA&amp;room2=A%2CA%2CA&amp;sb_price_type=total&amp;sr_order=popularity&amp;sr_pri_blocks=36167312_394451789_3_0_0__4615380%2C36167312_394451789_2_0_0__3296700&amp;srepoch=1784906501&amp;srpvid=88ec6bffe95800fa&amp;type=total&amp;ucfs=1&amp;" target="_blank" rel="noopener">南風莊酒店 (南普蘇酒店)</a></td>
+                          <td>Day02</td>
+                          <td class="num">-</td>
+                          <td class="num">NT$ 16,609</td>
+                          <td class="num">5 人</td>
+                          <td class="num highlight">NT$ 3,322</td>
+                          <td class="note-cell">2房 不含餐</td>
+                        </tr>
+                        <tr>
+                          <td><a href="https://www.booking.com/hotel/jp/shoji-mount.zh-tw.html" target="_blank" rel="noopener">松傑山酒店 (精進マウントホテル)</a></td>
+                          <td>Day03</td>
+                          <td class="num">-</td>
+                          <td class="num">NT$ 16,146</td>
+                          <td class="num">5 人</td>
+                          <td class="num highlight">NT$ 3,229</td>
+                          <td class="note-cell">2房</td>
+                        </tr>
+                        <tr>
+                          <td><a href="https://www.airbnb.com.tw/rooms/1531722318963181531?adults=5&amp;check_in=2026-11-28&amp;check_out=2026-11-29&amp;search_mode=regular_search&amp;category_tag=Tag%3A8678&amp;photo_id=2548065125&amp;source_impression_id=p3_1785507344_P3m6cjwC4QcLK2Uh&amp;previous_page_section_name=1000&amp;federated_search_id=c1d866c2-b9e1-4d42-b626-7a279c0b1fa5" target="_blank" rel="noopener">日本東京都澀谷的房間 (Airbnb)</a></td>
+                          <td>Day04</td>
+                          <td class="num">-</td>
+                          <td class="num">NT$ 10,106</td>
+                          <td class="num">5 人</td>
+                          <td class="num highlight">NT$ 2,021</td>
+                          <td class="note-cell">Airbnb 鼎鈞預定</td>
+                        </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="exp-group">
+              <div class="exp-group-head">
+                <h3>其他</h3>
+                <span>小計 NT$ 934 ｜ 單人合計 NT$ 934</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>項目</th>
+                      <th>天數</th>
+                      <th class="num">JPY</th>
+                      <th class="num">換算台幣</th>
+                      <th class="num">分攤</th>
+                      <th class="num">單人費用</th>
+                      <th>備註</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    
+                        <tr>
+                          <td>國泰旅平險</td>
+                          <td>Day01</td>
+                          <td class="num">-</td>
+                          <td class="num">NT$ 439</td>
+                          <td class="num">1 人</td>
+                          <td class="num highlight">NT$ 439</td>
+                          <td class="note-cell"></td>
+                        </tr>
+                        <tr>
+                          <td><a href="https://djbcard.com/product/japan-esim-series/" target="_blank" rel="noopener">網路eSIM DJB 暢日卡</a></td>
+                          <td>Day01</td>
+                          <td class="num">-</td>
+                          <td class="num">NT$ 495</td>
+                          <td class="num">1 人</td>
+                          <td class="num highlight">NT$ 495</td>
+                          <td class="note-cell">新戶折扣10%</td>
+                        </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="exp-group">
+              <div class="exp-group-head">
+                <h3>景點</h3>
+                <span>小計 NT$ 4,580 ｜ 單人合計 NT$ 4,580</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>項目</th>
+                      <th>天數</th>
+                      <th class="num">JPY</th>
+                      <th class="num">換算台幣</th>
+                      <th class="num">分攤</th>
+                      <th class="num">單人費用</th>
+                      <th>備註</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    
+                        <tr>
+                          <td>橫濱 空中纜車(來回)+摩天輪 套票</td>
+                          <td>Day01</td>
+                          <td class="num">2,500</td>
+                          <td class="num">NT$ 500</td>
+                          <td class="num">1 人</td>
+                          <td class="num highlight">NT$ 500</td>
+                          <td class="note-cell"></td>
+                        </tr>
+                        <tr>
+                          <td>江島神社 門票</td>
+                          <td>Day02</td>
+                          <td class="num">200</td>
+                          <td class="num">NT$ 40</td>
+                          <td class="num">1 人</td>
+                          <td class="num highlight">NT$ 40</td>
+                          <td class="note-cell"></td>
+                        </tr>
+                        <tr>
+                          <td>早雲山 纜車(來回)</td>
+                          <td>Day02</td>
+                          <td class="num">3,000</td>
+                          <td class="num">NT$ 600</td>
+                          <td class="num">1 人</td>
+                          <td class="num highlight">NT$ 600</td>
+                          <td class="note-cell"></td>
+                        </tr>
+                        <tr>
+                          <td>河口湖 富士山纜車(來回)</td>
+                          <td>Day03</td>
+                          <td class="num">1,200</td>
+                          <td class="num">NT$ 240</td>
+                          <td class="num">1 人</td>
+                          <td class="num highlight">NT$ 240</td>
+                          <td class="note-cell"></td>
+                        </tr>
+                        <tr>
+                          <td><a href="https://rokusanangel.jp/booking/" target="_blank" rel="noopener">63 ANGEL 門票</a></td>
+                          <td>Day04</td>
+                          <td class="num">16,000</td>
+                          <td class="num">NT$ 3,200</td>
+                          <td class="num">1 人</td>
+                          <td class="num highlight">NT$ 3,200</td>
+                          <td class="note-cell">只有我跟孟毅去</td>
+                        </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+      </div>
+
+      <div class="view-section" data-view-panel="prep">
+        <div class="info-card"><h3>行程地圖</h3><iframe src="https://www.google.com/maps/d/embed?mid=1Jcebb2kzdrtccaMQsEJZb-MvDbcMC8I&amp;ll=35.4946837456556%2C139.49387640000003&amp;z=8" referrerpolicy="no-referrer-when-downgrade" class="map-frame" loading="lazy"></iframe></div>
+        <div class="info-card"><h3>VJW 與入境聯繫資料</h3><div class="vjw-list"><div class="vjw-row"><span>https://www.vjw.digital.go.jp/</span><button class="copy-btn" onclick="copyText('https://www.vjw.digital.go.jp/')">複製</button></div><div class="vjw-row"><span>抵達：2026/11/25</span><button class="copy-btn" onclick="copyText('抵達：2026/11/25')">複製</button></div><div class="vjw-row"><span>航空：MM：PEACH AVIATION(APJ)</span><button class="copy-btn" onclick="copyText('航空：MM：PEACH AVIATION(APJ)')">複製</button></div><div class="vjw-row"><span>航班號：626</span><button class="copy-btn" onclick="copyText('航班號：626')">複製</button></div><div class="vjw-row"><span>出發地：TAIPEI</span><button class="copy-btn" onclick="copyText('出發地：TAIPEI')">複製</button></div><div class="vjw-row"><span>郵政編碼：2320031</span><button class="copy-btn" onclick="copyText('郵政編碼：2320031')">複製</button></div><div class="vjw-row"><span>都道府：KANAGAWA KEN</span><button class="copy-btn" onclick="copyText('都道府：KANAGAWA KEN')">複製</button></div><div class="vjw-row"><span>市區町村：YOKOHAMA SHI MINAMI KU</span><button class="copy-btn" onclick="copyText('市區町村：YOKOHAMA SHI MINAMI KU')">複製</button></div><div class="vjw-row"><span>町字、番地：EIRAKUCHO</span><button class="copy-btn" onclick="copyText('町字、番地：EIRAKUCHO')">複製</button></div><div class="vjw-row"><span>酒店名：HOTEL IMALLE YOKOHAMA ISEZAKICHO</span><button class="copy-btn" onclick="copyText('酒店名：HOTEL IMALLE YOKOHAMA ISEZAKICHO')">複製</button></div><div class="vjw-row"><span>電話：0453347373</span><button class="copy-btn" onclick="copyText('電話：0453347373')">複製</button></div><div class="vjw-row"><span>個人基本資料填寫 + 規定確認勾選</span><button class="copy-btn" onclick="copyText('個人基本資料填寫 + 規定確認勾選')">複製</button></div></div></div><div class="info-card"><h3>行程參考資料</h3><ul class="ref-list"><li><a href="https://youtu.be/S7JE1m9F-1k" target="_blank" rel="noopener">https://youtu.be/S7JE1m9F-1k</a></li><li><a href="https://youtu.be/krIOeaT0j3o" target="_blank" rel="noopener">https://youtu.be/krIOeaT0j3o</a></li><li><a href="https://youtu.be/hcvKH_32oSg" target="_blank" rel="noopener">https://youtu.be/hcvKH_32oSg</a></li><li><a href="https://youtu.be/8RMWDkVukNU" target="_blank" rel="noopener">https://youtu.be/8RMWDkVukNU</a></li><li><a href="https://fuji-san.info/zh-tw/index.html" target="_blank" rel="noopener">富士山能見度預測</a></li><li><a href="https://fuji-san.info/en/" target="_blank" rel="noopener">富士山的能見度網址：</a></li><li><a href="https://weather.com/zh-TW/weather/tenday/l/Fujikawaguchiko+Machi+Yamanashi+Japan?canonicalCityId=1a74fabadb636dbec8938588f42a6a4bc56b7e947b1b3bf6bf4d2ebd7ce59f3f" target="_blank" rel="noopener">富士山天氣預測</a></li><li>最大</li><li><a href="https://tc.tabirai.net/car/vehicle/vehicle-type/?VID=61" target="_blank" rel="noopener">https://tc.tabirai.net/car/vehicle/vehicle-type/?VID=61</a></li><li><a href="https://tc.tabirai.net/car/vehicle/vehicle-type/?VID=6" target="_blank" rel="noopener">https://tc.tabirai.net/car/vehicle/vehicle-type/?VID=6</a></li><li>偏大</li><li><a href="https://tc.tabirai.net/car/vehicle/vehicle-type/?VID=29" target="_blank" rel="noopener">https://tc.tabirai.net/car/vehicle/vehicle-type/?VID=29</a></li><li><a href="https://tc.tabirai.net/car/vehicle/vehicle-type/?VID=30" target="_blank" rel="noopener">https://tc.tabirai.net/car/vehicle/vehicle-type/?VID=30</a></li><li>東京還沒有高速公路吃到飽
+所以之後還要另外算高速公路的費用跟油錢</li></ul></div>
+        <h2 style="font-size: 1.15rem; margin: 20px 0 12px;">個人打包清單（勾選狀態會儲存在你的瀏覽器）</h2>
+        <div class="chk-grid">
+            <div class="chk-card">
+              <h3>3C 用品</h3>
+              <ul>
+                <li><label><input type="checkbox" class="local-chk" data-chk-id="0dbfd8a4-c967-466e-b34f-8db094d7f815" /> <span>手機充電線與充電頭</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="2d9e868f-e94c-4e12-a8b7-e68240c8469f" /> <span>行動電源</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="cd7e5f9e-9ca8-4bd4-abd1-fb7106ce1382" /> <span>無線耳機</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="1186b4f0-7f41-47cc-adfa-0eda088d1607" /> <span>自拍棒 / 腳架</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="4c2f2173-7d56-4902-a2a2-9ecdf1b73ea5" /> <span>車用手機架（自駕用）</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="08991914-8f8d-46ce-9718-ea6ae24efd36" /> <span>相機 / GoPro 與電池</span></label></li>
+              </ul>
+            </div>
+            <div class="chk-card">
+              <h3>出國必帶物品</h3>
+              <ul>
+                <li><label><input type="checkbox" class="local-chk" data-chk-id="849fe5c0-d64c-4d0a-a912-ebe5da6357f9" /> <span>護照</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="e2ca8256-587a-44ca-9839-a3dedf12a1c8" /> <span>駕照</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="1f0b4303-0163-40b3-acdb-79b359516e5e" /> <span>駕照日文譯本</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="51e1695d-fcf5-4f93-ad4d-8da904cabbc1" /> <span>錢包日幣</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="07000ed0-2bfe-4d57-a68c-19b0a9aa985d" /> <span>信用卡</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="c20838dd-17e7-4a66-9432-8d6c607c0450" /> <span>網卡 / eSIM</span></label></li>
+              </ul>
+            </div>
+            <div class="chk-card">
+              <h3>生活用品</h3>
+              <ul>
+                <li><label><input type="checkbox" class="local-chk" data-chk-id="bf5d4c41-1534-453d-ab34-73255e42c9ab" /> <span>洗面乳</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="afdb3f92-348a-4127-82d5-1f136d3cbc4a" /> <span>化妝水與防曬乳</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="1e80cc87-05b9-4bb4-9c5a-3c56f02a424e" /> <span>護唇膏</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="3e296b05-c771-4169-bf5e-20bd0b3a776f" /> <span>衛生紙與濕紙巾</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="2dbb1602-be10-4212-a8e4-1d81218eaf50" /> <span>基本衣物與免洗襪</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="29cd7d9a-4e11-47d6-8011-e33983e11e8a" /> <span>摺疊傘</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="f490c482-7f29-421d-b501-c9c9a353889d" /> <span>口罩</span></label></li>
+              </ul>
+            </div>
+            <div class="chk-card">
+              <h3>藥品</h3>
+              <ul>
+                <li><label><input type="checkbox" class="local-chk" data-chk-id="23d77721-ff59-40f9-b453-ac73c0a91aeb" /> <span>胃藥（正露丸、胃散）</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="6fa95f70-7c75-4b72-8dc6-19a346f6d644" /> <span>眼藥水</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="0d0d791e-c284-49d5-b119-ae815e87a24b" /> <span>過敏藥（噴鼻劑、藥丸）</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="d253e893-52fa-4fca-a82c-ebf0e59ae42d" /> <span>止痛藥 / OK 繃</span></label></li>
+              </ul>
+            </div></div>
+      </div>
+    </main>
+  </div>
+
+  <div id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightbox-img" src="" alt="preview" />
+  </div>
+
+  <script>
+    const META = {"tripId":"e4539e7b-6f75-4967-a7f3-3e2f6f38d709","title":"2026/11 日本 東京自駕遊 橫濱 鎌倉 箱根 富士山"};
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelector('[data-view-panel="' + btn.dataset.view + '"]').classList.add('active');
+      });
+    });
+    document.querySelectorAll('.day-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.day-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.day-panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.querySelector('[data-day-panel="' + tab.dataset.day + '"]').classList.add('active');
+      });
+    });
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function copyText(txt) {
+      navigator.clipboard.writeText(txt);
+    }
+    const storageKey = 'travel_chk_' + META.tripId;
+    const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+    document.querySelectorAll('.local-chk').forEach(el => {
+      const id = el.dataset.chkId;
+      if (saved[id]) el.checked = true;
+      el.addEventListener('change', () => {
+        saved[id] = el.checked;
+        localStorage.setItem(storageKey, JSON.stringify(saved));
+      });
+    });
+  </script>
+</body>
+</html>
