@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive" />
   <title>2026/11 日本 東京自駕遊 橫濱 鎌倉 箱根 富士山</title>
   <style>
     :root { --bg: #0f131a; --card: #171d27; --border: #263042; --text: #eef2f8; --muted: #94a3b8; --accent: #38bdf8; --accent-soft: rgba(56,189,248,0.14); }
@@ -38,12 +40,23 @@
     .detail-box summary { cursor: pointer; color: var(--accent); font-weight: 600; user-select: none; }
     .detail-body { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.08); color: #dbe5f3; line-height: 1.65; word-break: break-word; }
     .empty.small { padding: 20px; font-size: 0.85rem; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
-    .card.backup { border-style: dashed; opacity: 0.9; }
+    .card { background: var(--card); border: 1px solid var(--border); border-left-width: 4px; border-radius: 14px; padding: 16px; }
+    .card.cat-transit { border-left-color: #a78bfa; background: linear-gradient(90deg, rgba(167,139,250,0.09), var(--card) 55%); }
+    .card.cat-spot { border-left-color: #38bdf8; background: linear-gradient(90deg, rgba(56,189,248,0.08), var(--card) 55%); }
+    .card.cat-food { border-left-color: #fbbf24; background: linear-gradient(90deg, rgba(251,191,36,0.09), var(--card) 55%); }
+    .card.cat-hotel { border-left-color: #34d399; background: linear-gradient(90deg, rgba(52,211,153,0.09), var(--card) 55%); }
+    .card.cat-shop { border-left-color: #f472b6; background: linear-gradient(90deg, rgba(244,114,182,0.09), var(--card) 55%); }
+    .card.backup { border-top-style: dashed; border-right-style: dashed; border-bottom-style: dashed; opacity: 0.92; }
     .card-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; font-size: 0.78rem; }
     .time-pill { background: #1e293b; color: #f8fafc; padding: 2px 8px; border-radius: 6px; font-weight: 600; }
-    .cat-pill { background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 6px; }
+    .cat-pill { background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 6px; font-weight: 600; }
+    .cat-pill.cat-transit { background: rgba(167,139,250,0.2); color: #c4b5fd; }
+    .cat-pill.cat-spot { background: rgba(56,189,248,0.2); color: #7dd3fc; }
+    .cat-pill.cat-food { background: rgba(251,191,36,0.2); color: #fcd34d; }
+    .cat-pill.cat-hotel { background: rgba(52,211,153,0.2); color: #6ee7b7; }
+    .cat-pill.cat-shop { background: rgba(244,114,182,0.2); color: #f9a8d4; }
     .area-pill { background: rgba(148,163,184,0.14); color: #cbd5e1; padding: 2px 8px; border-radius: 6px; }
+    .area-pill.moving { background: rgba(167,139,250,0.22); color: #c4b5fd; font-weight: 600; }
     .backup-pill { background: rgba(245,158,11,0.18); color: #fbbf24; padding: 2px 8px; border-radius: 6px; }
     .card h3 { margin: 0 0 8px; font-size: 1.1rem; }
     .notes { margin: 8px 0 0; color: #cbd5e1; font-size: 0.92rem; }
@@ -105,11 +118,11 @@
             <div class="board-col-head"><span>Day01</span><span class="col-count">12</span></div>
             <div class="board-col-body">
               
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             
-            <span class="cat-pill">交通</span>
+            <span class="cat-pill cat-transit">交通</span>
             
             
           </div>
@@ -121,12 +134,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">10:40 ~14:55</span>
-            <span class="cat-pill">交通</span>
-            <span class="area-pill">千葉縣</span>
+            <span class="cat-pill cat-transit">交通</span>
+            <span class="area-pill ">千葉縣</span>
             
           </div>
           <h3>【抵達】成田機場</h3>
@@ -137,12 +150,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">14:55 ~17:00</span>
-            <span class="cat-pill">交通</span>
-            <span class="area-pill">千葉縣</span>
+            <span class="cat-pill cat-transit">交通</span>
+            <span class="area-pill ">千葉縣</span>
             
           </div>
           <h3>【交通】入境+機場租車 Nissan Car Rental</h3>
@@ -153,12 +166,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">17:00 ~ 19:00</span>
-            <span class="cat-pill">交通</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-transit">交通</span>
+            <span class="area-pill moving">移動中</span>
             
           </div>
           <h3>開車 前往 橫濱地標大廈</h3>
@@ -169,12 +182,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-food ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">19:00 ~ 20:00</span>
-            <span class="cat-pill">覓食</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-food">覓食</span>
+            <span class="area-pill ">神奈川縣</span>
             
           </div>
           <h3>【美食】AFURI 橫濱地標廣場</h3>
@@ -185,12 +198,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=12897582313893747685" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://youtu.be/ysDizW2aF4A?t=176" target="_blank" rel="noopener">參考資料</a></div>
       </article>
     
-      <article class="card backup">
+      <article class="card cat-food backup">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">19:00 ~ 20:00</span>
-            <span class="cat-pill">覓食</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-food">覓食</span>
+            <span class="area-pill ">神奈川縣</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>【美食】SHAKE SHACK 港未來店</h3>
@@ -201,12 +214,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=10004402267350698737" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://youtu.be/ysDizW2aF4A?t=336" target="_blank" rel="noopener">參考資料</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">20:00 ~ 21:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">神奈川縣</span>
             
           </div>
           <h3>【景點】橫濱地標大廈</h3>
@@ -217,12 +230,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=3918675977910405319" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">21:00 ~ 22:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">神奈川縣</span>
             
           </div>
           <h3>【景點】YOKOHAMA AIR CABIN Sakuragicho Station 空中纜車</h3>
@@ -233,12 +246,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=9225832996649389793" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">21:00 ~ 22:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">神奈川縣</span>
             
           </div>
           <h3>【景點】橫濱紅磚倉庫</h3>
@@ -249,12 +262,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=338496384588480150" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">21:00 ~ 22:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">神奈川縣</span>
             
           </div>
           <h3>【景點】摩天輪 COSMOCLOCK 21</h3>
@@ -265,12 +278,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=17344898812111166866" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">神奈川縣</span>
             
           </div>
           <h3>【住宿】橫濱伊勢佐木町伊瑪樂酒店</h3>
@@ -281,12 +294,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">神奈川縣</span>
             
           </div>
           <h3>【宵夜】未定</h3>
@@ -302,12 +315,12 @@
             <div class="board-col-head"><span>Day02</span><span class="col-count">11</span></div>
             <div class="board-col-body">
               
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">09:00 ~ 10:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">神奈川縣</span>
             
           </div>
           <h3>【早餐】未定</h3>
@@ -318,12 +331,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">10:00 ~ 11:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             
           </div>
           <h3>開車 前往 江之島</h3>
@@ -334,12 +347,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">11:00 ~ 13:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">神奈川縣</span>
             
           </div>
           <h3>【景點】江之島</h3>
@@ -350,12 +363,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=359823462250470124" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">11:00 ~ 13:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">神奈川縣</span>
             
           </div>
           <h3>【景點】江島神社 三神社 邊津宮 中津宮 奧津宮</h3>
@@ -366,12 +379,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.app.goo.gl/CWXntx2mYcanWRgY7" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">11:00 ~ 13:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">神奈川縣</span>
             
           </div>
           <h3>【景點】江之島海蠟燭展望燈塔</h3>
@@ -382,12 +395,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.app.goo.gl/4d5NqXozngkh8RKQ8" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">11:00 ~ 13:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">神奈川縣</span>
             
           </div>
           <h3>【午餐】未定</h3>
@@ -398,12 +411,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">13:00 ~ 14:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             
           </div>
           <h3>開車 前往 早雲山站 (箱根纜車)</h3>
@@ -414,12 +427,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">14:30 ~ 16:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">神奈川縣</span>
             
           </div>
           <h3>【纜車】早雲山站 (箱根纜車)</h3>
@@ -430,12 +443,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.app.goo.gl/vXH68pZxNNoWEsN4A" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://gototravel.tw/hakone-ropeaway" target="_blank" rel="noopener">參考資料</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">17:00 ~ 18:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">神奈川縣</span>
             
           </div>
           <h3>【晚餐】炸豆腐排老店 田むら銀かつ亭 (可選)</h3>
@@ -446,12 +459,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.app.goo.gl/MrY82rgW1oJvs5Tu9" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://youtu.be/PHmDh3-GtQY?t=282" target="_blank" rel="noopener">參考資料</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">18:00 ~ 18:40</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             
           </div>
           <h3>開車 前往 南風莊酒店</h3>
@@ -462,12 +475,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">18:40 ~ 隨意</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">神奈川縣</span>
             
           </div>
           <h3>【住宿】南風莊酒店 (南普蘇酒店)</h3>
@@ -483,12 +496,12 @@
             <div class="board-col-head"><span>Day03</span><span class="col-count">19</span></div>
             <div class="board-col-body">
               
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">08:00 ~ 09:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">神奈川縣</span>
             
           </div>
           <h3>【早餐】未定</h3>
@@ -499,12 +512,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">09:00 ~ 10:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             
           </div>
           <h3>開車 前往 明神山 Panorama 台</h3>
@@ -515,12 +528,12 @@
         
       </article>
     
-      <article class="card backup">
+      <article class="card cat-spot backup">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">10:30 ~ 11:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>【景點】明神山 Panorama 台</h3>
@@ -531,12 +544,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=8576195523640194789" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://www.threads.com/@aididigo/post/DbKsNGKiSet" target="_blank" rel="noopener">參考資料</a></div>
       </article>
     
-      <article class="card backup">
+      <article class="card cat-transit backup">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">11:00 ~ 11:10</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>開車 前往 山中湖交流廣場Kirara</h3>
@@ -547,12 +560,12 @@
         
       </article>
     
-      <article class="card backup">
+      <article class="card cat-spot backup">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">11:10 ~ 11:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>【景點】山中湖交流廣場Kirara</h3>
@@ -563,12 +576,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=633137610743814398" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://www.threads.com/@aididigo/post/DbKsNGKiSet" target="_blank" rel="noopener">參考資料</a></div>
       </article>
     
-      <article class="card backup">
+      <article class="card cat-transit backup">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">12:00 ~ 12:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>開車 前往 北口本宮富士淺間神社</h3>
@@ -579,12 +592,12 @@
         
       </article>
     
-      <article class="card backup">
+      <article class="card cat-transit backup">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">12:00 ~ 12:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>開車 前往 新倉山淺間公園</h3>
@@ -595,12 +608,12 @@
         
       </article>
     
-      <article class="card backup">
+      <article class="card cat-spot backup">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">12:30 ~ 13:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>【景點】(1) 北口本宮富士淺間神社</h3>
@@ -611,12 +624,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=3827357306305158654" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://www.threads.com/@aididigo/post/DbKsNGKiSet" target="_blank" rel="noopener">參考資料</a></div>
       </article>
     
-      <article class="card backup">
+      <article class="card cat-spot backup">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">12:30 ~ 13:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>【景點】(2) 新倉山淺間公園</h3>
@@ -627,12 +640,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.app.goo.gl/YftYw8LiTGep5UeFA" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://youtu.be/FJ83KwZUBMk?t=70" target="_blank" rel="noopener">參考資料</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">13:30 ~ 14:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             
           </div>
           <h3>【午餐】未定</h3>
@@ -643,12 +656,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">14:30 ~ 14:50</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             
           </div>
           <h3>開車 前往 河口湖 富士山纜車</h3>
@@ -659,12 +672,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">14:50 ~ 17:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             
           </div>
           <h3>【景點】河口湖天上山公園</h3>
@@ -675,12 +688,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=18411347041651092919" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card backup">
+      <article class="card cat-spot backup">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">14:50 ~ 17:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>【纜車】河口湖 富士山纜車</h3>
@@ -691,12 +704,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=18411347041651092919" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">19:00 ~19:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             
           </div>
           <h3>【住宿】松傑山酒店 (精進マウントホテル)</h3>
@@ -707,12 +720,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=4699896832611963442" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             
           </div>
           <h3>開車 前往 富士山遙拜所</h3>
@@ -723,12 +736,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             
           </div>
           <h3>【景點】河口湖楓葉迴廊 (備案)</h3>
@@ -739,12 +752,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=1915856053424014205" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             
           </div>
           <h3>開車 前往 松傑山酒店</h3>
@@ -755,12 +768,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             
           </div>
           <h3>【晚餐】未定</h3>
@@ -771,12 +784,12 @@
         
       </article>
     
-      <article class="card backup">
+      <article class="card cat-spot backup">
         <div class="card-header">
           <div class="card-meta">
             
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>【景點】富士山遙拜所 (河口淺間神社遙拜所)</h3>
@@ -792,12 +805,12 @@
             <div class="board-col-head"><span>Day04</span><span class="col-count">20</span></div>
             <div class="board-col-body">
               
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">09:00 ~ 10:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             
           </div>
           <h3>【早餐】未定</h3>
@@ -808,12 +821,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">10:00 ~ 10:15</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             
           </div>
           <h3>開車 前往 西湖 療癒之里 根場</h3>
@@ -824,12 +837,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=16397440285013634023" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card backup">
+      <article class="card cat-spot backup">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">10:15 ~ 11:15</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>【景點】西湖 療癒之里 根場</h3>
@@ -840,12 +853,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">11:15 ~ 11:20</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             
           </div>
           <h3>開車 前往 西湖</h3>
@@ -856,12 +869,12 @@
         
       </article>
     
-      <article class="card backup">
+      <article class="card cat-spot backup">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">11:20 ~ 11:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>【景點】西湖</h3>
@@ -872,12 +885,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=3965890516147199940" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">11:30 ~ 11:45</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             
           </div>
           <h3>開車 前往 大石公園</h3>
@@ -888,12 +901,12 @@
         
       </article>
     
-      <article class="card backup">
+      <article class="card cat-spot backup">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">11:45 ~ 12:15</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>【景點】大石公園</h3>
@@ -904,12 +917,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=11686369390762469636" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://youtu.be/ZDWqLiFv-n8?t=457" target="_blank" rel="noopener">參考資料</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">12:15 ~ 13:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             
           </div>
           <h3>開車 前往 談合坂服務區 (上行）</h3>
@@ -920,12 +933,12 @@
         
       </article>
     
-      <article class="card backup">
+      <article class="card cat-spot backup">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">13:00 ~ 13:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>【休息站】談合坂服務區 (上行）</h3>
@@ -936,12 +949,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=7605333912133672490" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">13:30 ~ 14:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             
           </div>
           <h3>開車 前往 還車+加油</h3>
@@ -952,12 +965,12 @@
         
       </article>
     
-      <article class="card backup">
+      <article class="card cat-spot backup">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">16:00 ~ 16:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">澀谷區</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">澀谷區</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>【還車】Nissan Rent-a-car 澀谷</h3>
@@ -968,12 +981,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.app.goo.gl/RthrMskbCh8VVaoj6" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">16:30 ~ 17:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             
           </div>
           <h3>走路或叫車 前往 airbnb 放置行李</h3>
@@ -984,12 +997,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">19:20 ~ </span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             
           </div>
           <h3>JR+走路 前往 澀谷SKY</h3>
@@ -1000,12 +1013,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">22:00 ~ 結束</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">澀谷區</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">澀谷區</span>
             
           </div>
           <h3>【表演】Rokusan Angel (Burlesque Tokyo)</h3>
@@ -1016,12 +1029,12 @@
         <div class="card-actions"><a class="btn-link secondary" href="https://youtu.be/1eyDsUxof8o" target="_blank" rel="noopener">參考資料</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">澀谷區</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">澀谷區</span>
             
           </div>
           <h3>【住宿】日本東京都澀谷的房間 (Airbnb)</h3>
@@ -1032,12 +1045,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">澀谷區</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">澀谷區</span>
             
           </div>
           <h3>【宵夜】未定</h3>
@@ -1048,12 +1061,12 @@
         
       </article>
     
-      <article class="card backup">
+      <article class="card cat-spot backup">
         <div class="card-header">
           <div class="card-meta">
             
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>【美食】食事処 里山</h3>
@@ -1064,12 +1077,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=10047254265192756672" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card backup">
+      <article class="card cat-spot backup">
         <div class="card-header">
           <div class="card-meta">
             
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>【美食】ソバ店みずも</h3>
@@ -1080,12 +1093,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=1161106035196895315" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card backup">
+      <article class="card cat-spot backup">
         <div class="card-header">
           <div class="card-meta">
             
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>【午餐】未定</h3>
@@ -1096,12 +1109,12 @@
         
       </article>
     
-      <article class="card backup">
+      <article class="card cat-spot backup">
         <div class="card-header">
           <div class="card-meta">
             
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">澀谷區</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">澀谷區</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>【景點+逛街】澀谷SKY</h3>
@@ -1117,12 +1130,12 @@
             <div class="board-col-head"><span>Day05</span><span class="col-count">5</span></div>
             <div class="board-col-body">
               
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">09:00 ~ 10:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">澀谷區</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">澀谷區</span>
             
           </div>
           <h3>【早餐】未定</h3>
@@ -1133,12 +1146,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">10:00 ~ 12:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">澀谷區</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">澀谷區</span>
             
           </div>
           <h3>【景點】未定</h3>
@@ -1149,12 +1162,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">10:00 ~ 12:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">澀谷區</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">澀谷區</span>
             
           </div>
           <h3>【午餐】未定</h3>
@@ -1165,12 +1178,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">12:14 ~ 13:26</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             
           </div>
           <h3>JR 前往 成田機場</h3>
@@ -1181,12 +1194,12 @@
         
       </article>
     
-      <article class="card backup">
+      <article class="card cat-transit backup">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">13:26 ~ 20:00</span>
-            <span class="cat-pill">交通</span>
-            <span class="area-pill">千葉縣</span>
+            <span class="cat-pill cat-transit">交通</span>
+            <span class="area-pill ">千葉縣</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>【返程】成田機場</h3>
@@ -1202,12 +1215,12 @@
             <div class="board-col-head"><span>考慮中</span><span class="col-count">4</span></div>
             <div class="board-col-body">
               
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">10:30 ~ 11:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             
           </div>
           <h3>【美食】天下茶屋</h3>
@@ -1218,12 +1231,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=12247845102712867305" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">12:30 ~13:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             
           </div>
           <h3>【午餐】富士淺間屋 (暫定)</h3>
@@ -1234,12 +1247,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=4771165513761036926" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">17:01 ~ 17:20</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             
           </div>
           <h3>開車 前往 箱根神社</h3>
@@ -1250,12 +1263,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">17:20 ~ 18:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">神奈川縣</span>
             
           </div>
           <h3>【景點】箱根神社</h3>
@@ -1270,11 +1283,11 @@
           </div>
     </div>
   </section><section class="day-panel" data-day-panel="Day01">
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             
-            <span class="cat-pill">交通</span>
+            <span class="cat-pill cat-transit">交通</span>
             
             
           </div>
@@ -1286,12 +1299,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">10:40 ~14:55</span>
-            <span class="cat-pill">交通</span>
-            <span class="area-pill">千葉縣</span>
+            <span class="cat-pill cat-transit">交通</span>
+            <span class="area-pill ">千葉縣</span>
             
           </div>
           <h3>【抵達】成田機場</h3>
@@ -1302,12 +1315,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">14:55 ~17:00</span>
-            <span class="cat-pill">交通</span>
-            <span class="area-pill">千葉縣</span>
+            <span class="cat-pill cat-transit">交通</span>
+            <span class="area-pill ">千葉縣</span>
             
           </div>
           <h3>【交通】入境+機場租車 Nissan Car Rental</h3>
@@ -1318,12 +1331,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">17:00 ~ 19:00</span>
-            <span class="cat-pill">交通</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-transit">交通</span>
+            <span class="area-pill moving">移動中</span>
             
           </div>
           <h3>開車 前往 橫濱地標大廈</h3>
@@ -1334,12 +1347,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-food ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">19:00 ~ 20:00</span>
-            <span class="cat-pill">覓食</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-food">覓食</span>
+            <span class="area-pill ">神奈川縣</span>
             
           </div>
           <h3>【美食】AFURI 橫濱地標廣場</h3>
@@ -1350,12 +1363,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=12897582313893747685" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://youtu.be/ysDizW2aF4A?t=176" target="_blank" rel="noopener">參考資料</a></div>
       </article>
     
-      <article class="card backup">
+      <article class="card cat-food backup">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">19:00 ~ 20:00</span>
-            <span class="cat-pill">覓食</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-food">覓食</span>
+            <span class="area-pill ">神奈川縣</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>【美食】SHAKE SHACK 港未來店</h3>
@@ -1366,12 +1379,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=10004402267350698737" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://youtu.be/ysDizW2aF4A?t=336" target="_blank" rel="noopener">參考資料</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">20:00 ~ 21:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">神奈川縣</span>
             
           </div>
           <h3>【景點】橫濱地標大廈</h3>
@@ -1382,12 +1395,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=3918675977910405319" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">21:00 ~ 22:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">神奈川縣</span>
             
           </div>
           <h3>【景點】YOKOHAMA AIR CABIN Sakuragicho Station 空中纜車</h3>
@@ -1398,12 +1411,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=9225832996649389793" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">21:00 ~ 22:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">神奈川縣</span>
             
           </div>
           <h3>【景點】橫濱紅磚倉庫</h3>
@@ -1414,12 +1427,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=338496384588480150" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">21:00 ~ 22:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">神奈川縣</span>
             
           </div>
           <h3>【景點】摩天輪 COSMOCLOCK 21</h3>
@@ -1430,12 +1443,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=17344898812111166866" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">神奈川縣</span>
             
           </div>
           <h3>【住宿】橫濱伊勢佐木町伊瑪樂酒店</h3>
@@ -1446,12 +1459,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">神奈川縣</span>
             
           </div>
           <h3>【宵夜】未定</h3>
@@ -1462,12 +1475,12 @@
         
       </article>
     </section><section class="day-panel" data-day-panel="Day02">
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">09:00 ~ 10:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">神奈川縣</span>
             
           </div>
           <h3>【早餐】未定</h3>
@@ -1478,12 +1491,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">10:00 ~ 11:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             
           </div>
           <h3>開車 前往 江之島</h3>
@@ -1494,12 +1507,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">11:00 ~ 13:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">神奈川縣</span>
             
           </div>
           <h3>【景點】江之島</h3>
@@ -1510,12 +1523,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=359823462250470124" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">11:00 ~ 13:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">神奈川縣</span>
             
           </div>
           <h3>【景點】江島神社 三神社 邊津宮 中津宮 奧津宮</h3>
@@ -1526,12 +1539,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.app.goo.gl/CWXntx2mYcanWRgY7" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">11:00 ~ 13:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">神奈川縣</span>
             
           </div>
           <h3>【景點】江之島海蠟燭展望燈塔</h3>
@@ -1542,12 +1555,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.app.goo.gl/4d5NqXozngkh8RKQ8" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">11:00 ~ 13:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">神奈川縣</span>
             
           </div>
           <h3>【午餐】未定</h3>
@@ -1558,12 +1571,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">13:00 ~ 14:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             
           </div>
           <h3>開車 前往 早雲山站 (箱根纜車)</h3>
@@ -1574,12 +1587,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">14:30 ~ 16:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">神奈川縣</span>
             
           </div>
           <h3>【纜車】早雲山站 (箱根纜車)</h3>
@@ -1590,12 +1603,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.app.goo.gl/vXH68pZxNNoWEsN4A" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://gototravel.tw/hakone-ropeaway" target="_blank" rel="noopener">參考資料</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">17:00 ~ 18:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">神奈川縣</span>
             
           </div>
           <h3>【晚餐】炸豆腐排老店 田むら銀かつ亭 (可選)</h3>
@@ -1606,12 +1619,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.app.goo.gl/MrY82rgW1oJvs5Tu9" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://youtu.be/PHmDh3-GtQY?t=282" target="_blank" rel="noopener">參考資料</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">18:00 ~ 18:40</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             
           </div>
           <h3>開車 前往 南風莊酒店</h3>
@@ -1622,12 +1635,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">18:40 ~ 隨意</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">神奈川縣</span>
             
           </div>
           <h3>【住宿】南風莊酒店 (南普蘇酒店)</h3>
@@ -1638,12 +1651,12 @@
         
       </article>
     </section><section class="day-panel" data-day-panel="Day03">
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">08:00 ~ 09:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">神奈川縣</span>
             
           </div>
           <h3>【早餐】未定</h3>
@@ -1654,12 +1667,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">09:00 ~ 10:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             
           </div>
           <h3>開車 前往 明神山 Panorama 台</h3>
@@ -1670,12 +1683,12 @@
         
       </article>
     
-      <article class="card backup">
+      <article class="card cat-spot backup">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">10:30 ~ 11:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>【景點】明神山 Panorama 台</h3>
@@ -1686,12 +1699,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=8576195523640194789" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://www.threads.com/@aididigo/post/DbKsNGKiSet" target="_blank" rel="noopener">參考資料</a></div>
       </article>
     
-      <article class="card backup">
+      <article class="card cat-transit backup">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">11:00 ~ 11:10</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>開車 前往 山中湖交流廣場Kirara</h3>
@@ -1702,12 +1715,12 @@
         
       </article>
     
-      <article class="card backup">
+      <article class="card cat-spot backup">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">11:10 ~ 11:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>【景點】山中湖交流廣場Kirara</h3>
@@ -1718,12 +1731,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=633137610743814398" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://www.threads.com/@aididigo/post/DbKsNGKiSet" target="_blank" rel="noopener">參考資料</a></div>
       </article>
     
-      <article class="card backup">
+      <article class="card cat-transit backup">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">12:00 ~ 12:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>開車 前往 北口本宮富士淺間神社</h3>
@@ -1734,12 +1747,12 @@
         
       </article>
     
-      <article class="card backup">
+      <article class="card cat-transit backup">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">12:00 ~ 12:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>開車 前往 新倉山淺間公園</h3>
@@ -1750,12 +1763,12 @@
         
       </article>
     
-      <article class="card backup">
+      <article class="card cat-spot backup">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">12:30 ~ 13:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>【景點】(1) 北口本宮富士淺間神社</h3>
@@ -1766,12 +1779,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=3827357306305158654" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://www.threads.com/@aididigo/post/DbKsNGKiSet" target="_blank" rel="noopener">參考資料</a></div>
       </article>
     
-      <article class="card backup">
+      <article class="card cat-spot backup">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">12:30 ~ 13:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>【景點】(2) 新倉山淺間公園</h3>
@@ -1782,12 +1795,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.app.goo.gl/YftYw8LiTGep5UeFA" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://youtu.be/FJ83KwZUBMk?t=70" target="_blank" rel="noopener">參考資料</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">13:30 ~ 14:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             
           </div>
           <h3>【午餐】未定</h3>
@@ -1798,12 +1811,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">14:30 ~ 14:50</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             
           </div>
           <h3>開車 前往 河口湖 富士山纜車</h3>
@@ -1814,12 +1827,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">14:50 ~ 17:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             
           </div>
           <h3>【景點】河口湖天上山公園</h3>
@@ -1830,12 +1843,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=18411347041651092919" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card backup">
+      <article class="card cat-spot backup">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">14:50 ~ 17:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>【纜車】河口湖 富士山纜車</h3>
@@ -1846,12 +1859,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=18411347041651092919" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">19:00 ~19:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             
           </div>
           <h3>【住宿】松傑山酒店 (精進マウントホテル)</h3>
@@ -1862,12 +1875,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=4699896832611963442" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             
           </div>
           <h3>開車 前往 富士山遙拜所</h3>
@@ -1878,12 +1891,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             
           </div>
           <h3>【景點】河口湖楓葉迴廊 (備案)</h3>
@@ -1894,12 +1907,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=1915856053424014205" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             
           </div>
           <h3>開車 前往 松傑山酒店</h3>
@@ -1910,12 +1923,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             
           </div>
           <h3>【晚餐】未定</h3>
@@ -1926,12 +1939,12 @@
         
       </article>
     
-      <article class="card backup">
+      <article class="card cat-spot backup">
         <div class="card-header">
           <div class="card-meta">
             
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>【景點】富士山遙拜所 (河口淺間神社遙拜所)</h3>
@@ -1942,12 +1955,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=12497809727370112236" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://youtu.be/Zyrl5WhjjrE?t=717" target="_blank" rel="noopener">參考資料</a></div>
       </article>
     </section><section class="day-panel" data-day-panel="Day04">
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">09:00 ~ 10:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             
           </div>
           <h3>【早餐】未定</h3>
@@ -1958,12 +1971,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">10:00 ~ 10:15</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             
           </div>
           <h3>開車 前往 西湖 療癒之里 根場</h3>
@@ -1974,12 +1987,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=16397440285013634023" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card backup">
+      <article class="card cat-spot backup">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">10:15 ~ 11:15</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>【景點】西湖 療癒之里 根場</h3>
@@ -1990,12 +2003,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">11:15 ~ 11:20</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             
           </div>
           <h3>開車 前往 西湖</h3>
@@ -2006,12 +2019,12 @@
         
       </article>
     
-      <article class="card backup">
+      <article class="card cat-spot backup">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">11:20 ~ 11:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>【景點】西湖</h3>
@@ -2022,12 +2035,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=3965890516147199940" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">11:30 ~ 11:45</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             
           </div>
           <h3>開車 前往 大石公園</h3>
@@ -2038,12 +2051,12 @@
         
       </article>
     
-      <article class="card backup">
+      <article class="card cat-spot backup">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">11:45 ~ 12:15</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>【景點】大石公園</h3>
@@ -2054,12 +2067,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=11686369390762469636" target="_blank" rel="noopener">開啟地圖</a><a class="btn-link secondary" href="https://youtu.be/ZDWqLiFv-n8?t=457" target="_blank" rel="noopener">參考資料</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">12:15 ~ 13:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             
           </div>
           <h3>開車 前往 談合坂服務區 (上行）</h3>
@@ -2070,12 +2083,12 @@
         
       </article>
     
-      <article class="card backup">
+      <article class="card cat-spot backup">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">13:00 ~ 13:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>【休息站】談合坂服務區 (上行）</h3>
@@ -2086,12 +2099,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=7605333912133672490" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">13:30 ~ 14:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             
           </div>
           <h3>開車 前往 還車+加油</h3>
@@ -2102,12 +2115,12 @@
         
       </article>
     
-      <article class="card backup">
+      <article class="card cat-spot backup">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">16:00 ~ 16:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">澀谷區</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">澀谷區</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>【還車】Nissan Rent-a-car 澀谷</h3>
@@ -2118,12 +2131,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.app.goo.gl/RthrMskbCh8VVaoj6" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">16:30 ~ 17:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             
           </div>
           <h3>走路或叫車 前往 airbnb 放置行李</h3>
@@ -2134,12 +2147,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">19:20 ~ </span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             
           </div>
           <h3>JR+走路 前往 澀谷SKY</h3>
@@ -2150,12 +2163,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">22:00 ~ 結束</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">澀谷區</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">澀谷區</span>
             
           </div>
           <h3>【表演】Rokusan Angel (Burlesque Tokyo)</h3>
@@ -2166,12 +2179,12 @@
         <div class="card-actions"><a class="btn-link secondary" href="https://youtu.be/1eyDsUxof8o" target="_blank" rel="noopener">參考資料</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">澀谷區</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">澀谷區</span>
             
           </div>
           <h3>【住宿】日本東京都澀谷的房間 (Airbnb)</h3>
@@ -2182,12 +2195,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">澀谷區</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">澀谷區</span>
             
           </div>
           <h3>【宵夜】未定</h3>
@@ -2198,12 +2211,12 @@
         
       </article>
     
-      <article class="card backup">
+      <article class="card cat-spot backup">
         <div class="card-header">
           <div class="card-meta">
             
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>【美食】食事処 里山</h3>
@@ -2214,12 +2227,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=10047254265192756672" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card backup">
+      <article class="card cat-spot backup">
         <div class="card-header">
           <div class="card-meta">
             
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>【美食】ソバ店みずも</h3>
@@ -2230,12 +2243,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=1161106035196895315" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card backup">
+      <article class="card cat-spot backup">
         <div class="card-header">
           <div class="card-meta">
             
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>【午餐】未定</h3>
@@ -2246,12 +2259,12 @@
         
       </article>
     
-      <article class="card backup">
+      <article class="card cat-spot backup">
         <div class="card-header">
           <div class="card-meta">
             
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">澀谷區</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">澀谷區</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>【景點+逛街】澀谷SKY</h3>
@@ -2262,12 +2275,12 @@
         
       </article>
     </section><section class="day-panel" data-day-panel="Day05">
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">09:00 ~ 10:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">澀谷區</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">澀谷區</span>
             
           </div>
           <h3>【早餐】未定</h3>
@@ -2278,12 +2291,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">10:00 ~ 12:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">澀谷區</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">澀谷區</span>
             
           </div>
           <h3>【景點】未定</h3>
@@ -2294,12 +2307,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">10:00 ~ 12:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">澀谷區</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">澀谷區</span>
             
           </div>
           <h3>【午餐】未定</h3>
@@ -2310,12 +2323,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">12:14 ~ 13:26</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             
           </div>
           <h3>JR 前往 成田機場</h3>
@@ -2326,12 +2339,12 @@
         
       </article>
     
-      <article class="card backup">
+      <article class="card cat-transit backup">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">13:26 ~ 20:00</span>
-            <span class="cat-pill">交通</span>
-            <span class="area-pill">千葉縣</span>
+            <span class="cat-pill cat-transit">交通</span>
+            <span class="area-pill ">千葉縣</span>
             <span class="backup-pill">備案</span>
           </div>
           <h3>【返程】成田機場</h3>
@@ -2342,12 +2355,12 @@
         
       </article>
     </section><section class="day-panel" data-day-panel="考慮中">
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">10:30 ~ 11:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             
           </div>
           <h3>【美食】天下茶屋</h3>
@@ -2358,12 +2371,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=12247845102712867305" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">12:30 ~13:30</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">山梨縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">山梨縣</span>
             
           </div>
           <h3>【午餐】富士淺間屋 (暫定)</h3>
@@ -2374,12 +2387,12 @@
         <div class="card-actions"><a class="btn-link" href="https://maps.google.com/?cid=4771165513761036926" target="_blank" rel="noopener">開啟地圖</a></div>
       </article>
     
-      <article class="card ">
+      <article class="card cat-transit ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">17:01 ~ 17:20</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">移動中</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill moving">移動中</span>
             
           </div>
           <h3>開車 前往 箱根神社</h3>
@@ -2390,12 +2403,12 @@
         
       </article>
     
-      <article class="card ">
+      <article class="card cat-spot ">
         <div class="card-header">
           <div class="card-meta">
             <span class="time-pill">17:20 ~ 18:00</span>
-            <span class="cat-pill">景點</span>
-            <span class="area-pill">神奈川縣</span>
+            <span class="cat-pill cat-spot">景點</span>
+            <span class="area-pill ">神奈川縣</span>
             
           </div>
           <h3>【景點】箱根神社</h3>
@@ -2666,7 +2679,7 @@ Googlg map 搜尋 gasoline station</td>
             <div class="chk-card">
               <h3>3C 用品</h3>
               <ul>
-                <li><label><input type="checkbox" class="local-chk" data-chk-id="0dbfd8a4-c967-466e-b34f-8db094d7f815" /> <span>手機充電線與充電頭</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="2d9e868f-e94c-4e12-a8b7-e68240c8469f" /> <span>行動電源</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="cd7e5f9e-9ca8-4bd4-abd1-fb7106ce1382" /> <span>無線耳機</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="1186b4f0-7f41-47cc-adfa-0eda088d1607" /> <span>自拍棒 / 腳架</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="4c2f2173-7d56-4902-a2a2-9ecdf1b73ea5" /> <span>車用手機架（自駕用）</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="08991914-8f8d-46ce-9718-ea6ae24efd36" /> <span>相機 / GoPro 與電池</span></label></li>
+                <li><label><input type="checkbox" class="local-chk" data-chk-id="dbafcb63-bb5e-4a6f-81dc-bd0325b16500" /> <span>手機充電線與充電頭</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="8de2a764-a1b6-41e7-b01a-10ee27cd314f" /> <span>行動電源</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="2241e206-349d-4537-bcd1-fe1c67e13642" /> <span>無線耳機</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="7fd912e8-0ddd-4569-85a1-3f854019cb65" /> <span>自拍棒 / 腳架</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="9e779dd7-cb62-4414-8307-a57971a4c7a7" /> <span>車用手機架（自駕用）</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="c164047c-5533-4e1c-9747-166962729b02" /> <span>相機 / 相機電池</span></label></li>
               </ul>
             </div>
             <div class="chk-card">
@@ -2678,7 +2691,7 @@ Googlg map 搜尋 gasoline station</td>
             <div class="chk-card">
               <h3>生活用品</h3>
               <ul>
-                <li><label><input type="checkbox" class="local-chk" data-chk-id="bf5d4c41-1534-453d-ab34-73255e42c9ab" /> <span>洗面乳</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="afdb3f92-348a-4127-82d5-1f136d3cbc4a" /> <span>化妝水與防曬乳</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="1e80cc87-05b9-4bb4-9c5a-3c56f02a424e" /> <span>護唇膏</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="3e296b05-c771-4169-bf5e-20bd0b3a776f" /> <span>衛生紙與濕紙巾</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="2dbb1602-be10-4212-a8e4-1d81218eaf50" /> <span>基本衣物與免洗襪</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="29cd7d9a-4e11-47d6-8011-e33983e11e8a" /> <span>摺疊傘</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="f490c482-7f29-421d-b501-c9c9a353889d" /> <span>口罩</span></label></li>
+                <li><label><input type="checkbox" class="local-chk" data-chk-id="17095c33-ebb5-44b2-992c-c7d4cd0eab5d" /> <span>洗面乳</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="7869d417-45a3-4a20-8dc1-2a583cb51f61" /> <span>化妝水與乳液</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="de465f75-0c70-475d-a77a-1b9880248144" /> <span>防曬乳</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="14681461-0b37-4858-8c64-bbbc16b931d5" /> <span>護唇膏</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="a0f39033-d3a6-4549-9029-8428c0a10aba" /> <span>卸妝油 / 卸妝紙巾</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="6062ecc3-5955-4c9e-a429-b2b9756d8f93" /> <span>衛生紙與濕紙巾</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="08e48278-7bf6-478b-9663-961c2f2919e2" /> <span>基本衣物與內衣褲襪子</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="c6d1f07d-2d3b-4d20-bee2-53477c6364a8" /> <span>摺疊傘</span></label></li><li><label><input type="checkbox" class="local-chk" data-chk-id="37370590-832f-479b-9cea-49249ab891e6" /> <span>口罩</span></label></li>
               </ul>
             </div>
             <div class="chk-card">
