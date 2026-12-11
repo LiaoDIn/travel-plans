@@ -34,6 +34,19 @@
     .board-grid.single-mode .board-col { display: none; }
     .board-grid.single-mode .board-col.active-col { display: block; }
     .board-col-head { display: flex; justify-content: space-between; align-items: center; padding: 4px 6px 10px; margin-bottom: 10px; border-bottom: 1px solid var(--border); font-weight: 700; font-size: 0.95rem; }
+    .collapsible-head { cursor: pointer; user-select: none; }
+    .collapsible-head:hover { opacity: 0.9; }
+    .head-left { display: inline-flex; align-items: center; gap: 6px; }
+    .chev { display: inline-block; transition: transform 0.18s ease; color: var(--muted); font-size: 0.85rem; }
+    .board-col.collapsed .board-col-head { margin-bottom: 0; border-bottom: none; padding-bottom: 4px; }
+    .board-col.collapsed .board-col-body { display: none; }
+    .board-col.collapsed .chev { transform: rotate(-90deg); }
+    .schedule-day-group.collapsed .exp-group-head { border-bottom: none; }
+    .schedule-day-group.collapsed .table-wrap { display: none; }
+    .schedule-day-group.collapsed .chev { transform: rotate(-90deg); }
+    .table-toolbar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 12px; }
+    .toolbar-btn { background: var(--card); color: var(--muted); border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; }
+    .toolbar-btn:hover { color: var(--text); border-color: rgba(56,189,248,0.4); }
     .col-count { background: #263042; color: var(--muted); font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; }
     .board-col-body { display: flex; flex-direction: column; gap: 12px; }
     .detail-trigger { margin-top: 10px; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.28); color: #bae6fd; border-radius: 10px; padding: 8px 11px; font-size: 0.82rem; cursor: pointer; text-align: left; transition: background 0.15s, border-color 0.15s; }
@@ -89,15 +102,15 @@
     .card.status-tbd { border-top-style: dashed; border-right-style: dashed; border-bottom-style: dashed; opacity: 0.72; }
     .card-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; font-size: 0.76rem; }
     .time-pill { background: #1e293b; color: #f8fafc; padding: 2px 8px; border-radius: 6px; font-weight: 600; }
-    .cat-pill { background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 6px; font-weight: 600; }
+    .cat-pill { background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 6px; font-weight: 600; white-space: nowrap; display: inline-block; }
     .cat-pill.cat-transit { background: rgba(167,139,250,0.2); color: #c4b5fd; }
     .cat-pill.cat-spot { background: rgba(56,189,248,0.2); color: #7dd3fc; }
     .cat-pill.cat-food { background: rgba(251,191,36,0.2); color: #fcd34d; }
     .cat-pill.cat-hotel { background: rgba(52,211,153,0.2); color: #6ee7b7; }
     .cat-pill.cat-shop { background: rgba(244,114,182,0.2); color: #f9a8d4; }
-    .area-pill { background: rgba(148,163,184,0.14); color: #cbd5e1; padding: 2px 8px; border-radius: 6px; }
+    .area-pill { background: rgba(148,163,184,0.14); color: #cbd5e1; padding: 2px 8px; border-radius: 6px; white-space: nowrap; display: inline-block; }
     .area-pill.moving { background: rgba(167,139,250,0.22); color: #c4b5fd; font-weight: 600; }
-    .status-pill { padding: 2px 8px; border-radius: 6px; font-weight: 600; }
+    .status-pill { padding: 2px 8px; border-radius: 6px; font-weight: 600; white-space: nowrap; display: inline-block; }
     .status-pill.option { background: rgba(34,211,238,0.18); color: #67e8f9; }
     .status-pill.backup { background: rgba(245,158,11,0.18); color: #fbbf24; }
     .status-pill.tbd { background: rgba(148,163,184,0.22); color: #cbd5e1; }
@@ -113,8 +126,10 @@
     .exp-group { background: var(--card); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 16px; overflow: hidden; }
     .exp-group-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 12px 16px; background: rgba(255,255,255,0.03); border-bottom: 1px solid var(--border); }
     .exp-group-head h3 { margin: 0; font-size: 1rem; }
-    .table-wrap { overflow-x: auto; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    table.schedule-table { min-width: 780px; }
+    table.schedule-table th { white-space: nowrap; }
     th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
     th.num, td.num { text-align: right; white-space: nowrap; }
     td.highlight { color: var(--accent); font-weight: 600; }
@@ -160,8 +175,8 @@
         <div class="day-tabs"><button class="day-tab active" data-day="ALL">全部行程 <span class="badge">67</span></button><button class="day-tab" data-day="Day01">Day01 <span class="badge">13</span></button><button class="day-tab" data-day="Day02">Day02 <span class="badge">11</span></button><button class="day-tab" data-day="Day03">Day03 <span class="badge">19</span></button><button class="day-tab" data-day="Day04">Day04 <span class="badge">20</span></button><button class="day-tab" data-day="Day05">Day05 <span class="badge">4</span></button><button class="day-tab" data-day="考慮中">考慮中 <span class="badge">4</span></button></div>
         <div id="board-grid" class="board-grid">
     <section class="board-col " data-day-col="Day01">
-          <div class="board-col-head">
-            <span>Day01</span>
+          <div class="board-col-head collapsible-head" onclick="toggleBoardDay('Day01')" title="點擊折疊或展開此日行程">
+            <span class="head-left"><span class="chev">▾</span><span>Day01</span></span>
             <span class="col-count">13 項</span>
           </div>
           <div class="board-col-body">
@@ -382,8 +397,8 @@
     
           </div>
         </section><section class="board-col " data-day-col="Day02">
-          <div class="board-col-head">
-            <span>Day02</span>
+          <div class="board-col-head collapsible-head" onclick="toggleBoardDay('Day02')" title="點擊折疊或展開此日行程">
+            <span class="head-left"><span class="chev">▾</span><span>Day02</span></span>
             <span class="col-count">11 項</span>
           </div>
           <div class="board-col-body">
@@ -588,8 +603,8 @@
     
           </div>
         </section><section class="board-col " data-day-col="Day03">
-          <div class="board-col-head">
-            <span>Day03</span>
+          <div class="board-col-head collapsible-head" onclick="toggleBoardDay('Day03')" title="點擊折疊或展開此日行程">
+            <span class="head-left"><span class="chev">▾</span><span>Day03</span></span>
             <span class="col-count">19 項</span>
           </div>
           <div class="board-col-body">
@@ -947,8 +962,8 @@
     
           </div>
         </section><section class="board-col " data-day-col="Day04">
-          <div class="board-col-head">
-            <span>Day04</span>
+          <div class="board-col-head collapsible-head" onclick="toggleBoardDay('Day04')" title="點擊折疊或展開此日行程">
+            <span class="head-left"><span class="chev">▾</span><span>Day04</span></span>
             <span class="col-count">20 項</span>
           </div>
           <div class="board-col-body">
@@ -1318,8 +1333,8 @@
     
           </div>
         </section><section class="board-col " data-day-col="Day05">
-          <div class="board-col-head">
-            <span>Day05</span>
+          <div class="board-col-head collapsible-head" onclick="toggleBoardDay('Day05')" title="點擊折疊或展開此日行程">
+            <span class="head-left"><span class="chev">▾</span><span>Day05</span></span>
             <span class="col-count">4 項</span>
           </div>
           <div class="board-col-body">
@@ -1401,8 +1416,8 @@
     
           </div>
         </section><section class="board-col consider-col" data-day-col="考慮中">
-          <div class="board-col-head">
-            <span>考慮中</span>
+          <div class="board-col-head collapsible-head" onclick="toggleBoardDay('考慮中')" title="點擊折疊或展開此日行程">
+            <span class="head-left"><span class="chev">▾</span><span>考慮中</span></span>
             <span class="col-count">4 項</span>
           </div>
           <div class="board-col-body">
@@ -1485,22 +1500,26 @@
       </div>
 
       <div class="view-section" data-view-panel="table">
-        <div class="exp-group">
-        <div class="exp-group-head">
-          <h3>Day01</h3>
+        <div class="table-toolbar">
+          <button type="button" class="toolbar-btn" onclick="setAllTableCollapsed(false)">全部展開</button>
+          <button type="button" class="toolbar-btn" onclick="setAllTableCollapsed(true)">全部折疊</button>
+        </div>
+        <div class="exp-group schedule-day-group" data-table-day="Day01">
+        <div class="exp-group-head collapsible-head" onclick="toggleTableDay('Day01')" title="點擊折疊或展開此日行程">
+          <h3 class="head-left"><span class="chev">▾</span><span>Day01</span></h3>
           <span style="font-size:0.82rem;color:var(--muted);">13 項</span>
         </div>
         <div class="table-wrap">
-          <table>
+          <table class="schedule-table">
             <thead>
               <tr>
-                <th style="width:92px;">位置</th>
+                <th style="width:96px;">位置</th>
                 <th style="min-width:210px;">地點 / 項目</th>
                 <th style="width:76px;">類別</th>
-                <th style="width:120px;">預計時間</th>
+                <th style="width:124px;">預計時間</th>
                 <th style="min-width:220px;">備註</th>
                 <th style="width:68px;">照片</th>
-                <th style="width:92px;">連結</th>
+                <th style="width:96px;">連結</th>
               </tr>
             </thead>
             <tbody><tr class="tbl-row cat-transit  status-confirmed">
@@ -1714,22 +1733,22 @@
                 </tr></tbody>
           </table>
         </div>
-      </div><div class="exp-group">
-        <div class="exp-group-head">
-          <h3>Day02</h3>
+      </div><div class="exp-group schedule-day-group" data-table-day="Day02">
+        <div class="exp-group-head collapsible-head" onclick="toggleTableDay('Day02')" title="點擊折疊或展開此日行程">
+          <h3 class="head-left"><span class="chev">▾</span><span>Day02</span></h3>
           <span style="font-size:0.82rem;color:var(--muted);">11 項</span>
         </div>
         <div class="table-wrap">
-          <table>
+          <table class="schedule-table">
             <thead>
               <tr>
-                <th style="width:92px;">位置</th>
+                <th style="width:96px;">位置</th>
                 <th style="min-width:210px;">地點 / 項目</th>
                 <th style="width:76px;">類別</th>
-                <th style="width:120px;">預計時間</th>
+                <th style="width:124px;">預計時間</th>
                 <th style="min-width:220px;">備註</th>
                 <th style="width:68px;">照片</th>
-                <th style="width:92px;">連結</th>
+                <th style="width:96px;">連結</th>
               </tr>
             </thead>
             <tbody><tr class="tbl-row cat-spot  status-tbd">
@@ -1911,22 +1930,22 @@
                 </tr></tbody>
           </table>
         </div>
-      </div><div class="exp-group">
-        <div class="exp-group-head">
-          <h3>Day03</h3>
+      </div><div class="exp-group schedule-day-group" data-table-day="Day03">
+        <div class="exp-group-head collapsible-head" onclick="toggleTableDay('Day03')" title="點擊折疊或展開此日行程">
+          <h3 class="head-left"><span class="chev">▾</span><span>Day03</span></h3>
           <span style="font-size:0.82rem;color:var(--muted);">19 項</span>
         </div>
         <div class="table-wrap">
-          <table>
+          <table class="schedule-table">
             <thead>
               <tr>
-                <th style="width:92px;">位置</th>
+                <th style="width:96px;">位置</th>
                 <th style="min-width:210px;">地點 / 項目</th>
                 <th style="width:76px;">類別</th>
-                <th style="width:120px;">預計時間</th>
+                <th style="width:124px;">預計時間</th>
                 <th style="min-width:220px;">備註</th>
                 <th style="width:68px;">照片</th>
-                <th style="width:92px;">連結</th>
+                <th style="width:96px;">連結</th>
               </tr>
             </thead>
             <tbody><tr class="tbl-row cat-spot  status-tbd">
@@ -2236,22 +2255,22 @@
                 </tr></tbody>
           </table>
         </div>
-      </div><div class="exp-group">
-        <div class="exp-group-head">
-          <h3>Day04</h3>
+      </div><div class="exp-group schedule-day-group" data-table-day="Day04">
+        <div class="exp-group-head collapsible-head" onclick="toggleTableDay('Day04')" title="點擊折疊或展開此日行程">
+          <h3 class="head-left"><span class="chev">▾</span><span>Day04</span></h3>
           <span style="font-size:0.82rem;color:var(--muted);">20 項</span>
         </div>
         <div class="table-wrap">
-          <table>
+          <table class="schedule-table">
             <thead>
               <tr>
-                <th style="width:92px;">位置</th>
+                <th style="width:96px;">位置</th>
                 <th style="min-width:210px;">地點 / 項目</th>
                 <th style="width:76px;">類別</th>
-                <th style="width:120px;">預計時間</th>
+                <th style="width:124px;">預計時間</th>
                 <th style="min-width:220px;">備註</th>
                 <th style="width:68px;">照片</th>
-                <th style="width:92px;">連結</th>
+                <th style="width:96px;">連結</th>
               </tr>
             </thead>
             <tbody><tr class="tbl-row cat-food  status-confirmed">
@@ -2577,22 +2596,22 @@
                 </tr></tbody>
           </table>
         </div>
-      </div><div class="exp-group">
-        <div class="exp-group-head">
-          <h3>Day05</h3>
+      </div><div class="exp-group schedule-day-group" data-table-day="Day05">
+        <div class="exp-group-head collapsible-head" onclick="toggleTableDay('Day05')" title="點擊折疊或展開此日行程">
+          <h3 class="head-left"><span class="chev">▾</span><span>Day05</span></h3>
           <span style="font-size:0.82rem;color:var(--muted);">4 項</span>
         </div>
         <div class="table-wrap">
-          <table>
+          <table class="schedule-table">
             <thead>
               <tr>
-                <th style="width:92px;">位置</th>
+                <th style="width:96px;">位置</th>
                 <th style="min-width:210px;">地點 / 項目</th>
                 <th style="width:76px;">類別</th>
-                <th style="width:120px;">預計時間</th>
+                <th style="width:124px;">預計時間</th>
                 <th style="min-width:220px;">備註</th>
                 <th style="width:68px;">照片</th>
-                <th style="width:92px;">連結</th>
+                <th style="width:96px;">連結</th>
               </tr>
             </thead>
             <tbody><tr class="tbl-row cat-spot  status-confirmed">
@@ -2662,22 +2681,22 @@
                 </tr></tbody>
           </table>
         </div>
-      </div><div class="exp-group">
-        <div class="exp-group-head">
-          <h3>考慮中</h3>
+      </div><div class="exp-group schedule-day-group" data-table-day="考慮中">
+        <div class="exp-group-head collapsible-head" onclick="toggleTableDay('考慮中')" title="點擊折疊或展開此日行程">
+          <h3 class="head-left"><span class="chev">▾</span><span>考慮中</span></h3>
           <span style="font-size:0.82rem;color:var(--muted);">4 項</span>
         </div>
         <div class="table-wrap">
-          <table>
+          <table class="schedule-table">
             <thead>
               <tr>
-                <th style="width:92px;">位置</th>
+                <th style="width:96px;">位置</th>
                 <th style="min-width:210px;">地點 / 項目</th>
                 <th style="width:76px;">類別</th>
-                <th style="width:120px;">預計時間</th>
+                <th style="width:124px;">預計時間</th>
                 <th style="min-width:220px;">備註</th>
                 <th style="width:68px;">照片</th>
-                <th style="width:92px;">連結</th>
+                <th style="width:96px;">連結</th>
               </tr>
             </thead>
             <tbody><tr class="tbl-row cat-spot  status-confirmed">
@@ -3093,7 +3112,11 @@ Googlg map 搜尋 gasoline station</td>
         document.querySelectorAll('.board-col').forEach(c => c.classList.remove('active-col'));
       } else {
         boardGrid.classList.add('single-mode');
-        document.querySelectorAll('.board-col').forEach(c => c.classList.toggle('active-col', c.dataset.dayCol === dayName));
+        document.querySelectorAll('.board-col').forEach(c => {
+          const isTarget = c.dataset.dayCol === dayName;
+          c.classList.toggle('active-col', isTarget);
+          if (isTarget) c.classList.remove('collapsed');
+        });
       }
       if (updateHash) {
         const params = new URLSearchParams(location.hash.replace(/^#/, ''));
@@ -3101,6 +3124,43 @@ Googlg map 搜尋 gasoline station</td>
         params.set('day', dayName);
         history.replaceState(null, '', '#' + params.toString());
       }
+    }
+
+    // 每日折疊記憶（localStorage）
+    const boardCollapseKey = 'travel_collapse_board_' + META.tripId;
+    const tableCollapseKey = 'travel_collapse_table_' + META.tripId;
+    const savedBoardCollapse = JSON.parse(localStorage.getItem(boardCollapseKey) || '{}');
+    const savedTableCollapse = JSON.parse(localStorage.getItem(tableCollapseKey) || '{}');
+
+    document.querySelectorAll('.board-col').forEach(col => {
+      if (savedBoardCollapse[col.dataset.dayCol]) col.classList.add('collapsed');
+    });
+    document.querySelectorAll('.schedule-day-group').forEach(grp => {
+      if (savedTableCollapse[grp.dataset.tableDay]) grp.classList.add('collapsed');
+    });
+
+    function toggleBoardDay(dayName) {
+      const col = document.querySelector('.board-col[data-day-col="' + dayName + '"]');
+      if (!col) return;
+      const isCollapsed = col.classList.toggle('collapsed');
+      savedBoardCollapse[dayName] = isCollapsed;
+      localStorage.setItem(boardCollapseKey, JSON.stringify(savedBoardCollapse));
+    }
+
+    function toggleTableDay(dayName) {
+      const grp = document.querySelector('.schedule-day-group[data-table-day="' + dayName + '"]');
+      if (!grp) return;
+      const isCollapsed = grp.classList.toggle('collapsed');
+      savedTableCollapse[dayName] = isCollapsed;
+      localStorage.setItem(tableCollapseKey, JSON.stringify(savedTableCollapse));
+    }
+
+    function setAllTableCollapsed(collapsed) {
+      document.querySelectorAll('.schedule-day-group').forEach(grp => {
+        grp.classList.toggle('collapsed', collapsed);
+        savedTableCollapse[grp.dataset.tableDay] = collapsed;
+      });
+      localStorage.setItem(tableCollapseKey, JSON.stringify(savedTableCollapse));
     }
 
     document.querySelectorAll('.nav-btn').forEach(btn => {
