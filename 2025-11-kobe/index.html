@@ -54,7 +54,7 @@
     .map-layer-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .map-layout { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 960px) { .map-layout { grid-template-columns: 2fr 1fr; align-items: start; } }
-    .map-canvas-box { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: #0b0f17; }
+    .map-canvas-box { position: relative; isolation: isolate; z-index: 0; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: #0b0f17; }
     #static-route-map { width: 100%; height: 520px; }
     @media (max-width: 767px) { #static-route-map { height: 380px; } }
     .map-sidebar { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; max-height: 520px; }
@@ -271,6 +271,8 @@
     .plain-note { white-space: pre-wrap; font-family: inherit; margin: 0; color: #cbd5e1; font-size: 0.9rem; }
     .map-frame { width: 100%; height: 420px; border: 0; border-radius: 10px; }
     .empty { text-align: center; color: var(--muted); padding: 36px; border: 1px dashed var(--border); border-radius: 14px; }
+    .countup-num { font-variant-numeric: tabular-nums; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     #lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 999; align-items: center; justify-content: center; padding: 20px; }
     #lightbox.open { display: flex; }
     #lightbox img { max-width: 95vw; max-height: 92vh; border-radius: 10px; }
@@ -284,9 +286,9 @@
         日期：2025-11-16 ~ 2025-11-21 ｜ 共 6 天 ｜ 匯率基準：1 日幣 = 0.2 台幣
       </div>
       <div class="hero-stats">
-        <div class="stat-box">總花費<strong>NT$ 42,743</strong></div>
-        <div class="stat-box">單人預估<strong>NT$ 33,133</strong></div>
-        <div class="stat-box">行程<strong>85 項</strong></div>
+        <div class="stat-box">總花費<strong><span class="countup-num" data-target="42743" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 42,743</span><span class="cu-val" aria-hidden="true">NT$ 42,743</span></span></strong></div>
+        <div class="stat-box">單人預估<strong><span class="countup-num" data-target="33133" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 33,133</span><span class="cu-val" aria-hidden="true">NT$ 33,133</span></span></strong></div>
+        <div class="stat-box">行程<strong><span class="countup-num" data-target="85" data-prefix="" data-suffix=" 項"><span class="sr-only">85 項</span><span class="cu-val" aria-hidden="true">85 項</span></span></strong></div>
       </div>
     </header>
 
@@ -4009,11 +4011,11 @@
       </div>
 
       <div class="view-section" data-view-panel="expenses">
-        <div class="exp-summary-banner">共 <strong>36</strong> 項已確認花費 ｜ 總計 <strong>NT$ 42,743</strong> ｜ 單人合計 <strong style="color:var(--accent);">NT$ 33,133</strong></div>
+        <div class="exp-summary-banner">共 <strong>36</strong> 項已確認花費 ｜ 總計 <strong><span class="countup-num" data-target="42743" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 42,743</span><span class="cu-val" aria-hidden="true">NT$ 42,743</span></span></strong> ｜ 單人合計 <strong style="color:var(--accent);"><span class="countup-num" data-target="33133" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 33,133</span><span class="cu-val" aria-hidden="true">NT$ 33,133</span></span></strong></div>
             <div class="exp-group">
               <div class="exp-group-head">
                 <h3>交通</h3>
-                <span>共 18 項 ｜ 小計 NT$ 22,202 ｜ 單人合計 NT$ 22,202</span>
+                <span>共 18 項 ｜ 小計 <span class="countup-num" data-target="22202" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 22,202</span><span class="cu-val" aria-hidden="true">NT$ 22,202</span></span> ｜ 單人合計 <span class="countup-num" data-target="22202" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 22,202</span><span class="cu-val" aria-hidden="true">NT$ 22,202</span></span></span>
               </div>
               <div class="table-wrap">
                 <table>
@@ -4034,27 +4036,27 @@
                           <td><a href="https://www.kkday.com/zh-tw/product/137689-japan-high-speed-daily-unlimited-data-japanese-esim?cid=2003&amp;ud1=161121&amp;ud2=137689-table" target="_blank" rel="noopener">KKgift 日本網卡6日 (65折)</a></td>
                           <td>Day01</td>
                           <td class="num">-</td>
-                          <td class="num">NT$ 316</td>
+                          <td class="num"><span class="countup-num" data-target="316" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 316</span><span class="cu-val" aria-hidden="true">NT$ 316</span></span></td>
                           <td class="num">1 人</td>
-                          <td class="num highlight">NT$ 316</td>
+                          <td class="num highlight"><span class="countup-num" data-target="316" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 316</span><span class="cu-val" aria-hidden="true">NT$ 316</span></span></td>
                           <td class="note-cell">6日 無限流量（須遵守公平原則）</td>
                         </tr>
                         <tr>
                           <td>【電鐵】JR三宮站 到 神戶機場</td>
                           <td>Day06</td>
-                          <td class="num">340</td>
-                          <td class="num">NT$ 68</td>
+                          <td class="num"><span class="countup-num" data-target="340" data-prefix="" data-suffix=""><span class="sr-only">340</span><span class="cu-val" aria-hidden="true">340</span></span></td>
+                          <td class="num"><span class="countup-num" data-target="68" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 68</span><span class="cu-val" aria-hidden="true">NT$ 68</span></span></td>
                           <td class="num">1 人</td>
-                          <td class="num highlight">NT$ 68</td>
+                          <td class="num highlight"><span class="countup-num" data-target="68" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 68</span><span class="cu-val" aria-hidden="true">NT$ 68</span></span></td>
                           <td class="note-cell">轉三站，總計720</td>
                         </tr>
                         <tr>
                           <td>【纜車】有馬纜車山底 到 六甲山頂駅</td>
                           <td>Day05</td>
-                          <td class="num">2,520</td>
-                          <td class="num">NT$ 504</td>
+                          <td class="num"><span class="countup-num" data-target="2520" data-prefix="" data-suffix=""><span class="sr-only">2,520</span><span class="cu-val" aria-hidden="true">2,520</span></span></td>
+                          <td class="num"><span class="countup-num" data-target="504" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 504</span><span class="cu-val" aria-hidden="true">NT$ 504</span></span></td>
                           <td class="num">1 人</td>
-                          <td class="num highlight">NT$ 504</td>
+                          <td class="num highlight"><span class="countup-num" data-target="504" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 504</span><span class="cu-val" aria-hidden="true">NT$ 504</span></span></td>
                           <td class="note-cell">約12分鐘，來回2,520日圓
 11月的纜車末班車好像在17:30
 所以別忘記時間以免回不來
@@ -4063,136 +4065,136 @@
                         <tr>
                           <td>【電鐵】有馬溫泉（神戶電鐵） 到 JR三宮站</td>
                           <td>Day06</td>
-                          <td class="num">720</td>
-                          <td class="num">NT$ 144</td>
+                          <td class="num"><span class="countup-num" data-target="720" data-prefix="" data-suffix=""><span class="sr-only">720</span><span class="cu-val" aria-hidden="true">720</span></span></td>
+                          <td class="num"><span class="countup-num" data-target="144" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 144</span><span class="cu-val" aria-hidden="true">NT$ 144</span></span></td>
                           <td class="num">1 人</td>
-                          <td class="num highlight">NT$ 144</td>
+                          <td class="num highlight"><span class="countup-num" data-target="144" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 144</span><span class="cu-val" aria-hidden="true">NT$ 144</span></span></td>
                           <td class="note-cell">轉三站，總計720</td>
                         </tr>
                         <tr>
                           <td>【電鐵】新神戶 到 有馬溫泉（神戶電鐵）</td>
                           <td>Day05</td>
-                          <td class="num">720</td>
-                          <td class="num">NT$ 144</td>
+                          <td class="num"><span class="countup-num" data-target="720" data-prefix="" data-suffix=""><span class="sr-only">720</span><span class="cu-val" aria-hidden="true">720</span></span></td>
+                          <td class="num"><span class="countup-num" data-target="144" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 144</span><span class="cu-val" aria-hidden="true">NT$ 144</span></span></td>
                           <td class="num">1 人</td>
-                          <td class="num highlight">NT$ 144</td>
+                          <td class="num highlight"><span class="countup-num" data-target="144" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 144</span><span class="cu-val" aria-hidden="true">NT$ 144</span></span></td>
                           <td class="note-cell">轉三站，總計720</td>
                         </tr>
                         <tr>
                           <td>【景點】書寫山套票 包巴士+纜車</td>
                           <td>Day03</td>
-                          <td class="num">1,700</td>
-                          <td class="num">NT$ 340</td>
+                          <td class="num"><span class="countup-num" data-target="1700" data-prefix="" data-suffix=""><span class="sr-only">1,700</span><span class="cu-val" aria-hidden="true">1,700</span></span></td>
+                          <td class="num"><span class="countup-num" data-target="340" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 340</span><span class="cu-val" aria-hidden="true">NT$ 340</span></span></td>
                           <td class="num">1 人</td>
-                          <td class="num highlight">NT$ 340</td>
+                          <td class="num highlight"><span class="countup-num" data-target="340" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 340</span><span class="cu-val" aria-hidden="true">NT$ 340</span></span></td>
                           <td class="note-cell">順便去神姬巴士案內所買書寫山套票，包含纜車+巴士，1,700日圓</td>
                         </tr>
                         <tr>
                           <td>【電鐵】須磨浦公園 前往 山陽須磨</td>
                           <td>Day02</td>
-                          <td class="num">170</td>
-                          <td class="num">NT$ 34</td>
+                          <td class="num"><span class="countup-num" data-target="170" data-prefix="" data-suffix=""><span class="sr-only">170</span><span class="cu-val" aria-hidden="true">170</span></span></td>
+                          <td class="num"><span class="countup-num" data-target="34" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 34</span><span class="cu-val" aria-hidden="true">NT$ 34</span></span></td>
                           <td class="num">1 人</td>
-                          <td class="num highlight">NT$ 34</td>
+                          <td class="num highlight"><span class="countup-num" data-target="34" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 34</span><span class="cu-val" aria-hidden="true">NT$ 34</span></span></td>
                           <td class="note-cell"></td>
                         </tr>
                         <tr>
                           <td>【纜車】須磨浦山上遊園 全山遊</td>
                           <td>Day02</td>
-                          <td class="num">2,100</td>
-                          <td class="num">NT$ 420</td>
+                          <td class="num"><span class="countup-num" data-target="2100" data-prefix="" data-suffix=""><span class="sr-only">2,100</span><span class="cu-val" aria-hidden="true">2,100</span></span></td>
+                          <td class="num"><span class="countup-num" data-target="420" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 420</span><span class="cu-val" aria-hidden="true">NT$ 420</span></span></td>
                           <td class="num">1 人</td>
-                          <td class="num highlight">NT$ 420</td>
+                          <td class="num highlight"><span class="countup-num" data-target="420" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 420</span><span class="cu-val" aria-hidden="true">NT$ 420</span></span></td>
                           <td class="note-cell"></td>
                         </tr>
                         <tr>
                           <td>【電鐵】山陽須磨 前往 須磨浦公園</td>
                           <td>Day02</td>
-                          <td class="num">170</td>
-                          <td class="num">NT$ 34</td>
+                          <td class="num"><span class="countup-num" data-target="170" data-prefix="" data-suffix=""><span class="sr-only">170</span><span class="cu-val" aria-hidden="true">170</span></span></td>
+                          <td class="num"><span class="countup-num" data-target="34" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 34</span><span class="cu-val" aria-hidden="true">NT$ 34</span></span></td>
                           <td class="num">1 人</td>
-                          <td class="num highlight">NT$ 34</td>
+                          <td class="num highlight"><span class="countup-num" data-target="34" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 34</span><span class="cu-val" aria-hidden="true">NT$ 34</span></span></td>
                           <td class="note-cell"></td>
                         </tr>
                         <tr>
                           <td>【公車】北野異人館 前往 摩耶ケーブル</td>
                           <td>Day01</td>
-                          <td class="num">230</td>
-                          <td class="num">NT$ 46</td>
+                          <td class="num"><span class="countup-num" data-target="230" data-prefix="" data-suffix=""><span class="sr-only">230</span><span class="cu-val" aria-hidden="true">230</span></span></td>
+                          <td class="num"><span class="countup-num" data-target="46" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 46</span><span class="cu-val" aria-hidden="true">NT$ 46</span></span></td>
                           <td class="num">1 人</td>
-                          <td class="num highlight">NT$ 46</td>
+                          <td class="num highlight"><span class="countup-num" data-target="46" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 46</span><span class="cu-val" aria-hidden="true">NT$ 46</span></span></td>
                           <td class="note-cell"></td>
                         </tr>
                         <tr>
                           <td>【新幹線】山陽新幹線 姬路岡山 來回</td>
                           <td>Day04</td>
-                          <td class="num">0</td>
-                          <td class="num">NT$ 0</td>
+                          <td class="num"><span class="countup-num" data-target="0" data-prefix="" data-suffix=""><span class="sr-only">0</span><span class="cu-val" aria-hidden="true">0</span></span></td>
+                          <td class="num"><span class="countup-num" data-target="0" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 0</span><span class="cu-val" aria-hidden="true">NT$ 0</span></span></td>
                           <td class="num">1 人</td>
-                          <td class="num highlight">NT$ 0</td>
+                          <td class="num highlight"><span class="countup-num" data-target="0" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 0</span><span class="cu-val" aria-hidden="true">NT$ 0</span></span></td>
                           <td class="note-cell">包在JRpass內</td>
                         </tr>
                         <tr>
                           <td>【公車】 到 JR三宮站</td>
                           <td>Day01</td>
-                          <td class="num">230</td>
-                          <td class="num">NT$ 46</td>
+                          <td class="num"><span class="countup-num" data-target="230" data-prefix="" data-suffix=""><span class="sr-only">230</span><span class="cu-val" aria-hidden="true">230</span></span></td>
+                          <td class="num"><span class="countup-num" data-target="46" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 46</span><span class="cu-val" aria-hidden="true">NT$ 46</span></span></td>
                           <td class="num">1 人</td>
-                          <td class="num highlight">NT$ 46</td>
+                          <td class="num highlight"><span class="countup-num" data-target="46" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 46</span><span class="cu-val" aria-hidden="true">NT$ 46</span></span></td>
                           <td class="note-cell"></td>
                         </tr>
                         <tr>
                           <td>【電鐵】 神戶機場 前往 JR三宮站</td>
                           <td>Day01</td>
-                          <td class="num">340</td>
-                          <td class="num">NT$ 68</td>
+                          <td class="num"><span class="countup-num" data-target="340" data-prefix="" data-suffix=""><span class="sr-only">340</span><span class="cu-val" aria-hidden="true">340</span></span></td>
+                          <td class="num"><span class="countup-num" data-target="68" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 68</span><span class="cu-val" aria-hidden="true">NT$ 68</span></span></td>
                           <td class="num">1 人</td>
-                          <td class="num highlight">NT$ 68</td>
+                          <td class="num highlight"><span class="countup-num" data-target="68" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 68</span><span class="cu-val" aria-hidden="true">NT$ 68</span></span></td>
                           <td class="note-cell"></td>
                         </tr>
                         <tr>
                           <td>【纜車】摩耶山纜車 上下山來回</td>
                           <td>Day01</td>
-                          <td class="num">1,560</td>
-                          <td class="num">NT$ 312</td>
+                          <td class="num"><span class="countup-num" data-target="1560" data-prefix="" data-suffix=""><span class="sr-only">1,560</span><span class="cu-val" aria-hidden="true">1,560</span></span></td>
+                          <td class="num"><span class="countup-num" data-target="312" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 312</span><span class="cu-val" aria-hidden="true">NT$ 312</span></span></td>
                           <td class="num">1 人</td>
-                          <td class="num highlight">NT$ 312</td>
+                          <td class="num highlight"><span class="countup-num" data-target="312" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 312</span><span class="cu-val" aria-hidden="true">NT$ 312</span></span></td>
                           <td class="note-cell"></td>
                         </tr>
                         <tr>
                           <td>【公車】摩耶ケーブル 前往 神戶三宮站</td>
                           <td>Day01</td>
-                          <td class="num">230</td>
-                          <td class="num">NT$ 46</td>
+                          <td class="num"><span class="countup-num" data-target="230" data-prefix="" data-suffix=""><span class="sr-only">230</span><span class="cu-val" aria-hidden="true">230</span></span></td>
+                          <td class="num"><span class="countup-num" data-target="46" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 46</span><span class="cu-val" aria-hidden="true">NT$ 46</span></span></td>
                           <td class="num">1 人</td>
-                          <td class="num highlight">NT$ 46</td>
+                          <td class="num highlight"><span class="countup-num" data-target="46" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 46</span><span class="cu-val" aria-hidden="true">NT$ 46</span></span></td>
                           <td class="note-cell"></td>
                         </tr>
                         <tr>
                           <td>星宇機票來回 11/16 ~ 11/21 回程</td>
                           <td>Day01</td>
                           <td class="num">-</td>
-                          <td class="num">NT$ 8,600</td>
+                          <td class="num"><span class="countup-num" data-target="8600" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 8,600</span><span class="cu-val" aria-hidden="true">NT$ 8,600</span></span></td>
                           <td class="num">1 人</td>
-                          <td class="num highlight">NT$ 8,600</td>
+                          <td class="num highlight"><span class="countup-num" data-target="8600" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 8,600</span><span class="cu-val" aria-hidden="true">NT$ 8,600</span></span></td>
                           <td class="note-cell">13:30 ~16:00</td>
                         </tr>
                         <tr>
                           <td>星宇機票來回 11/16 ~ 11/21 去程</td>
                           <td>Day01</td>
                           <td class="num">-</td>
-                          <td class="num">NT$ 8,681</td>
+                          <td class="num"><span class="countup-num" data-target="8681" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 8,681</span><span class="cu-val" aria-hidden="true">NT$ 8,681</span></span></td>
                           <td class="num">1 人</td>
-                          <td class="num highlight">NT$ 8,681</td>
+                          <td class="num highlight"><span class="countup-num" data-target="8681" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 8,681</span><span class="cu-val" aria-hidden="true">NT$ 8,681</span></span></td>
                           <td class="note-cell">09:00 ~12:30 / 台中起飛</td>
                         </tr>
                         <tr>
                           <td><a href="https://www.klook.com/zh-TW/activity/3276-4-day-jr-west-kansai-rail-pass-jr-pass" target="_blank" rel="noopener">關西廣域周遊券</a></td>
                           <td>Day01</td>
                           <td class="num">-</td>
-                          <td class="num">NT$ 2,399</td>
+                          <td class="num"><span class="countup-num" data-target="2399" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 2,399</span><span class="cu-val" aria-hidden="true">NT$ 2,399</span></span></td>
                           <td class="num">1 人</td>
-                          <td class="num highlight">NT$ 2,399</td>
+                          <td class="num highlight"><span class="countup-num" data-target="2399" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 2,399</span><span class="cu-val" aria-hidden="true">NT$ 2,399</span></span></td>
                           <td class="note-cell">介紹 (https://www.westjr.co.jp/travel-information/tc/tickets-passes/jrwest-rail-pass/kansai_wide/) 5天
 會使用在 11/17 ~ 11/21</td>
                         </tr>
@@ -4203,7 +4205,7 @@
             <div class="exp-group">
               <div class="exp-group-head">
                 <h3>伴手禮</h3>
-                <span>共 4 項 ｜ 小計 NT$ 0 ｜ 單人合計 NT$ 0</span>
+                <span>共 4 項 ｜ 小計 <span class="countup-num" data-target="0" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 0</span><span class="cu-val" aria-hidden="true">NT$ 0</span></span> ｜ 單人合計 <span class="countup-num" data-target="0" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 0</span><span class="cu-val" aria-hidden="true">NT$ 0</span></span></span>
               </div>
               <div class="table-wrap">
                 <table>
@@ -4224,36 +4226,36 @@
                           <td>3 coin 煮蛋盒</td>
                           <td>Day01</td>
                           <td class="num">-</td>
-                          <td class="num">NT$ 0</td>
+                          <td class="num"><span class="countup-num" data-target="0" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 0</span><span class="cu-val" aria-hidden="true">NT$ 0</span></span></td>
                           <td class="num">1 人</td>
-                          <td class="num highlight">NT$ 0</td>
+                          <td class="num highlight"><span class="countup-num" data-target="0" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 0</span><span class="cu-val" aria-hidden="true">NT$ 0</span></span></td>
                           <td class="note-cell"></td>
                         </tr>
                         <tr>
                           <td>3 coin 保鮮盒</td>
                           <td>Day01</td>
                           <td class="num">-</td>
-                          <td class="num">NT$ 0</td>
+                          <td class="num"><span class="countup-num" data-target="0" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 0</span><span class="cu-val" aria-hidden="true">NT$ 0</span></span></td>
                           <td class="num">1 人</td>
-                          <td class="num highlight">NT$ 0</td>
+                          <td class="num highlight"><span class="countup-num" data-target="0" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 0</span><span class="cu-val" aria-hidden="true">NT$ 0</span></span></td>
                           <td class="note-cell">兩個</td>
                         </tr>
                         <tr>
                           <td>鹽昆布</td>
                           <td>Day01</td>
                           <td class="num">-</td>
-                          <td class="num">NT$ 0</td>
+                          <td class="num"><span class="countup-num" data-target="0" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 0</span><span class="cu-val" aria-hidden="true">NT$ 0</span></span></td>
                           <td class="num">1 人</td>
-                          <td class="num highlight">NT$ 0</td>
+                          <td class="num highlight"><span class="countup-num" data-target="0" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 0</span><span class="cu-val" aria-hidden="true">NT$ 0</span></span></td>
                           <td class="note-cell">不要買大包的 最好是一袋裡面很多小包裝</td>
                         </tr>
                         <tr>
                           <td>Orphéon (爵夢) 淡香精</td>
                           <td>Day01</td>
                           <td class="num">-</td>
-                          <td class="num">NT$ 0</td>
+                          <td class="num"><span class="countup-num" data-target="0" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 0</span><span class="cu-val" aria-hidden="true">NT$ 0</span></span></td>
                           <td class="num">1 人</td>
-                          <td class="num highlight">NT$ 0</td>
+                          <td class="num highlight"><span class="countup-num" data-target="0" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 0</span><span class="cu-val" aria-hidden="true">NT$ 0</span></span></td>
                           <td class="note-cell">小波要的香水，聽說日本機場比較便宜</td>
                         </tr>
                   </tbody>
@@ -4263,7 +4265,7 @@
             <div class="exp-group">
               <div class="exp-group-head">
                 <h3>住宿</h3>
-                <span>共 4 項 ｜ 小計 NT$ 19,222 ｜ 單人合計 NT$ 9,612</span>
+                <span>共 4 項 ｜ 小計 <span class="countup-num" data-target="19222" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 19,222</span><span class="cu-val" aria-hidden="true">NT$ 19,222</span></span> ｜ 單人合計 <span class="countup-num" data-target="9612" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 9,612</span><span class="cu-val" aria-hidden="true">NT$ 9,612</span></span></span>
               </div>
               <div class="table-wrap">
                 <table>
@@ -4284,9 +4286,9 @@
                           <td><a href="https://www.agoda.com/zh-tw/hotel-monterey-himeji/hotel/himeji-jp.html" target="_blank" rel="noopener">【Day03】姬路蒙特利酒店 (Hotel Monterey Himeji)</a></td>
                           <td>Day03</td>
                           <td class="num">-</td>
-                          <td class="num">NT$ 3,153</td>
+                          <td class="num"><span class="countup-num" data-target="3153" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 3,153</span><span class="cu-val" aria-hidden="true">NT$ 3,153</span></span></td>
                           <td class="num">2 人</td>
-                          <td class="num highlight">NT$ 1,577</td>
+                          <td class="num highlight"><span class="countup-num" data-target="1577" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 1,577</span><span class="cu-val" aria-hidden="true">NT$ 1,577</span></span></td>
                           <td class="note-cell">姬路1天 住宿飯店 11/18 ~ 11/19
 不含早餐</td>
                         </tr>
@@ -4294,9 +4296,9 @@
                           <td><a href="https://www.agoda.com/zh-tw/sotetsu-fresa-inn-kobe-sannomiya/hotel/kobe-jp.html" target="_blank" rel="noopener">【Day01 + Day02】神戶三宮相鐵FRESA INN</a></td>
                           <td>Day01</td>
                           <td class="num">-</td>
-                          <td class="num">NT$ 8,348</td>
+                          <td class="num"><span class="countup-num" data-target="8348" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 8,348</span><span class="cu-val" aria-hidden="true">NT$ 8,348</span></span></td>
                           <td class="num">2 人</td>
-                          <td class="num highlight">NT$ 4,174</td>
+                          <td class="num highlight"><span class="countup-num" data-target="4174" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 4,174</span><span class="cu-val" aria-hidden="true">NT$ 4,174</span></span></td>
                           <td class="note-cell">神戶2天 住宿飯店 11/16 ~ 11/18
 含早餐</td>
                         </tr>
@@ -4304,9 +4306,9 @@
                           <td><a href="https://www.agoda.com/zh-tw/arima-koyado-uraku/hotel/kobe-jp.html" target="_blank" rel="noopener">【Day05】有馬 小宿 有楽</a></td>
                           <td>Day05</td>
                           <td class="num">-</td>
-                          <td class="num">NT$ 4,081</td>
+                          <td class="num"><span class="countup-num" data-target="4081" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 4,081</span><span class="cu-val" aria-hidden="true">NT$ 4,081</span></span></td>
                           <td class="num">2 人</td>
-                          <td class="num highlight">NT$ 2,041</td>
+                          <td class="num highlight"><span class="countup-num" data-target="2041" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 2,041</span><span class="cu-val" aria-hidden="true">NT$ 2,041</span></span></td>
                           <td class="note-cell">有馬1天 住宿飯店 11/20 ~ 11/21
 不含早餐</td>
                         </tr>
@@ -4314,9 +4316,9 @@
                           <td><a href="https://www.agoda.com/zh-tw/kurashiki-ivy-square/hotel/kurashiki-jp.html" target="_blank" rel="noopener">【Day04】倉敷長春藤廣場酒店</a></td>
                           <td>Day04</td>
                           <td class="num">-</td>
-                          <td class="num">NT$ 3,640</td>
+                          <td class="num"><span class="countup-num" data-target="3640" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 3,640</span><span class="cu-val" aria-hidden="true">NT$ 3,640</span></span></td>
                           <td class="num">2 人</td>
-                          <td class="num highlight">NT$ 1,820</td>
+                          <td class="num highlight"><span class="countup-num" data-target="1820" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 1,820</span><span class="cu-val" aria-hidden="true">NT$ 1,820</span></span></td>
                           <td class="note-cell">岡山1天 住宿飯店 11/19 ~ 11/20
 不含早餐</td>
                         </tr>
@@ -4327,7 +4329,7 @@
             <div class="exp-group">
               <div class="exp-group-head">
                 <h3>景點</h3>
-                <span>共 6 項 ｜ 小計 NT$ 1,319 ｜ 單人合計 NT$ 1,319</span>
+                <span>共 6 項 ｜ 小計 <span class="countup-num" data-target="1319" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 1,319</span><span class="cu-val" aria-hidden="true">NT$ 1,319</span></span> ｜ 單人合計 <span class="countup-num" data-target="1319" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 1,319</span><span class="cu-val" aria-hidden="true">NT$ 1,319</span></span></span>
               </div>
               <div class="table-wrap">
                 <table>
@@ -4347,56 +4349,56 @@
                         <tr>
                           <td>【溫泉】金之湯+銀之湯 費用</td>
                           <td>Day05</td>
-                          <td class="num">1,200</td>
-                          <td class="num">NT$ 240</td>
+                          <td class="num"><span class="countup-num" data-target="1200" data-prefix="" data-suffix=""><span class="sr-only">1,200</span><span class="cu-val" aria-hidden="true">1,200</span></span></td>
+                          <td class="num"><span class="countup-num" data-target="240" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 240</span><span class="cu-val" aria-hidden="true">NT$ 240</span></span></td>
                           <td class="num">1 人</td>
-                          <td class="num highlight">NT$ 240</td>
+                          <td class="num highlight"><span class="countup-num" data-target="240" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 240</span><span class="cu-val" aria-hidden="true">NT$ 240</span></span></td>
                           <td class="note-cell">民宿不包溫泉費，要自己出</td>
                         </tr>
                         <tr>
                           <td>【景點】岡山城+後樂園</td>
                           <td>Day04</td>
-                          <td class="num">720</td>
-                          <td class="num">NT$ 144</td>
+                          <td class="num"><span class="countup-num" data-target="720" data-prefix="" data-suffix=""><span class="sr-only">720</span><span class="cu-val" aria-hidden="true">720</span></span></td>
+                          <td class="num"><span class="countup-num" data-target="144" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 144</span><span class="cu-val" aria-hidden="true">NT$ 144</span></span></td>
                           <td class="num">1 人</td>
-                          <td class="num highlight">NT$ 144</td>
+                          <td class="num highlight"><span class="countup-num" data-target="144" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 144</span><span class="cu-val" aria-hidden="true">NT$ 144</span></span></td>
                           <td class="note-cell">套票720</td>
                         </tr>
                         <tr>
                           <td>【景點】姬路城 + 好古園</td>
                           <td>Day03</td>
-                          <td class="num">1,050</td>
-                          <td class="num">NT$ 210</td>
+                          <td class="num"><span class="countup-num" data-target="1050" data-prefix="" data-suffix=""><span class="sr-only">1,050</span><span class="cu-val" aria-hidden="true">1,050</span></span></td>
+                          <td class="num"><span class="countup-num" data-target="210" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 210</span><span class="cu-val" aria-hidden="true">NT$ 210</span></span></td>
                           <td class="num">1 人</td>
-                          <td class="num highlight">NT$ 210</td>
+                          <td class="num highlight"><span class="countup-num" data-target="210" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 210</span><span class="cu-val" aria-hidden="true">NT$ 210</span></span></td>
                           <td class="note-cell">姫路城1,000日圓 好古園310日圓
 可以買通票，兩個都可以逛，1,050日圓</td>
                         </tr>
                         <tr>
                           <td>【逛街+夜景】神戶臨海樂園 摩天輪</td>
                           <td>Day02</td>
-                          <td class="num">800</td>
-                          <td class="num">NT$ 160</td>
+                          <td class="num"><span class="countup-num" data-target="800" data-prefix="" data-suffix=""><span class="sr-only">800</span><span class="cu-val" aria-hidden="true">800</span></span></td>
+                          <td class="num"><span class="countup-num" data-target="160" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 160</span><span class="cu-val" aria-hidden="true">NT$ 160</span></span></td>
                           <td class="num">1 人</td>
-                          <td class="num highlight">NT$ 160</td>
+                          <td class="num highlight"><span class="countup-num" data-target="160" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 160</span><span class="cu-val" aria-hidden="true">NT$ 160</span></span></td>
                           <td class="note-cell"></td>
                         </tr>
                         <tr>
                           <td><a href="https://www.kkday.com/zh-tw/product/127401-kobe-bay-cruise-atake-maru-royal-princess-tickets-japan" target="_blank" rel="noopener">【活動】神戶灣遊船 Kobe Bay Cruise</a></td>
                           <td>Day02</td>
                           <td class="num">-</td>
-                          <td class="num">NT$ 325</td>
+                          <td class="num"><span class="countup-num" data-target="325" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 325</span><span class="cu-val" aria-hidden="true">NT$ 325</span></span></td>
                           <td class="num">1 人</td>
-                          <td class="num highlight">NT$ 325</td>
+                          <td class="num highlight"><span class="countup-num" data-target="325" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 325</span><span class="cu-val" aria-hidden="true">NT$ 325</span></span></td>
                           <td class="note-cell"></td>
                         </tr>
                         <tr>
                           <td>【景點】神戶港塔 到頂層</td>
                           <td>Day01</td>
-                          <td class="num">1,200</td>
-                          <td class="num">NT$ 240</td>
+                          <td class="num"><span class="countup-num" data-target="1200" data-prefix="" data-suffix=""><span class="sr-only">1,200</span><span class="cu-val" aria-hidden="true">1,200</span></span></td>
+                          <td class="num"><span class="countup-num" data-target="240" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 240</span><span class="cu-val" aria-hidden="true">NT$ 240</span></span></td>
                           <td class="num">1 人</td>
-                          <td class="num highlight">NT$ 240</td>
+                          <td class="num highlight"><span class="countup-num" data-target="240" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 240</span><span class="cu-val" aria-hidden="true">NT$ 240</span></span></td>
                           <td class="note-cell"></td>
                         </tr>
                   </tbody>
@@ -4406,7 +4408,7 @@
             <div class="exp-group">
               <div class="exp-group-head">
                 <h3>藥妝</h3>
-                <span>共 4 項 ｜ 小計 NT$ 0 ｜ 單人合計 NT$ 0</span>
+                <span>共 4 項 ｜ 小計 <span class="countup-num" data-target="0" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 0</span><span class="cu-val" aria-hidden="true">NT$ 0</span></span> ｜ 單人合計 <span class="countup-num" data-target="0" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 0</span><span class="cu-val" aria-hidden="true">NT$ 0</span></span></span>
               </div>
               <div class="table-wrap">
                 <table>
@@ -4427,36 +4429,36 @@
                           <td>鼻噴劑</td>
                           <td>Day01</td>
                           <td class="num">-</td>
-                          <td class="num">NT$ 0</td>
+                          <td class="num"><span class="countup-num" data-target="0" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 0</span><span class="cu-val" aria-hidden="true">NT$ 0</span></span></td>
                           <td class="num">1 人</td>
-                          <td class="num highlight">NT$ 0</td>
+                          <td class="num highlight"><span class="countup-num" data-target="0" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 0</span><span class="cu-val" aria-hidden="true">NT$ 0</span></span></td>
                           <td class="note-cell"></td>
                         </tr>
                         <tr>
                           <td>眼藥水 樂敦Alguard Clear Block Z</td>
                           <td>Day01</td>
                           <td class="num">-</td>
-                          <td class="num">NT$ 0</td>
+                          <td class="num"><span class="countup-num" data-target="0" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 0</span><span class="cu-val" aria-hidden="true">NT$ 0</span></span></td>
                           <td class="num">1 人</td>
-                          <td class="num highlight">NT$ 0</td>
+                          <td class="num highlight"><span class="countup-num" data-target="0" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 0</span><span class="cu-val" aria-hidden="true">NT$ 0</span></span></td>
                           <td class="note-cell"></td>
                         </tr>
                         <tr>
                           <td>護手霜</td>
                           <td>Day01</td>
                           <td class="num">-</td>
-                          <td class="num">NT$ 0</td>
+                          <td class="num"><span class="countup-num" data-target="0" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 0</span><span class="cu-val" aria-hidden="true">NT$ 0</span></span></td>
                           <td class="num">1 人</td>
-                          <td class="num highlight">NT$ 0</td>
+                          <td class="num highlight"><span class="countup-num" data-target="0" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 0</span><span class="cu-val" aria-hidden="true">NT$ 0</span></span></td>
                           <td class="note-cell">隨意</td>
                         </tr>
                         <tr>
                           <td>臉部保濕乳液</td>
                           <td>Day01</td>
                           <td class="num">-</td>
-                          <td class="num">NT$ 0</td>
+                          <td class="num"><span class="countup-num" data-target="0" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 0</span><span class="cu-val" aria-hidden="true">NT$ 0</span></span></td>
                           <td class="num">1 人</td>
-                          <td class="num highlight">NT$ 0</td>
+                          <td class="num highlight"><span class="countup-num" data-target="0" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 0</span><span class="cu-val" aria-hidden="true">NT$ 0</span></span></td>
                           <td class="note-cell">隨意</td>
                         </tr>
                   </tbody>
@@ -5001,6 +5003,94 @@
         el.checked = el.dataset.defaultChecked === '1';
       });
     }
+
+    // 花費與統計數字 Count-Up 動畫（Starts counting: Middle, Speed: Normal, Feel: Smooth, One after another: on）
+    (function initCountUpNumbers() {
+      const els = Array.from(document.querySelectorAll('.countup-num'));
+      if (els.length === 0) return;
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const fmt = (el, val) => (el.dataset.prefix || '') + Math.round(val).toLocaleString() + (el.dataset.suffix || '');
+
+      if (reduced || typeof IntersectionObserver === 'undefined') {
+        els.forEach(el => {
+          const valSpan = el.querySelector('.cu-val');
+          if (valSpan) valSpan.textContent = fmt(el, Number(el.dataset.target || 0));
+        });
+        return;
+      }
+
+      const DURATION = 1200;
+      const STEP_DELAY = 90;
+      const MAX_DELAY = 450;
+      let batchIdx = 0;
+      let batchTimer = null;
+
+      function nextDelay() {
+        const d = Math.min(batchIdx * STEP_DELAY, MAX_DELAY);
+        batchIdx++;
+        if (batchTimer) clearTimeout(batchTimer);
+        batchTimer = setTimeout(() => { batchIdx = 0; batchTimer = null; }, 50);
+        return d;
+      }
+
+      function stopEl(el) {
+        if (el._cuTimer) { clearTimeout(el._cuTimer); el._cuTimer = null; }
+        if (el._cuRaf) { cancelAnimationFrame(el._cuRaf); el._cuRaf = null; }
+      }
+
+      function startEl(el, delay) {
+        stopEl(el);
+        const target = Number(el.dataset.target || 0);
+        const valSpan = el.querySelector('.cu-val');
+        if (!valSpan) return;
+        valSpan.textContent = fmt(el, 0);
+        const run = () => {
+          const start = performance.now();
+          const tick = (now) => {
+            const p = Math.min(1, (now - start) / DURATION);
+            const eased = 1 - Math.pow(1 - p, 3);
+            valSpan.textContent = fmt(el, target * eased);
+            if (p < 1) {
+              el._cuRaf = requestAnimationFrame(tick);
+            } else {
+              el._cuRaf = null;
+              valSpan.textContent = fmt(el, target);
+            }
+          };
+          el._cuRaf = requestAnimationFrame(tick);
+        };
+        if (delay > 0) {
+          el._cuTimer = setTimeout(run, delay);
+        } else {
+          run();
+        }
+      }
+
+      els.forEach(el => {
+        el._cuInView = false;
+        const valSpan = el.querySelector('.cu-val');
+        if (valSpan) valSpan.textContent = fmt(el, 0);
+      });
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const el = entry.target;
+          if (entry.isIntersecting) {
+            if (!el._cuInView) {
+              el._cuInView = true;
+              startEl(el, nextDelay());
+            }
+          } else if (el._cuInView) {
+            el._cuInView = false;
+            stopEl(el);
+            const valSpan = el.querySelector('.cu-val');
+            if (valSpan) valSpan.textContent = fmt(el, 0);
+          }
+        });
+      }, { root: null, rootMargin: '0px 0px -25% 0px', threshold: 0.1 });
+
+      els.forEach(el => io.observe(el));
+    })();
   </script>
 </body>
 </html>
