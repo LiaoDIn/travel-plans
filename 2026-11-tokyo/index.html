@@ -134,7 +134,13 @@
     .tl-chip.clickable { cursor: pointer; color: #7dd3fc; border-color: rgba(56,189,248,0.4); }
     .tl-chip.clickable:hover { background: rgba(56,189,248,0.16); }
     .tl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    .tl-canvas { min-width: 1120px; }
+    .tl-canvas { min-width: 1120px; width: 100%; transition: width 0.2s ease, min-width 0.2s ease; }
+    .tl-zoom-12h .tl-canvas { width: 155%; min-width: 1850px; }
+    .tl-zoom-6h .tl-canvas { width: 300%; min-width: 3400px; }
+    .tl-zoom-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .tl-zoom-group { display: inline-flex; gap: 4px; background: var(--card); border: 1px solid var(--border); padding: 3px; border-radius: 10px; }
+    .tl-zoom-btn { background: transparent; color: var(--muted); border: none; padding: 5px 11px; border-radius: 7px; cursor: pointer; font-size: 0.78rem; font-weight: 600; }
+    .tl-zoom-btn.active { background: var(--accent); color: #081018; }
     .tl-ruler { display: grid; grid-template-columns: repeat(18, 1fr); border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.02); }
     .tl-hour { font-size: 0.72rem; color: var(--muted); padding: 6px 6px; border-right: 1px solid rgba(255,255,255,0.06); white-space: nowrap; }
     .tl-track { position: relative; }
@@ -1541,8 +1547,15 @@
   </div>
       </div>
 
-      <div class="view-section" data-view-panel="timeline">
-        <p style="font-size:0.82rem;color:var(--muted);margin:0 0 12px;">同日不重疊的行程自動排於同一水平軌道，僅同時段重疊或備案項目向下開新軌道；點擊任一時間塊可檢視詳情與地圖。</p>
+      <div id="timeline-view-root" class="view-section tl-zoom-full" data-view-panel="timeline">
+        <div class="tl-zoom-bar">
+          <span style="font-size:0.82rem;color:var(--muted);">同日不重疊行程排於同一軌道，點擊任一時間塊可看詳情與地圖。</span>
+          <div class="tl-zoom-group">
+            <button type="button" class="tl-zoom-btn active" data-zoom="full" onclick="setTimelineZoom('full')">24 小時（預設）</button>
+            <button type="button" class="tl-zoom-btn" data-zoom="12h" onclick="setTimelineZoom('12h')">12 小時</button>
+            <button type="button" class="tl-zoom-btn" data-zoom="6h" onclick="setTimelineZoom('6h')">6 小時</button>
+          </div>
+        </div>
         <div class="exp-group tl-day-card">
         <div class="exp-group-head">
           <h3>Day01</h3>
@@ -1624,13 +1637,13 @@
       </div><div class="exp-group tl-day-card">
         <div class="exp-group-head">
           <h3>Day03</h3>
-          <span style="font-size:0.8rem;color:var(--muted);">14 項已排時段（3 軌道）</span>
+          <span style="font-size:0.8rem;color:var(--muted);">14 項已排時段（2 軌道）</span>
         </div>
         <div class="tl-untimed"><button type="button" class="tl-chip clickable" onclick="openDetailModal('b8a1cfc8-456f-4822-bb13-b6515ea41181')">【晚餐】未定（點看詳情）</button><span class="tl-chip">開車 前往 富士山遙拜所</span><span class="tl-chip">【景點】河口湖楓葉迴廊 (備案)</span><span class="tl-chip">開車 前往 松傑山酒店</span><span class="tl-chip">【景點】富士山遙拜所 (河口淺間神社遙拜所)</span></div>
         <div class="tl-scroll">
           <div class="tl-canvas">
             <div class="tl-ruler"><div class="tl-hour">06:00</div><div class="tl-hour">07:00</div><div class="tl-hour">08:00</div><div class="tl-hour">09:00</div><div class="tl-hour">10:00</div><div class="tl-hour">11:00</div><div class="tl-hour">12:00</div><div class="tl-hour">13:00</div><div class="tl-hour">14:00</div><div class="tl-hour">15:00</div><div class="tl-hour">16:00</div><div class="tl-hour">17:00</div><div class="tl-hour">18:00</div><div class="tl-hour">19:00</div><div class="tl-hour">20:00</div><div class="tl-hour">21:00</div><div class="tl-hour">22:00</div><div class="tl-hour">23:00</div></div>
-            <div class="tl-track" style="height:180px;">
+            <div class="tl-track" style="height:124px;">
               <div class="tl-grid-bg"><div class="tl-hour">06:00</div><div class="tl-hour">07:00</div><div class="tl-hour">08:00</div><div class="tl-hour">09:00</div><div class="tl-hour">10:00</div><div class="tl-hour">11:00</div><div class="tl-hour">12:00</div><div class="tl-hour">13:00</div><div class="tl-hour">14:00</div><div class="tl-hour">15:00</div><div class="tl-hour">16:00</div><div class="tl-hour">17:00</div><div class="tl-hour">18:00</div><div class="tl-hour">19:00</div><div class="tl-hour">20:00</div><div class="tl-hour">21:00</div><div class="tl-hour">22:00</div><div class="tl-hour">23:00</div></div>
               <button type="button" class="tl-bar cat-spot status-tbd" style="left:11.111%;width:5.556%;top:6px;height:48px;" onclick="openDetailModal('tl_ad09f161-45ef-475d-9283-61e2ad48a67a')" title="【早餐】未定 (08:00 ~ 09:00)">
             <div class="tl-bar-title">【早餐】未定 <span class="tl-tag tbd">未定</span></div>
@@ -1641,10 +1654,10 @@
           </button><button type="button" class="tl-bar cat-spot status-backup" style="left:25.000%;width:2.778%;top:6px;height:48px;" onclick="openDetailModal('tl_c9491bec-1567-489b-aa70-776cfc223004')" title="【景點】明神山 Panorama 台 (10:30 ~ 11:00)">
             <div class="tl-bar-title">【景點】明神山 Panorama 台 <span class="tl-tag backup">備案</span></div>
             <div class="tl-bar-meta">10:30 ~ 11:00 · 山梨縣</div>
-          </button><button type="button" class="tl-bar cat-transit status-backup" style="left:27.778%;width:2.778%;top:6px;height:48px;" onclick="openDetailModal('tl_b5aaeded-d1dc-4e3d-8429-6e29e98bf3c0')" title="開車 前往 山中湖交流廣場Kirara (11:00 ~ 11:10)">
+          </button><button type="button" class="tl-bar cat-transit status-backup" style="left:27.778%;width:0.926%;top:6px;height:48px;" onclick="openDetailModal('tl_b5aaeded-d1dc-4e3d-8429-6e29e98bf3c0')" title="開車 前往 山中湖交流廣場Kirara (11:00 ~ 11:10)">
             <div class="tl-bar-title">開車 前往 山中湖交流廣場Kirara <span class="tl-tag backup">備案</span></div>
             <div class="tl-bar-meta">11:00 ~ 11:10 · 移動中</div>
-          </button><button type="button" class="tl-bar cat-spot status-backup" style="left:28.704%;width:2.778%;top:62px;height:48px;" onclick="openDetailModal('tl_5d4825a6-23e1-438c-97df-e1f7362f2cbe')" title="【景點】山中湖交流廣場Kirara (11:10 ~ 11:30)">
+          </button><button type="button" class="tl-bar cat-spot status-backup" style="left:28.704%;width:1.852%;top:6px;height:48px;" onclick="openDetailModal('tl_5d4825a6-23e1-438c-97df-e1f7362f2cbe')" title="【景點】山中湖交流廣場Kirara (11:10 ~ 11:30)">
             <div class="tl-bar-title">【景點】山中湖交流廣場Kirara <span class="tl-tag backup">備案</span></div>
             <div class="tl-bar-meta">11:10 ~ 11:30 · 山梨縣</div>
           </button><button type="button" class="tl-bar cat-transit status-backup" style="left:33.333%;width:2.778%;top:6px;height:48px;" onclick="openDetailModal('tl_09407dec-8287-4708-b6ca-96a8c81d4ce8')" title="開車 前往 北口本宮富士淺間神社 (12:00 ~ 12:30)">
@@ -1662,13 +1675,13 @@
           </button><button type="button" class="tl-bar cat-spot status-tbd" style="left:41.667%;width:5.556%;top:6px;height:48px;" onclick="openDetailModal('tl_30364524-54f6-4ddb-a294-aa450113ee45')" title="【午餐】未定 (13:30 ~ 14:30)">
             <div class="tl-bar-title">【午餐】未定 <span class="tl-tag tbd">未定</span></div>
             <div class="tl-bar-meta">13:30 ~ 14:30 · 山梨縣</div>
-          </button><button type="button" class="tl-bar cat-transit status-confirmed" style="left:47.222%;width:2.778%;top:6px;height:48px;" onclick="openDetailModal('tl_aeb004d5-4a75-4889-8264-d6b1f1c54dd2')" title="開車 前往 河口湖 富士山纜車 (14:30 ~ 14:50)">
+          </button><button type="button" class="tl-bar cat-transit status-confirmed" style="left:47.222%;width:1.852%;top:6px;height:48px;" onclick="openDetailModal('tl_aeb004d5-4a75-4889-8264-d6b1f1c54dd2')" title="開車 前往 河口湖 富士山纜車 (14:30 ~ 14:50)">
             <div class="tl-bar-title">開車 前往 河口湖 富士山纜車 </div>
             <div class="tl-bar-meta">14:30 ~ 14:50 · 移動中</div>
-          </button><button type="button" class="tl-bar cat-spot status-confirmed" style="left:49.074%;width:14.815%;top:62px;height:48px;" onclick="openDetailModal('tl_50cf3870-8857-429f-affb-91ef5b5b4be0')" title="【景點】河口湖天上山公園 (14:50 ~ 17:30)">
+          </button><button type="button" class="tl-bar cat-spot status-confirmed" style="left:49.074%;width:14.815%;top:6px;height:48px;" onclick="openDetailModal('tl_50cf3870-8857-429f-affb-91ef5b5b4be0')" title="【景點】河口湖天上山公園 (14:50 ~ 17:30)">
             <div class="tl-bar-title">【景點】河口湖天上山公園 </div>
             <div class="tl-bar-meta">14:50 ~ 17:30 · 山梨縣</div>
-          </button><button type="button" class="tl-bar cat-spot status-backup" style="left:49.074%;width:14.815%;top:118px;height:48px;" onclick="openDetailModal('tl_3d8e3c79-819a-4781-8624-b39a47b4db2b')" title="【纜車】河口湖 富士山纜車 (14:50 ~ 17:30)">
+          </button><button type="button" class="tl-bar cat-spot status-backup" style="left:49.074%;width:14.815%;top:62px;height:48px;" onclick="openDetailModal('tl_3d8e3c79-819a-4781-8624-b39a47b4db2b')" title="【纜車】河口湖 富士山纜車 (14:50 ~ 17:30)">
             <div class="tl-bar-title">【纜車】河口湖 富士山纜車 <span class="tl-tag backup">備案</span></div>
             <div class="tl-bar-meta">14:50 ~ 17:30 · 山梨縣</div>
           </button><button type="button" class="tl-bar cat-spot status-confirmed" style="left:72.222%;width:27.778%;top:6px;height:48px;" onclick="openDetailModal('tl_9da6dc2d-b8ff-49bb-a99f-09f45f09277f')" title="【住宿】松傑山酒店 (精進マウントホテル) (19:00 ~ 24:00)">
@@ -1681,30 +1694,30 @@
       </div><div class="exp-group tl-day-card">
         <div class="exp-group-head">
           <h3>Day04</h3>
-          <span style="font-size:0.8rem;color:var(--muted);">15 項已排時段（3 軌道）</span>
+          <span style="font-size:0.8rem;color:var(--muted);">15 項已排時段（2 軌道）</span>
         </div>
         <div class="tl-untimed"><button type="button" class="tl-chip clickable" onclick="openDetailModal('206de3c9-5c3a-46c4-a76f-d96ecbbec2ce')">【宵夜】未定（點看詳情）</button><span class="tl-chip">【美食】食事処 里山</span><span class="tl-chip">【美食】ソバ店みずも</span><span class="tl-chip">【午餐】未定</span><span class="tl-chip">【景點+逛街】澀谷SKY</span></div>
         <div class="tl-scroll">
           <div class="tl-canvas">
             <div class="tl-ruler"><div class="tl-hour">06:00</div><div class="tl-hour">07:00</div><div class="tl-hour">08:00</div><div class="tl-hour">09:00</div><div class="tl-hour">10:00</div><div class="tl-hour">11:00</div><div class="tl-hour">12:00</div><div class="tl-hour">13:00</div><div class="tl-hour">14:00</div><div class="tl-hour">15:00</div><div class="tl-hour">16:00</div><div class="tl-hour">17:00</div><div class="tl-hour">18:00</div><div class="tl-hour">19:00</div><div class="tl-hour">20:00</div><div class="tl-hour">21:00</div><div class="tl-hour">22:00</div><div class="tl-hour">23:00</div></div>
-            <div class="tl-track" style="height:180px;">
+            <div class="tl-track" style="height:124px;">
               <div class="tl-grid-bg"><div class="tl-hour">06:00</div><div class="tl-hour">07:00</div><div class="tl-hour">08:00</div><div class="tl-hour">09:00</div><div class="tl-hour">10:00</div><div class="tl-hour">11:00</div><div class="tl-hour">12:00</div><div class="tl-hour">13:00</div><div class="tl-hour">14:00</div><div class="tl-hour">15:00</div><div class="tl-hour">16:00</div><div class="tl-hour">17:00</div><div class="tl-hour">18:00</div><div class="tl-hour">19:00</div><div class="tl-hour">20:00</div><div class="tl-hour">21:00</div><div class="tl-hour">22:00</div><div class="tl-hour">23:00</div></div>
               <button type="button" class="tl-bar cat-food status-confirmed" style="left:16.667%;width:5.556%;top:6px;height:48px;" onclick="openDetailModal('tl_4f079569-35d0-401c-981b-1f5327cf4ab5')" title="【早餐】飯店內吃早餐 (09:00 ~ 10:00)">
             <div class="tl-bar-title">【早餐】飯店內吃早餐 </div>
             <div class="tl-bar-meta">09:00 ~ 10:00 · 山梨縣</div>
-          </button><button type="button" class="tl-bar cat-transit status-confirmed" style="left:22.222%;width:2.778%;top:6px;height:48px;" onclick="openDetailModal('tl_fdc31934-7643-4d55-80a3-52349258fd54')" title="開車 前往 西湖 療癒之里 根場 (10:00 ~ 10:15)">
+          </button><button type="button" class="tl-bar cat-transit status-confirmed" style="left:22.222%;width:1.389%;top:6px;height:48px;" onclick="openDetailModal('tl_fdc31934-7643-4d55-80a3-52349258fd54')" title="開車 前往 西湖 療癒之里 根場 (10:00 ~ 10:15)">
             <div class="tl-bar-title">開車 前往 西湖 療癒之里 根場 </div>
             <div class="tl-bar-meta">10:00 ~ 10:15 · 移動中</div>
-          </button><button type="button" class="tl-bar cat-spot status-backup" style="left:23.611%;width:5.556%;top:62px;height:48px;" onclick="openDetailModal('tl_3b5595ea-d1bf-44e2-a8b8-32ded1b5ce6f')" title="【景點】西湖 療癒之里 根場 (10:15 ~ 11:15)">
+          </button><button type="button" class="tl-bar cat-spot status-backup" style="left:23.611%;width:5.556%;top:6px;height:48px;" onclick="openDetailModal('tl_3b5595ea-d1bf-44e2-a8b8-32ded1b5ce6f')" title="【景點】西湖 療癒之里 根場 (10:15 ~ 11:15)">
             <div class="tl-bar-title">【景點】西湖 療癒之里 根場 <span class="tl-tag backup">備案</span></div>
             <div class="tl-bar-meta">10:15 ~ 11:15 · 山梨縣</div>
-          </button><button type="button" class="tl-bar cat-transit status-confirmed" style="left:29.167%;width:2.778%;top:6px;height:48px;" onclick="openDetailModal('tl_71dd14e1-6219-48da-9609-e740e87b88d9')" title="開車 前往 西湖 (11:15 ~ 11:20)">
+          </button><button type="button" class="tl-bar cat-transit status-confirmed" style="left:29.167%;width:0.463%;top:6px;height:48px;" onclick="openDetailModal('tl_71dd14e1-6219-48da-9609-e740e87b88d9')" title="開車 前往 西湖 (11:15 ~ 11:20)">
             <div class="tl-bar-title">開車 前往 西湖 </div>
             <div class="tl-bar-meta">11:15 ~ 11:20 · 移動中</div>
-          </button><button type="button" class="tl-bar cat-spot status-backup" style="left:29.630%;width:2.778%;top:62px;height:48px;" onclick="openDetailModal('tl_1ae548e4-28f9-4a9e-a3a7-082fafa29cfc')" title="【景點】西湖 (11:20 ~ 11:30)">
+          </button><button type="button" class="tl-bar cat-spot status-backup" style="left:29.630%;width:0.926%;top:6px;height:48px;" onclick="openDetailModal('tl_1ae548e4-28f9-4a9e-a3a7-082fafa29cfc')" title="【景點】西湖 (11:20 ~ 11:30)">
             <div class="tl-bar-title">【景點】西湖 <span class="tl-tag backup">備案</span></div>
             <div class="tl-bar-meta">11:20 ~ 11:30 · 山梨縣</div>
-          </button><button type="button" class="tl-bar cat-transit status-confirmed" style="left:30.556%;width:2.778%;top:118px;height:48px;" onclick="openDetailModal('tl_1142ed8c-b514-48a8-9b16-6d3d3bc75b54')" title="開車 前往 大石公園 (11:30 ~ 11:45)">
+          </button><button type="button" class="tl-bar cat-transit status-confirmed" style="left:30.556%;width:1.389%;top:6px;height:48px;" onclick="openDetailModal('tl_1142ed8c-b514-48a8-9b16-6d3d3bc75b54')" title="開車 前往 大石公園 (11:30 ~ 11:45)">
             <div class="tl-bar-title">開車 前往 大石公園 </div>
             <div class="tl-bar-meta">11:30 ~ 11:45 · 移動中</div>
           </button><button type="button" class="tl-bar cat-spot status-backup" style="left:31.944%;width:2.778%;top:6px;height:48px;" onclick="openDetailModal('tl_11195c36-f8d3-4bac-b7db-c04807016b42')" title="【景點】大石公園 (11:45 ~ 12:15)">
@@ -1731,7 +1744,7 @@
           </button><button type="button" class="tl-bar cat-spot status-confirmed" style="left:88.889%;width:11.111%;top:6px;height:48px;" onclick="openDetailModal('tl_cf5bd0f5-a508-420e-82d7-8074bf93f970')" title="【表演】Rokusan Angel (Burlesque Tokyo) (22:00 ~ 24:00)">
             <div class="tl-bar-title">【表演】Rokusan Angel (Burlesque Tokyo) </div>
             <div class="tl-bar-meta">22:00 ~ 24:00 · 澀谷區</div>
-          </button><button type="button" class="tl-bar cat-hotel status-confirmed" style="left:98.611%;width:2.400%;top:62px;height:48px;" onclick="openDetailModal('tl_98970b30-b31f-4bbb-a849-1bcca28921e9')" title="【住宿】日本東京都澀谷的房間 (Airbnb) (24:00 ~ 隔天)">
+          </button><button type="button" class="tl-bar cat-hotel status-confirmed" style="left:99.537%;width:0.463%;top:62px;height:48px;" onclick="openDetailModal('tl_98970b30-b31f-4bbb-a849-1bcca28921e9')" title="【住宿】日本東京都澀谷的房間 (Airbnb) (24:00 ~ 隔天)">
             <div class="tl-bar-title">【住宿】日本東京都澀谷的房間 (Airbnb) </div>
             <div class="tl-bar-meta">24:00 ~ 隔天 · 澀谷區</div>
           </button>
@@ -3430,6 +3443,23 @@ Googlg map 搜尋 gasoline station</td>
         savedTableCollapse[grp.dataset.tableDay] = collapsed;
       });
       localStorage.setItem(tableCollapseKey, JSON.stringify(savedTableCollapse));
+    }
+
+    // 旅遊時間軸縮放切換（24h / 12h / 6h）並記憶於 localStorage
+    const tlZoomKey = 'travel_tl_zoom_' + META.tripId;
+    function setTimelineZoom(mode) {
+      const root = document.getElementById('timeline-view-root');
+      if (!root) return;
+      root.classList.remove('tl-zoom-full', 'tl-zoom-12h', 'tl-zoom-6h');
+      root.classList.add('tl-zoom-' + mode);
+      document.querySelectorAll('.tl-zoom-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.zoom === mode);
+      });
+      localStorage.setItem(tlZoomKey, mode);
+    }
+    const savedTlZoom = localStorage.getItem(tlZoomKey);
+    if (savedTlZoom && ['full', '12h', '6h'].includes(savedTlZoom)) {
+      setTimelineZoom(savedTlZoom);
     }
 
     document.querySelectorAll('.nav-btn').forEach(btn => {
