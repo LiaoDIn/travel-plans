@@ -65,7 +65,7 @@
     .map-nav-link { display: block; text-align: center; background: var(--accent-soft); border: 1px solid rgba(56,189,248,0.4); color: var(--accent); border-radius: 8px; padding: 7px 10px; font-size: 0.82rem; font-weight: 600; }
     .map-side-list { padding: 10px 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
     .map-pt-row { width: 100%; display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: #111724; border: 1px solid var(--border); border-radius: 10px; font-size: 0.84rem; color: var(--text); cursor: pointer; text-align: left; }
-    .map-pt-row:hover { border-color: rgba(56,189,248,0.5); background: #172033; }
+    .map-pt-row:hover, .map-pt-row.active { border-color: rgba(56,189,248,0.65); background: #172033; }
     .route-seg-label-clean, .route-point-marker { background: transparent !important; border: none !important; }
     .map-pt-num { width: 22px; height: 22px; border-radius: 999px; border: 2px solid var(--accent); display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; flex-shrink: 0; }
     .map-seg-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 10px; border-radius: 8px; background: transparent; border: 1px solid transparent; color: #cbd5e1; font-size: 0.76rem; cursor: pointer; text-align: left; }
@@ -4796,6 +4796,7 @@
     let staticMarkersById = {};
     let staticActiveLayerId = '';
     let staticHighlightSeg = null;
+    let staticActivePointId = '';
 
     function fmtMapKm(m) {
       if (!m || m <= 0) return '0 km';
@@ -4845,6 +4846,7 @@
     function focusStaticMapSeg(segIdx) {
       const unselect = staticHighlightSeg === segIdx;
       staticHighlightSeg = unselect ? null : segIdx;
+      staticActivePointId = '';
       renderStaticMapLayer(staticActiveLayerId, !unselect);
       if (!unselect && staticMapInst) {
         const layer = ROUTE_MAP.layers.find(l => l.id === staticActiveLayerId);
@@ -4860,9 +4862,14 @@
       const layer = ROUTE_MAP.layers.find(l => l.id === staticActiveLayerId);
       const pt = layer && (layer.points || []).find(p => p.id === ptId);
       if (!pt) return;
+      staticActivePointId = ptId;
       if (staticHighlightSeg !== null) {
         staticHighlightSeg = null;
         renderStaticMapLayer(staticActiveLayerId, true);
+      } else {
+        document.querySelectorAll('#static-map-sidebar .map-pt-row').forEach(row => {
+          row.classList.toggle('active', row.dataset.ptId === ptId);
+        });
       }
       staticMapInst.setView([pt.lat, pt.lng], 16, { animate: true });
       setTimeout(() => {
@@ -4874,8 +4881,10 @@
       if (!ROUTE_MAP || !staticMapInst || !staticMapGroup) return;
       const layer = ROUTE_MAP.layers.find(l => l.id === layerId) || ROUTE_MAP.layers[0];
       if (!layer) return;
-      if (staticActiveLayerId !== layer.id) {
+      const sameLayer = staticActiveLayerId === layer.id;
+      if (!sameLayer) {
         staticHighlightSeg = null;
+        staticActivePointId = '';
       }
       staticActiveLayerId = layer.id;
 
@@ -4940,9 +4949,11 @@
         staticMapInst.fitBounds(L.latLngBounds(boundsPts), { padding: [36, 36], maxZoom: 15 });
       }
 
-      // 3. 右側清單
+      // 3. 右側清單（維持同圖層捲動位置，避免點擊後彈回最上方）
       const sideEl = document.getElementById('static-map-sidebar');
       if (sideEl) {
+        const prevListEl = sideEl.querySelector('.map-side-list');
+        const prevScrollTop = sameLayer && prevListEl ? prevListEl.scrollTop : 0;
         const navUrl = activePts.length > 1
           ? 'https://www.google.com/maps/dir/' + activePts.slice(0, 10).map(p => p.lat + ',' + p.lng).join('/')
           : activePts.length === 1
@@ -4963,7 +4974,7 @@
               '<span style="color:var(--accent);font-family:monospace;">' + fmtMapKm(segInfo.seg.distanceMeters) + ' · ' + fmtMapDur(segInfo.seg.durationSeconds) + '</span>' +
             '</button>';
           }
-          return '<button type="button" class="map-pt-row" data-pt-id="' + escMap(pt.id) + '" onclick="focusStaticMapPoint(this.dataset.ptId)"><span class="map-pt-num" style="border-color:' + color + ';">' + (i + 1) + '</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escMap(pt.name) + '</span></button>' + segHtml;
+          return '<button type="button" class="map-pt-row ' + (staticActivePointId === pt.id ? 'active' : '') + '" data-pt-id="' + escMap(pt.id) + '" onclick="focusStaticMapPoint(this.dataset.ptId)"><span class="map-pt-num" style="border-color:' + color + ';">' + (i + 1) + '</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escMap(pt.name) + '</span></button>' + segHtml;
         }).join('');
 
         sideEl.innerHTML =
@@ -4978,6 +4989,11 @@
             (navUrl ? '<a class="map-nav-link" href="' + navUrl + '" target="_blank" rel="noopener">在 Google Maps 開啟多點導航 ↗</a>' : '') +
           '</div>' +
           '<div class="map-side-list">' + listHtml + '</div>';
+
+        const newListEl = sideEl.querySelector('.map-side-list');
+        if (newListEl && prevScrollTop > 0) {
+          newListEl.scrollTop = prevScrollTop;
+        }
       }
     }
 
