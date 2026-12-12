@@ -71,6 +71,9 @@
     .map-seg-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 10px; border-radius: 8px; background: transparent; border: 1px solid transparent; color: #cbd5e1; font-size: 0.76rem; cursor: pointer; text-align: left; }
     .map-seg-btn:hover, .map-seg-btn.active { background: #1e293b; border-color: rgba(56,189,248,0.45); color: #fff; }
     .map-seg-dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
+    .map-mode-badge { font-size: 0.68rem; padding: 1px 6px; border-radius: 5px; font-weight: 600; border: 1px solid; }
+    .map-mode-badge.car { background: rgba(56,189,248,0.14); color: #7dd3fc; border-color: rgba(56,189,248,0.4); }
+    .map-mode-badge.walk { background: rgba(52,211,153,0.14); color: #6ee7b7; border-color: rgba(52,211,153,0.4); }
     .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
     .stats-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
     .stats-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
@@ -4907,9 +4910,10 @@
           }).on('click', () => focusStaticMapSeg(idx)).addTo(staticMapGroup);
 
           const mid = seg.coords[Math.floor(seg.coords.length / 2)];
+          const modeLabel = seg.travelMode === 'walk' ? '走路' : '開車';
           const lbl = L.divIcon({
             className: 'route-seg-label-clean',
-            html: '<div style="display:inline-block;width:max-content;background:#0f172a;color:#f8fafc;border:2px solid ' + color + ';border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,0.45);transform:translate(-50%,-50%);">第' + (idx + 1) + '段 · ' + fmtMapKm(seg.distanceMeters) + '</div>',
+            html: '<div style="display:inline-block;width:max-content;background:#0f172a;color:#f8fafc;border:2px solid ' + color + ';border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,0.45);transform:translate(-50%,-50%);">第' + (idx + 1) + '段 · ' + modeLabel + ' ' + fmtMapKm(seg.distanceMeters) + '</div>',
             iconSize: undefined,
             iconAnchor: [0, 0]
           });
@@ -4953,8 +4957,9 @@
           let segHtml = '';
           if (segInfo) {
             const sc = MAP_SEG_COLORS[segInfo.idx % MAP_SEG_COLORS.length];
+            const isWalk = segInfo.seg.travelMode === 'walk';
             segHtml = '<button type="button" class="map-seg-btn ' + (staticHighlightSeg === segInfo.idx ? 'active' : '') + '" data-seg-idx="' + segInfo.idx + '" onclick="focusStaticMapSeg(Number(this.dataset.segIdx))">' +
-              '<span style="display:flex;align-items:center;gap:6px;"><span class="map-seg-dot" style="background:' + sc + ';"></span>第 ' + (segInfo.idx + 1) + ' 段（' + (segInfo.idx + 1) + '→' + (segInfo.idx + 2) + '）' + (segInfo.seg.isFallback ? '・直線' : '') + '</span>' +
+              '<span style="display:flex;align-items:center;gap:6px;"><span class="map-seg-dot" style="background:' + sc + ';"></span>第 ' + (segInfo.idx + 1) + ' 段（' + (segInfo.idx + 1) + '→' + (segInfo.idx + 2) + '）' + (segInfo.seg.isFallback ? '・直線' : '') + '<span class="map-mode-badge ' + (isWalk ? 'walk' : 'car') + '">' + (isWalk ? '走路' : '開車') + '</span></span>' +
               '<span style="color:var(--accent);font-family:monospace;">' + fmtMapKm(segInfo.seg.distanceMeters) + ' · ' + fmtMapDur(segInfo.seg.durationSeconds) + '</span>' +
             '</button>';
           }
@@ -4967,7 +4972,7 @@
             (layer.connectRoute
               ? '<div class="map-side-stats">' +
                   '<div class="map-side-stat">當日總距離<strong>' + fmtMapKm(layer.totalDistanceMeters) + '</strong></div>' +
-                  '<div class="map-side-stat">預估總車程<strong style="color:#34d399;">' + fmtMapDur(layer.totalDurationSeconds) + '</strong></div>' +
+                  '<div class="map-side-stat">預估總移動時間<strong style="color:#34d399;">' + fmtMapDur(layer.totalDurationSeconds) + '</strong></div>' +
                 '</div>'
               : '<div style="font-size:0.78rem;color:var(--muted);margin:6px 0;">此圖層為純地點標記</div>') +
             (navUrl ? '<a class="map-nav-link" href="' + navUrl + '" target="_blank" rel="noopener">在 Google Maps 開啟多點導航 ↗</a>' : '') +
