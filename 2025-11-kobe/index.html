@@ -153,6 +153,7 @@
     .tbl-row.cat-food td:first-child { border-left-color: #fbbf24; }
     .tbl-row.cat-hotel td:first-child { border-left-color: #34d399; }
     .tbl-row.cat-shop td:first-child { border-left-color: #f472b6; }
+    .tbl-row.cat-other td:first-child { border-left-color: #94a3b8; }
     .tbl-row.status-tbd { opacity: 0.72; }
     .tbl-row.is-child { background: rgba(56,189,248,0.03); }
     .child-title-cell { padding-left: 26px !important; }
@@ -169,6 +170,7 @@
     .card.cat-food { border-left-color: #fbbf24; background: linear-gradient(90deg, rgba(251,191,36,0.09), var(--card) 55%); }
     .card.cat-hotel { border-left-color: #34d399; background: linear-gradient(90deg, rgba(52,211,153,0.09), var(--card) 55%); }
     .card.cat-shop { border-left-color: #f472b6; background: linear-gradient(90deg, rgba(244,114,182,0.09), var(--card) 55%); }
+    .card.cat-other { border-left-color: #94a3b8; background: linear-gradient(90deg, rgba(148,163,184,0.09), var(--card) 55%); }
     .card.status-backup { border-top-style: dashed; border-right-style: dashed; border-bottom-style: dashed; opacity: 0.92; }
     .card.status-tbd { border-top-style: dashed; border-right-style: dashed; border-bottom-style: dashed; opacity: 0.72; }
     .card-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; font-size: 0.76rem; }
@@ -179,6 +181,7 @@
     .cat-pill.cat-food { background: rgba(251,191,36,0.2); color: #fcd34d; }
     .cat-pill.cat-hotel { background: rgba(52,211,153,0.2); color: #6ee7b7; }
     .cat-pill.cat-shop { background: rgba(244,114,182,0.2); color: #f9a8d4; }
+    .cat-pill.cat-other { background: rgba(148,163,184,0.2); color: #cbd5e1; }
     .area-pill { background: rgba(148,163,184,0.14); color: #cbd5e1; padding: 2px 8px; border-radius: 6px; white-space: nowrap; display: inline-block; }
     .area-pill.moving { background: rgba(167,139,250,0.22); color: #c4b5fd; font-weight: 600; }
     .status-pill { padding: 2px 8px; border-radius: 6px; font-weight: 600; white-space: nowrap; display: inline-block; }
@@ -223,6 +226,7 @@
     .tl-stem.cat-food { background: #fbbf24; }
     .tl-stem.cat-hotel { background: #34d399; }
     .tl-stem.cat-shop { background: #f472b6; }
+    .tl-stem.cat-other { background: #94a3b8; }
     .tl-callout { position: absolute; z-index: 4; display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; white-space: nowrap; cursor: pointer; border: 1px solid var(--border); background: #141a24; color: #e2e8f0; box-shadow: 0 2px 6px rgba(0,0,0,0.35); }
     .tl-callout:hover { filter: brightness(1.2); z-index: 8; }
     .tl-callout.cat-transit { border-color: rgba(167,139,250,0.65); color: #ddd6fe; }
@@ -230,6 +234,7 @@
     .tl-callout.cat-food { border-color: rgba(251,191,36,0.65); color: #fde68a; }
     .tl-callout.cat-hotel { border-color: rgba(52,211,153,0.65); color: #a7f3d0; }
     .tl-callout.cat-shop { border-color: rgba(244,114,182,0.65); color: #fbcfe8; }
+    .tl-callout.cat-other { border-color: rgba(148,163,184,0.65); color: #e2e8f0; }
     .tl-callout-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
     .tl-bar:hover { filter: brightness(1.18); z-index: 5; }
     .tl-bar.cat-transit { background: rgba(139,92,246,0.28); border-color: rgba(167,139,250,0.75); }
@@ -237,6 +242,7 @@
     .tl-bar.cat-food { background: rgba(245,158,11,0.26); border-color: rgba(251,191,36,0.75); }
     .tl-bar.cat-hotel { background: rgba(16,185,129,0.26); border-color: rgba(52,211,153,0.75); }
     .tl-bar.cat-shop { background: rgba(236,72,153,0.26); border-color: rgba(244,114,182,0.75); }
+    .tl-bar.cat-other { background: rgba(148,163,184,0.22); border-color: rgba(148,163,184,0.7); }
     .tl-bar.status-backup, .tl-bar.status-tbd { border-style: dashed; opacity: 0.82; }
     .tl-bar-title { font-size: 0.78rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .tl-bar-meta { font-size: 0.68rem; color: rgba(241,245,249,0.75); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
