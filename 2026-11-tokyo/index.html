@@ -3935,42 +3935,57 @@ Googlg map 搜尋 gasoline station</td>
       const activePts = (layer.points || []).filter(p => p.enabled !== false);
 
       if (layer.connectRoute && Array.isArray(layer.segments)) {
-        layer.segments.forEach((seg, idx) => {
+        const hasSelection = staticHighlightSeg !== null;
+        const orderedSegs = layer.segments
+          .map((seg, idx) => ({ seg: seg, idx: idx }))
+          .sort((a, b) => (staticHighlightSeg === a.idx ? 1 : 0) - (staticHighlightSeg === b.idx ? 1 : 0));
+
+        orderedSegs.forEach(({ seg, idx }) => {
           const color = MAP_SEG_COLORS[idx % MAP_SEG_COLORS.length];
           const isHi = staticHighlightSeg === idx;
           if (!seg.coords || seg.coords.length < 2) return;
-          L.polyline(seg.coords, { color: '#ffffff', weight: isHi ? 10 : 7, opacity: 0.85, lineCap: 'round', lineJoin: 'round' }).addTo(staticMapGroup);
+          L.polyline(seg.coords, {
+            color: '#ffffff',
+            weight: isHi ? 12 : hasSelection ? 5 : 7,
+            opacity: hasSelection && !isHi ? 0.25 : 0.92,
+            lineCap: 'round',
+            lineJoin: 'round'
+          }).addTo(staticMapGroup);
           L.polyline(seg.coords, {
             color: color,
-            weight: isHi ? 6 : 4,
-            opacity: staticHighlightSeg !== null && !isHi ? 0.35 : 0.95,
+            weight: isHi ? 7 : hasSelection ? 3 : 4,
+            opacity: hasSelection && !isHi ? 0.22 : 0.98,
             dashArray: seg.isFallback ? '8 8' : undefined,
             lineCap: 'round',
             lineJoin: 'round'
           }).on('click', () => focusStaticMapSeg(idx)).addTo(staticMapGroup);
 
-          const mid = seg.coords[Math.floor(seg.coords.length / 2)];
-          const modeLabel = seg.travelMode === 'walk' ? '走路' : '開車';
-          const lbl = L.divIcon({
-            className: 'route-seg-label-clean',
-            html: '<div style="display:inline-block;width:max-content;background:#0f172a;color:#f8fafc;border:2px solid ' + color + ';border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,0.45);transform:translate(-50%,-50%);">第' + (idx + 1) + '段 · ' + modeLabel + ' ' + fmtMapKm(seg.distanceMeters) + '</div>',
-            iconSize: undefined,
-            iconAnchor: [0, 0]
-          });
-          L.marker(mid, { icon: lbl }).on('click', () => focusStaticMapSeg(idx)).addTo(staticMapGroup);
+          if (!hasSelection || isHi) {
+            const mid = seg.coords[Math.floor(seg.coords.length / 2)];
+            const modeLabel = seg.travelMode === 'walk' ? '走路' : '開車';
+            const lbl = L.divIcon({
+              className: 'route-seg-label-clean',
+              html: '<div style="display:inline-block;width:max-content;background:#0f172a;color:#f8fafc;border:2px solid ' + color + ';border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,0.45);transform:translate(-50%,-50%);">第' + (idx + 1) + '段 · ' + modeLabel + ' ' + fmtMapKm(seg.distanceMeters) + '</div>',
+              iconSize: undefined,
+              iconAnchor: [0, 0]
+            });
+            L.marker(mid, { icon: lbl, zIndexOffset: isHi ? 1000 : 100 }).on('click', () => focusStaticMapSeg(idx)).addTo(staticMapGroup);
+          }
           seg.coords.forEach(c => boundsPts.push(c));
         });
       }
 
       activePts.forEach((pt, i) => {
         const color = MAP_SEG_COLORS[i % MAP_SEG_COLORS.length];
+        const isEndpoint = staticHighlightSeg !== null && (i === staticHighlightSeg || i === staticHighlightSeg + 1);
+        const dimmed = staticHighlightSeg !== null && !isEndpoint;
         const icon = L.divIcon({
           className: 'route-point-marker',
-          html: '<div style="width:26px;height:26px;border-radius:999px;background:#0f172a;color:#fff;border:2.5px solid ' + color + ';display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,0.5);">' + (i + 1) + '</div>',
+          html: '<div style="width:26px;height:26px;border-radius:999px;background:#0f172a;color:#fff;border:2.5px solid ' + color + ';display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,0.5);opacity:' + (dimmed ? '0.45' : '1') + ';">' + (i + 1) + '</div>',
           iconSize: [26, 26],
           iconAnchor: [13, 13]
         });
-        const m = L.marker([pt.lat, pt.lng], { icon: icon }).addTo(staticMapGroup);
+        const m = L.marker([pt.lat, pt.lng], { icon: icon, zIndexOffset: isEndpoint ? 900 : 0 }).addTo(staticMapGroup);
         staticMarkersById[pt.id] = m;
         m.bindPopup('<div style="min-width:150px;"><div style="font-weight:700;font-size:13px;color:#0f172a;margin-bottom:4px;">#' + (i + 1) + ' ' + escMap(pt.name) + '</div><a href="https://www.google.com/maps/search/?api=1&query=' + pt.lat + ',' + pt.lng + '" target="_blank" rel="noopener" style="font-size:12px;color:#2563eb;font-weight:600;">在 Google Maps 開啟 ↗</a></div>');
         boundsPts.push([pt.lat, pt.lng]);
