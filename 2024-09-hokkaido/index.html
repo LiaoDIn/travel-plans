@@ -6,27 +6,101 @@
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta name="googlebot" content="noindex, nofollow, noarchive" />
   <title>2024/09 日本 北海道 自駕6日遊</title>
+  
   <style>
-    :root { --bg: #0f131a; --card: #171d27; --border: #263042; --text: #eef2f8; --muted: #94a3b8; --accent: #38bdf8; --accent-soft: rgba(56,189,248,0.14); }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-    a { color: var(--accent); text-decoration: none; }
+    :root { --bg: #0a0e17; --card: #101622; --card-elevated: #151d2e; --border: rgba(148,163,184,0.18); --text: #f1f5f9; --muted: #a3b1c6; --accent: #38bdf8; --accent-soft: rgba(56,189,248,0.16); --shadow-card: 0 8px 28px -10px rgba(2,6,23,0.68); }
+    * { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: #334155 #101622; }
+    ::-webkit-scrollbar { width: 9px; height: 9px; }
+    ::-webkit-scrollbar-track { background: #101622; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #334155, #475569); border-radius: 999px; border: 2px solid #101622; }
+    ::-webkit-scrollbar-thumb:hover { background: linear-gradient(90deg, #38bdf8, #0ea5e9); }
+    ::-webkit-scrollbar-corner { background: transparent; }
+    body { margin: 0; font-family: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif; background-color: var(--bg); background-image: radial-gradient(ellipse 65% 42% at 12% 0%, rgba(56,189,248,0.09), transparent 65%), radial-gradient(ellipse 55% 38% at 88% 6%, rgba(139,92,246,0.08), transparent 60%); background-attachment: fixed; color: var(--text); line-height: 1.6; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+    a { color: var(--accent); text-decoration: none; transition: color 0.16s ease; }
     a:hover { text-decoration: underline; }
     .container { max-width: 1540px; margin: 0 auto; padding: 20px 16px 64px; }
-    header.hero { background: linear-gradient(135deg, #162033, #131823); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 20px; }
-    header.hero h1 { margin: 0 0 10px; font-size: 1.65rem; }
-    .hero-stats { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
-    .stat-box { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; font-size: 0.9rem; }
-    .stat-box strong { display: block; font-size: 1.15rem; color: var(--accent); }
-    .main-nav { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
-    .nav-btn { background: transparent; color: var(--muted); border: 1px solid transparent; padding: 8px 16px; border-radius: 10px; cursor: pointer; font-size: 0.95rem; white-space: nowrap; }
-    .nav-btn.active { background: var(--accent-soft); color: var(--accent); border-color: rgba(56,189,248,0.35); font-weight: 600; }
+    header.hero { background: radial-gradient(circle at 85% 15%, rgba(56,189,248,0.12), transparent 45%), linear-gradient(135deg, #152035, #0f1623); border: 1px solid var(--border); border-radius: 18px; padding: 26px; margin-bottom: 20px; box-shadow: var(--shadow-card); }
+    header.hero h1 { margin: 0 0 10px; font-size: 1.68rem; letter-spacing: -0.01em; color: #f8fafc; }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+    .stat-box { background: rgba(255,255,255,0.035); border: 1px solid var(--border); border-radius: 12px; padding: 10px 16px; font-size: 0.88rem; color: var(--muted); transition: border-color 0.18s ease, background 0.18s ease; }
+    .stat-box:hover { border-color: rgba(56,189,248,0.35); background: rgba(56,189,248,0.06); }
+    .stat-box strong { display: block; font-size: 1.18rem; color: var(--accent); font-variant-numeric: tabular-nums; margin-top: 2px; }
+    @media (max-width: 767px) {
+      .container { padding: 12px 12px 56px; }
+      header.hero { padding: 12px 14px; margin-bottom: 12px; border-radius: 12px; }
+      header.hero h1 { font-size: 1.12rem; margin: 0 0 4px; }
+      .hero-sub { font-size: 0.76rem !important; }
+      .hero-stats { flex-wrap: nowrap; gap: 0; margin-top: 8px; padding: 6px 10px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 10px; justify-content: space-between; align-items: center; overflow-x: auto; }
+      .stat-box { background: transparent; border: none; border-radius: 0; padding: 0 6px; font-size: 0.72rem; color: var(--muted); white-space: nowrap; display: flex; align-items: baseline; gap: 4px; }
+      .stat-box strong { display: inline; font-size: 0.84rem; }
+    }
+    .main-nav { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .nav-btn { background: transparent; color: var(--muted); border: 1px solid transparent; padding: 8px 14px; border-radius: 10px; cursor: pointer; font-size: 0.92rem; font-weight: 500; white-space: nowrap; transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease; }
+    .nav-btn:hover { background: rgba(255,255,255,0.05); color: #f8fafc; }
+    .nav-btn:active { transform: scale(0.97); }
+    .nav-btn.active { background: var(--accent-soft); color: #7dd3fc; border-color: rgba(56,189,248,0.4); font-weight: 600; box-shadow: 0 2px 12px -4px rgba(56,189,248,0.35); }
     .view-section { display: none; }
     .view-section.active { display: block; }
-    .day-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 16px; }
-    .day-tab { background: var(--card); color: var(--muted); border: 1px solid var(--border); padding: 7px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; font-size: 0.9rem; }
-    .day-tab.active { background: var(--accent); color: #081018; border-color: var(--accent); font-weight: 700; }
+    .day-tabs { display: flex; gap: 8px; overflow-x: auto; position: sticky; top: 0; z-index: 40; background: rgba(10,14,23,0.9); backdrop-filter: blur(10px); padding: 10px 0; margin: 0 0 12px; border-bottom: 1px solid rgba(148,163,184,0.12); }
+    .day-tab { background: var(--card); color: var(--muted); border: 1px solid var(--border); padding: 7px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; font-size: 0.88rem; transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease; }
+    .day-tab:hover { border-color: rgba(56,189,248,0.45); color: #f8fafc; }
+    .day-tab:active { transform: scale(0.97); }
+    .day-tab.active { background: var(--accent); color: #081018; border-color: var(--accent); font-weight: 700; box-shadow: 0 4px 14px -4px rgba(56,189,248,0.5); }
+    .day-tab.is-today { border-color: #34d399; }
+    .day-tab .today-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #34d399; margin-right: 5px; vertical-align: middle; }
     .day-tab .badge { font-size: 0.75rem; opacity: 0.8; margin-left: 4px; }
+    .board-top-scroll { display: none; overflow-x: auto; overflow-y: hidden; position: sticky; top: 52px; z-index: 30; background: rgba(15,19,26,0.92); backdrop-filter: blur(6px); padding: 6px 0 8px; margin-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .exp-summary-banner { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 14px; font-size: 0.92rem; color: #cbd5e1; }
+    .map-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .map-mode-switch { display: inline-flex; background: #131823; border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 3px; }
+    .map-mode-btn { background: transparent; color: var(--muted); border: none; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.84rem; font-weight: 600; }
+    .map-mode-btn.active { background: var(--accent); color: #081018; }
+    .map-layer-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .map-layout { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 960px) { .map-layout { grid-template-columns: 2fr 1fr; align-items: start; } }
+    .map-canvas-box { position: relative; isolation: isolate; z-index: 0; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: #0b0f17; }
+    #static-route-map { width: 100%; height: 520px; }
+    @media (max-width: 767px) { #static-route-map { height: 380px; } }
+    .map-sidebar { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; max-height: 520px; }
+    .map-side-head { padding: 14px; border-bottom: 1px solid var(--border); }
+    .map-side-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+    .map-side-stat { background: #101520; border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 0.76rem; color: var(--muted); }
+    .map-side-stat strong { display: block; font-size: 0.95rem; color: var(--accent); margin-top: 2px; }
+    .map-nav-link { display: block; text-align: center; background: var(--accent-soft); border: 1px solid rgba(56,189,248,0.4); color: var(--accent); border-radius: 8px; padding: 7px 10px; font-size: 0.82rem; font-weight: 600; }
+    .map-side-list { padding: 10px 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+    .map-pt-row { width: 100%; display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: #111724; border: 1px solid var(--border); border-radius: 10px; font-size: 0.84rem; color: var(--text); cursor: pointer; text-align: left; }
+    .map-pt-row:hover, .map-pt-row.active { border-color: rgba(56,189,248,0.65); background: #172033; }
+    .route-seg-label-clean, .route-point-marker { background: transparent !important; border: none !important; }
+    .map-pt-num { width: 22px; height: 22px; border-radius: 999px; border: 2px solid var(--accent); display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; flex-shrink: 0; }
+    .map-seg-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 10px; border-radius: 8px; background: transparent; border: 1px solid transparent; color: #cbd5e1; font-size: 0.76rem; cursor: pointer; text-align: left; }
+    .map-seg-btn:hover, .map-seg-btn.active { background: #1e293b; border-color: rgba(56,189,248,0.45); color: #fff; }
+    .map-seg-dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
+    .map-mode-badge { font-size: 0.68rem; padding: 1px 6px; border-radius: 5px; font-weight: 600; border: 1px solid; }
+    .map-mode-badge.car { background: rgba(56,189,248,0.14); color: #7dd3fc; border-color: rgba(56,189,248,0.4); }
+    .map-mode-badge.walk { background: rgba(52,211,153,0.14); color: #6ee7b7; border-color: rgba(52,211,153,0.4); }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .stats-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow-card); }
+    .stats-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .stats-card-head h3 { margin: 0; font-size: 1.02rem; color: #f8fafc; }
+    .stats-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .stats-pill { background: #161f30; color: var(--muted); border: 1px solid var(--border); padding: 4px 11px; border-radius: 999px; font-size: 0.78rem; cursor: pointer; transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease; }
+    .stats-pill:hover { border-color: rgba(56,189,248,0.45); color: #f8fafc; }
+    .stats-pill.active { background: var(--accent); color: #081018; border-color: var(--accent); font-weight: 700; box-shadow: 0 3px 10px -3px rgba(56,189,248,0.45); }
+    .pie-layout { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px; }
+    .pie-svg-wrap { position: relative; width: 200px; height: 200px; flex-shrink: 0; }
+    .pie-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
+    .pie-center strong { font-size: 1.05rem; color: #fff; }
+    .pie-center span { font-size: 0.74rem; color: var(--muted); }
+    .pie-legend { flex: 1; min-width: 190px; display: flex; flex-direction: column; gap: 8px; }
+    .legend-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.85rem; padding: 6px 10px; border-radius: 8px; background: rgba(255,255,255,0.025); }
+    .legend-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+    .legend-val { color: #cbd5e1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .legend-pct { color: var(--muted); font-size: 0.78rem; margin-left: 4px; }
+    .board-top-scroll.visible { display: block; }
+    .board-top-spacer { height: 1px; }
     .board-grid { display: flex; flex-direction: column; gap: 14px; }
     .board-col { background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 16px; padding: 12px; min-width: 0; }
     @media (min-width: 768px) {
@@ -86,6 +160,7 @@
     .tbl-row.cat-food td:first-child { border-left-color: #fbbf24; }
     .tbl-row.cat-hotel td:first-child { border-left-color: #34d399; }
     .tbl-row.cat-shop td:first-child { border-left-color: #f472b6; }
+    .tbl-row.cat-other td:first-child { border-left-color: #94a3b8; }
     .tbl-row.status-tbd { opacity: 0.72; }
     .tbl-row.is-child { background: rgba(56,189,248,0.03); }
     .child-title-cell { padding-left: 26px !important; }
@@ -96,12 +171,14 @@
     .tbl-thumb { width: 52px; height: 38px; object-fit: cover; border-radius: 6px; cursor: zoom-in; border: 1px solid var(--border); display: block; }
     .sub-map-link.sec { background: #263042; color: #e2e8f0; }
     .empty.small { padding: 20px; font-size: 0.85rem; }
-    .card { background: var(--card); border: 1px solid var(--border); border-left-width: 4px; border-radius: 14px; padding: 14px; overflow: hidden; overflow-wrap: anywhere; word-break: break-word; }
+    .card { background: var(--card); border: 1px solid var(--border); border-left-width: 4px; border-radius: 14px; padding: 14px; overflow: hidden; overflow-wrap: anywhere; word-break: break-word; box-shadow: 0 4px 16px -6px rgba(2,6,23,0.45); transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -8px rgba(2,6,23,0.72); border-color: rgba(148,163,184,0.3); }
     .card.cat-transit { border-left-color: #a78bfa; background: linear-gradient(90deg, rgba(167,139,250,0.09), var(--card) 55%); }
     .card.cat-spot { border-left-color: #38bdf8; background: linear-gradient(90deg, rgba(56,189,248,0.08), var(--card) 55%); }
     .card.cat-food { border-left-color: #fbbf24; background: linear-gradient(90deg, rgba(251,191,36,0.09), var(--card) 55%); }
     .card.cat-hotel { border-left-color: #34d399; background: linear-gradient(90deg, rgba(52,211,153,0.09), var(--card) 55%); }
     .card.cat-shop { border-left-color: #f472b6; background: linear-gradient(90deg, rgba(244,114,182,0.09), var(--card) 55%); }
+    .card.cat-other { border-left-color: #94a3b8; background: linear-gradient(90deg, rgba(148,163,184,0.09), var(--card) 55%); }
     .card.status-backup { border-top-style: dashed; border-right-style: dashed; border-bottom-style: dashed; opacity: 0.92; }
     .card.status-tbd { border-top-style: dashed; border-right-style: dashed; border-bottom-style: dashed; opacity: 0.72; }
     .card-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; font-size: 0.76rem; }
@@ -112,6 +189,7 @@
     .cat-pill.cat-food { background: rgba(251,191,36,0.2); color: #fcd34d; }
     .cat-pill.cat-hotel { background: rgba(52,211,153,0.2); color: #6ee7b7; }
     .cat-pill.cat-shop { background: rgba(244,114,182,0.2); color: #f9a8d4; }
+    .cat-pill.cat-other { background: rgba(148,163,184,0.2); color: #cbd5e1; }
     .area-pill { background: rgba(148,163,184,0.14); color: #cbd5e1; padding: 2px 8px; border-radius: 6px; white-space: nowrap; display: inline-block; }
     .area-pill.moving { background: rgba(167,139,250,0.22); color: #c4b5fd; font-weight: 600; }
     .status-pill { padding: 2px 8px; border-radius: 6px; font-weight: 600; white-space: nowrap; display: inline-block; }
@@ -156,6 +234,7 @@
     .tl-stem.cat-food { background: #fbbf24; }
     .tl-stem.cat-hotel { background: #34d399; }
     .tl-stem.cat-shop { background: #f472b6; }
+    .tl-stem.cat-other { background: #94a3b8; }
     .tl-callout { position: absolute; z-index: 4; display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; white-space: nowrap; cursor: pointer; border: 1px solid var(--border); background: #141a24; color: #e2e8f0; box-shadow: 0 2px 6px rgba(0,0,0,0.35); }
     .tl-callout:hover { filter: brightness(1.2); z-index: 8; }
     .tl-callout.cat-transit { border-color: rgba(167,139,250,0.65); color: #ddd6fe; }
@@ -163,6 +242,7 @@
     .tl-callout.cat-food { border-color: rgba(251,191,36,0.65); color: #fde68a; }
     .tl-callout.cat-hotel { border-color: rgba(52,211,153,0.65); color: #a7f3d0; }
     .tl-callout.cat-shop { border-color: rgba(244,114,182,0.65); color: #fbcfe8; }
+    .tl-callout.cat-other { border-color: rgba(148,163,184,0.65); color: #e2e8f0; }
     .tl-callout-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
     .tl-bar:hover { filter: brightness(1.18); z-index: 5; }
     .tl-bar.cat-transit { background: rgba(139,92,246,0.28); border-color: rgba(167,139,250,0.75); }
@@ -170,6 +250,7 @@
     .tl-bar.cat-food { background: rgba(245,158,11,0.26); border-color: rgba(251,191,36,0.75); }
     .tl-bar.cat-hotel { background: rgba(16,185,129,0.26); border-color: rgba(52,211,153,0.75); }
     .tl-bar.cat-shop { background: rgba(236,72,153,0.26); border-color: rgba(244,114,182,0.75); }
+    .tl-bar.cat-other { background: rgba(148,163,184,0.22); border-color: rgba(148,163,184,0.7); }
     .tl-bar.status-backup, .tl-bar.status-tbd { border-style: dashed; opacity: 0.82; }
     .tl-bar-title { font-size: 0.78rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .tl-bar-meta { font-size: 0.68rem; color: rgba(241,245,249,0.75); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
@@ -183,10 +264,10 @@
     .notes { margin: 8px 0 0; color: #cbd5e1; font-size: 0.92rem; overflow-wrap: anywhere; word-break: break-word; }
     .img-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; }
     .card-img { width: 100%; height: 130px; object-fit: cover; border-radius: 10px; cursor: zoom-in; border: 1px solid var(--border); }
-    .card-actions { display: flex; gap: 8px; margin-top: 12px; }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .btn-link { display: inline-block; background: var(--accent); color: #081018; padding: 6px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; }
     .btn-link.secondary { background: #263042; color: var(--text); }
-    .exp-group { background: var(--card); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 16px; overflow: hidden; }
+    .exp-group { background: var(--card); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 16px; overflow: hidden; box-shadow: var(--shadow-card); }
     .exp-group-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 12px 16px; background: rgba(255,255,255,0.03); border-bottom: 1px solid var(--border); }
     .exp-group-head h3 { margin: 0; font-size: 1rem; }
     .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -207,6 +288,8 @@
     .plain-note { white-space: pre-wrap; font-family: inherit; margin: 0; color: #cbd5e1; font-size: 0.9rem; }
     .map-frame { width: 100%; height: 420px; border: 0; border-radius: 10px; }
     .empty { text-align: center; color: var(--muted); padding: 36px; border: 1px dashed var(--border); border-radius: 14px; }
+    .countup-num { font-variant-numeric: tabular-nums; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     #lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 999; align-items: center; justify-content: center; padding: 20px; }
     #lightbox.open { display: flex; }
     #lightbox img { max-width: 95vw; max-height: 92vh; border-radius: 10px; }
@@ -216,13 +299,13 @@
   <div class="container">
     <header class="hero">
       <h1>2024/09 日本 北海道 自駕6日遊</h1>
-      <div style="color: var(--muted); font-size: 0.92rem;">
+      <div class="hero-sub" style="color: var(--muted); font-size: 0.92rem;">
         日期：2024-09-02 ~ 2024-09-07 ｜ 共 6 天 ｜ 匯率基準：1 日幣 = 0.2 台幣
       </div>
       <div class="hero-stats">
-        <div class="stat-box">已確認總花費<strong>NT$ 56,348</strong></div>
-        <div class="stat-box">單人預估總花費<strong>NT$ 24,834</strong></div>
-        <div class="stat-box">行程節點數<strong>97 項</strong></div>
+        <div class="stat-box">總花費<strong><span class="countup-num" data-target="56348" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 56,348</span><span class="cu-val" aria-hidden="true">NT$ 56,348</span></span></strong></div>
+        <div class="stat-box">單人預估<strong><span class="countup-num" data-target="24834" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 24,834</span><span class="cu-val" aria-hidden="true">NT$ 24,834</span></span></strong></div>
+        <div class="stat-box">行程<strong>97 項</strong></div>
       </div>
     </header>
 
@@ -230,14 +313,17 @@
       <button class="nav-btn active" data-view="itinerary">每日行程</button>
       <button class="nav-btn" data-view="timeline">旅遊時間軸</button>
       <button class="nav-btn" data-view="table">行程規劃</button>
-      <button class="nav-btn" data-view="expenses">費用分攤 (38)</button>
-      <button class="nav-btn" data-view="prep">打包清單與行前資料</button>
+      <button class="nav-btn" data-view="map">景點地圖</button>
+      <button class="nav-btn" data-view="stats">統計數據</button>
+      <button class="nav-btn" data-view="expenses">費用分攤</button>
+      <button class="nav-btn" data-view="prep">行前資料</button>
     </nav>
 
     <main>
       <div class="view-section active" data-view-panel="itinerary">
         <div class="day-tabs"><button class="day-tab active" data-day="ALL">全部行程 <span class="badge">94</span></button><button class="day-tab" data-day="Day01">Day01 <span class="badge">17</span></button><button class="day-tab" data-day="Day02">Day02 <span class="badge">18</span></button><button class="day-tab" data-day="Day03">Day03 <span class="badge">25</span></button><button class="day-tab" data-day="Day04">Day04 <span class="badge">20</span></button><button class="day-tab" data-day="Day05">Day05 <span class="badge">9</span></button><button class="day-tab" data-day="Day06">Day06 <span class="badge">5</span></button><button class="day-tab" data-day="考慮中">考慮中 <span class="badge">3</span></button></div>
-        <div id="board-grid" class="board-grid">
+        <div id="board-top-scroll" class="board-top-scroll" aria-hidden="true"><div id="board-top-spacer" class="board-top-spacer"></div></div>
+  <div id="board-grid" class="board-grid">
     <section class="board-col " data-day-col="Day01">
           <div class="board-col-head collapsible-head" onclick="toggleBoardDay('Day01')" title="點擊折疊或展開此日行程">
             <span class="head-left"><span class="chev">▾</span><span>Day01</span></span>
@@ -4306,12 +4392,39 @@
       </div>
       </div>
 
+      <div class="view-section" data-view-panel="map">
+        <div class="info-card"><h3>行程地圖</h3><iframe src="https://www.google.com/maps/d/embed?mid=1islDipnpX5QEVldhFdV0qA0g27xe55g" referrerpolicy="no-referrer-when-downgrade" class="map-frame" loading="lazy"></iframe></div>
+      </div>
+
+      <div class="view-section" data-view-panel="stats">
+        <div class="stats-grid">
+          <div class="stats-card">
+            <div class="stats-card-head">
+              <h3>行程時間分配（依類別）</h3>
+              <div id="stats-time-pills" class="stats-pills"></div>
+            </div>
+            <div id="stats-time-chart" class="pie-layout"></div>
+          </div>
+
+          <div class="stats-card">
+            <div class="stats-card-head">
+              <h3>費用分攤比例（依分類）</h3>
+              <div id="stats-exp-pills" class="stats-pills">
+                <button type="button" class="stats-pill active" data-exp-mode="total" onclick="renderExpenseStats('total')">總花費</button>
+                <button type="button" class="stats-pill" data-exp-mode="perPerson" onclick="renderExpenseStats('perPerson')">單人分攤</button>
+              </div>
+            </div>
+            <div id="stats-exp-chart" class="pie-layout"></div>
+          </div>
+        </div>
+      </div>
+
       <div class="view-section" data-view-panel="expenses">
-        
+        <div class="exp-summary-banner">共 <strong>38</strong> 項已確認花費 ｜ 總計 <strong><span class="countup-num" data-target="56348" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 56,348</span><span class="cu-val" aria-hidden="true">NT$ 56,348</span></span></strong> ｜ 單人合計 <strong style="color:var(--accent);"><span class="countup-num" data-target="24834" data-prefix="NT$ " data-suffix=""><span class="sr-only">NT$ 24,834</span><span class="cu-val" aria-hidden="true">NT$ 24,834</span></span></strong></div>
             <div class="exp-group">
               <div class="exp-group-head">
                 <h3>交通</h3>
-                <span>小計 NT$ 38,633 ｜ 單人合計 NT$ 16,533</span>
+                <span>共 18 項 ｜ 小計 NT$ 38,633 ｜ 單人合計 NT$ 16,533</span>
               </div>
               <div class="table-wrap">
                 <table>
@@ -4519,7 +4632,7 @@ Hokkaido Expressway Pass</td>
             <div class="exp-group">
               <div class="exp-group-head">
                 <h3>伴手禮</h3>
-                <span>小計 NT$ 0 ｜ 單人合計 NT$ 0</span>
+                <span>共 5 項 ｜ 小計 NT$ 0 ｜ 單人合計 NT$ 0</span>
               </div>
               <div class="table-wrap">
                 <table>
@@ -4588,7 +4701,7 @@ Hokkaido Expressway Pass</td>
             <div class="exp-group">
               <div class="exp-group-head">
                 <h3>住宿</h3>
-                <span>小計 NT$ 17,247 ｜ 單人合計 NT$ 7,833</span>
+                <span>共 4 項 ｜ 小計 NT$ 17,247 ｜ 單人合計 NT$ 7,833</span>
               </div>
               <div class="table-wrap">
                 <table>
@@ -4653,7 +4766,7 @@ Hokkaido Expressway Pass</td>
             <div class="exp-group">
               <div class="exp-group-head">
                 <h3>景點</h3>
-                <span>小計 NT$ 468 ｜ 單人合計 NT$ 468</span>
+                <span>共 3 項 ｜ 小計 NT$ 468 ｜ 單人合計 NT$ 468</span>
               </div>
               <div class="table-wrap">
                 <table>
@@ -4704,7 +4817,7 @@ Hokkaido Expressway Pass</td>
             <div class="exp-group">
               <div class="exp-group-head">
                 <h3>藥妝</h3>
-                <span>小計 NT$ 0 ｜ 單人合計 NT$ 0</span>
+                <span>共 8 項 ｜ 小計 NT$ 0 ｜ 單人合計 NT$ 0</span>
               </div>
               <div class="table-wrap">
                 <table>
@@ -4801,7 +4914,6 @@ Hokkaido Expressway Pass</td>
       </div>
 
       <div class="view-section" data-view-panel="prep">
-        <div class="info-card"><h3>行程地圖</h3><iframe src="https://www.google.com/maps/d/embed?mid=1islDipnpX5QEVldhFdV0qA0g27xe55g" referrerpolicy="no-referrer-when-downgrade" class="map-frame" loading="lazy"></iframe></div>
         <div class="info-card"><h3>VJW 與入境聯繫資料</h3><div class="vjw-list"><div class="vjw-row"><span>https://www.vjw.digital.go.jp/</span><button class="copy-btn" onclick="copyText('https://www.vjw.digital.go.jp/')">複製</button></div><div class="vjw-row"><span>抵達：2024/09/02</span><button class="copy-btn" onclick="copyText('抵達：2024/09/02')">複製</button></div><div class="vjw-row"><span>航空：IT</span><button class="copy-btn" onclick="copyText('航空：IT')">複製</button></div><div class="vjw-row"><span>航班號：234</span><button class="copy-btn" onclick="copyText('航班號：234')">複製</button></div><div class="vjw-row"><span>出發地：TAIPEI</span><button class="copy-btn" onclick="copyText('出發地：TAIPEI')">複製</button></div><div class="vjw-row"><span>郵政編碼：0400064</span><button class="copy-btn" onclick="copyText('郵政編碼：0400064')">複製</button></div><div class="vjw-row"><span>都道府：HOKKAIDO</span><button class="copy-btn" onclick="copyText('都道府：HOKKAIDO')">複製</button></div><div class="vjw-row"><span>市區町村：HAKODATE SHI</span><button class="copy-btn" onclick="copyText('市區町村：HAKODATE SHI')">複製</button></div><div class="vjw-row"><span>町字、番地：OTEMACHI</span><button class="copy-btn" onclick="copyText('町字、番地：OTEMACHI')">複製</button></div><div class="vjw-row"><span>酒店名：Tokyu Stay Hakodate Asaichi Akarinoyu</span><button class="copy-btn" onclick="copyText('酒店名：Tokyu Stay Hakodate Asaichi Akarinoyu')">複製</button></div><div class="vjw-row"><span>電話：81138277109</span><button class="copy-btn" onclick="copyText('電話：81138277109')">複製</button></div><div class="vjw-row"><span>個人基本資料填寫 + 規定確認勾選</span><button class="copy-btn" onclick="copyText('個人基本資料填寫 + 規定確認勾選')">複製</button></div></div></div><div class="info-card"><h3>行程參考資料</h3><ul class="ref-list"><li><a href="https://youtu.be/s-gK9AXv5rQ" target="_blank" rel="noopener">https://youtu.be/s-gK9AXv5rQ</a></li><li><a href="https://www.youtube.com/watch?v=z5txvT8pNpE" target="_blank" rel="noopener">https://www.youtube.com/watch?v=z5txvT8pNpE</a></li><li><a href="https://youtu.be/A63d11_ITrE" target="_blank" rel="noopener">https://youtu.be/A63d11_ITrE</a></li><li><a href="https://tw.news.yahoo.com/桃機餐飲24h不斷電-搭紅眼班機也能吃好料-041855835.html" target="_blank" rel="noopener">https://tw.news.yahoo.com/桃機餐飲24h不斷電-搭紅眼班機也能吃好料-041855835.html</a></li><li><a href="https://youtu.be/Jqd0lg1oFe8" target="_blank" rel="noopener">https://youtu.be/Jqd0lg1oFe8</a></li><li><a href="https://youtu.be/l4aANFEXs8Y" target="_blank" rel="noopener">https://youtu.be/l4aANFEXs8Y</a></li><li><a href="https://www.gltjp.com/zh-hant/article/item/20606/" target="_blank" rel="noopener">https://www.gltjp.com/zh-hant/article/item/20606/</a></li><li><a href="https://youtu.be/7n4IoE9kV60" target="_blank" rel="noopener">https://youtu.be/7n4IoE9kV60</a></li><li><a href="https://www.ptt.cc/bbs/sex/M.1598877858.A.621.html" target="_blank" rel="noopener">https://www.ptt.cc/bbs/sex/M.1598877858.A.621.html</a></li><li><a href="https://mimihan.tw/otaru/" target="_blank" rel="noopener">好像是滿美的咖啡廳參考:</a></li></ul></div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin: 20px 0 12px;">
           <h2 style="font-size: 1.15rem; margin: 0;">個人打包清單（各自勾選進度儲存在你的瀏覽器）</h2>
@@ -4830,9 +4942,45 @@ Hokkaido Expressway Pass</td>
   </div>
 
   <script>
-    const META = {"tripId":"3cbd94fa-1f20-46b0-b547-ce7a4cac21c0","title":"2024/09 日本 北海道 自駕6日遊"};
+    const META = {"tripId":"3cbd94fa-1f20-46b0-b547-ce7a4cac21c0","title":"2024/09 日本 北海道 自駕6日遊","startDate":"2024-09-02","totalDays":6};
+    const STATS = {"days":["Day01","Day02","Day03","Day04","Day05","Day06"],"timeByScope":{"ALL":{"交通／移動":1273,"覓食":885,"景點":2160,"住宿":360},"Day01":{"交通／移動":303,"覓食":55,"景點":340,"住宿":60},"Day02":{"覓食":350,"交通／移動":365,"景點":160,"住宿":60},"Day03":{"交通／移動":155,"景點":790,"住宿":180,"覓食":120},"Day04":{"交通／移動":450,"景點":410,"覓食":60,"住宿":60},"Day05":{"景點":400,"覓食":60},"Day06":{"景點":60,"覓食":240}},"expenses":[{"cat":"交通","count":18,"total":38633,"perPerson":16533},{"cat":"伴手禮","count":5,"total":0,"perPerson":0},{"cat":"住宿","count":4,"total":17247,"perPerson":7833},{"cat":"景點","count":3,"total":468,"perPerson":468},{"cat":"藥妝","count":8,"total":0,"perPerson":0}],"grandTotal":56348,"grandPerPerson":24834,"confirmedCount":38};
+    const ROUTE_MAP = null;
     const DETAILS = {"ffd5fcab-6624-40d2-8159-63eddffd4f85":{"title":"【景點】五稜郭塔 + 五稜郭公園","meta":"Day01 ｜ 17:30 ~ 18:00 ｜ 道南","html":"<p class=\"md-p\">停車位置:函館市五稜郭観光駐車場 <a href=\"https://maps.app.goo.gl/mjX57Jt8XBaVPHRh9\" target=\"_blank\" rel=\"noopener\">https://maps.app.goo.gl/mjX57Jt8XBaVPHRh9</a></p>"},"2b13d7a4-781d-4bdc-b595-754494d645a0":{"title":"【早餐】函館朝市","meta":"Day02 ｜ 08:00 ~ 09:00 ｜ 道南","html":"<p class=\"md-p\">不知道吃啥的話，可以考慮吉岡食堂 <a href=\"https://maps.app.goo.gl/AqcvEwwSb8NPk6gy9\" target=\"_blank\" rel=\"noopener\">https://maps.app.goo.gl/AqcvEwwSb8NPk6gy9</a></p>"},"tl_cb503d76-74e4-4d26-b579-a924aee18fc6":{"title":"【抵達】新千歲機場","meta":"Day01 ｜ 11:05 ~ 12:05 ｜ 交通 ｜ 道央","html":"<p class=\"md-p\" style=\"color:var(--muted);\">無額外備註內容</p>"},"tl_28fad0fa-ad5f-4688-994b-d0e04a6c2cb6":{"title":"【午餐】白樺山莊 新千歲機場店","meta":"Day01 ｜ 12:05 ~ 13:00 ｜ 覓食 ｜ 道央","html":"<p class=\"md-p\">吃札幌味噌拉麵</p><div class=\"md-link-wrap\" style=\"display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;\"><a class=\"md-link-btn\" style=\"background:#263042;border-color:#3b4861;color:#e2e8f0;\" href=\"https://youtu.be/qDBI-i9BZVs?t=102\" target=\"_blank\" rel=\"noopener\">參考資料</a></div>"},"tl_5dc45727-f9da-4359-b3f0-e49890e384e1":{"title":"開車 前往 五稜郭公園","meta":"Day01 ｜ 14:00 ~ 17:30 ｜ 交通 ｜ 移動中","html":"<p class=\"md-p\">約3小時30分鐘，271公里</p>"},"tl_fde18bb4-7e96-49c7-8ad2-c01bc65d2054":{"title":"【可選美食】鹽拉麵 味彩 本店","meta":"Day01 ｜ 17:30 ~ 18:00 ｜ 景點 ｜ 道南","html":"<p class=\"md-p\">如果有時間也有肚子<br/>可以考慮來吃吃看他的鹽味拉麵</p>"},"tl_ffd5fcab-6624-40d2-8159-63eddffd4f85":{"title":"【景點】五稜郭塔 + 五稜郭公園","meta":"Day01 ｜ 17:30 ~ 18:00 ｜ 景點 ｜ 道南","html":"<p class=\"md-p\">停車位置:<a href=\"https://maps.app.goo.gl/mjX57Jt8XBaVPHRh9\" target=\"_blank\" rel=\"noopener\">函館市五稜郭観光駐車場</a></p><hr class=\"md-hr\" /><p class=\"md-p\">停車位置:函館市五稜郭観光駐車場 <a href=\"https://maps.app.goo.gl/mjX57Jt8XBaVPHRh9\" target=\"_blank\" rel=\"noopener\">https://maps.app.goo.gl/mjX57Jt8XBaVPHRh9</a></p><div class=\"md-link-wrap\" style=\"display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;\"><a class=\"md-link-btn\" style=\"background:#263042;border-color:#3b4861;color:#e2e8f0;\" href=\"https://youtu.be/Ygr3LSBxV40?t=62\" target=\"_blank\" rel=\"noopener\">參考資料</a></div>"},"tl_45ef912c-ec62-45b9-987e-6f315db0aa88":{"title":"開車 前往 金森紅磚倉庫","meta":"Day01 ｜ 18:00 ~ 18:10 ｜ 交通 ｜ 移動中","html":"<p class=\"md-p\">約10分鐘，5.5公里</p>"},"tl_bdcf3607-d893-43bc-aa62-2e97539ea998":{"title":"【逛街】函館海鮮市場本店","meta":"Day01 ｜ 18:10 ~ 19:10 ｜ 景點 ｜ 道南","html":"<p class=\"md-p\" style=\"color:var(--muted);\">無額外備註內容</p>"},"tl_1d961dc9-5814-48bb-be7f-90b4c712bdca":{"title":"【逛街】金森紅磚倉庫","meta":"Day01 ｜ 18:10 ~ 19:10 ｜ 景點 ｜ 道南","html":"<p class=\"md-p\">停車位置:<a href=\"https://maps.app.goo.gl/foprJDVE6jDSKG1z5\" target=\"_blank\" rel=\"noopener\">タイムズ金森赤レンガ倉庫駐車場</a></p>"},"tl_5890498c-9508-4b24-9483-46185c49fbb6":{"title":"【晚餐】幸運小丑漢堡 海灣地區本店","meta":"Day01 ｜ 19:10 ~ 20:10 ｜ 景點 ｜ 道南","html":"<p class=\"md-p\">周邊共有3間店<br/>如果人太多可以考慮吃別間</p>"},"tl_d4c9bc6f-cafd-42eb-9b56-1fbbe2ee04b9":{"title":"【散步】二十間坂通","meta":"Day01 ｜ 20:10 ~ 20:20 ｜ 景點 ｜ 道南","html":"<p class=\"md-p\" style=\"color:var(--muted);\">無額外備註內容</p>"},"tl_c8bf9b10-1d76-4edc-b6f2-3ff90de3305d":{"title":"【景點】八幡坂","meta":"Day01 ｜ 20:20 ~ 20:30 ｜ 景點 ｜ 道南","html":"<p class=\"md-p\">一條適合拍照的道路</p>"},"tl_bd2073fb-4a8c-4f76-b301-0483071833a2":{"title":"【景點】船魂神社","meta":"Day01 ｜ 20:30 ~ 20:40 ｜ 景點 ｜ 道南","html":"<p class=\"md-p\">應該路過看一眼而已，這邊1700結束營業</p>"},"tl_70a89561-0182-4227-8c53-97bfe84214f7":{"title":"開車 前往 函館山觀景台","meta":"Day01 ｜ 20:40 ~ 20:50 ｜ 交通 ｜ 移動中","html":"<p class=\"md-p\">從停車場開車出發<br/>約13分鐘，5.3公里</p>"},"tl_79bc3d67-f806-49b1-8893-6fa96f3ab69a":{"title":"【宵夜】Restaurant Genova 夜景餐廳","meta":"Day01 ｜ 20:50 ~ 21:30 ｜ 景點 ｜ 道南","html":"<p class=\"md-p\">可選，看有沒有想邊吃飯邊賞景</p>"},"tl_b0bb0854-faca-4055-bdfe-1301e2c70351":{"title":"【景點】函館山觀景台","meta":"Day01 ｜ 21:30 ~ 22:00 ｜ 景點 ｜ 道南","html":"<p class=\"md-p\">北海道三大夜景之一<br/>纜車搭上山頂只需要3分鐘<br/>就是要等一下纜車<br/>22點是下山的末班纜車<br/>或是反正都租車了，就自己開上去<br/>停車位置:<a href=\"https://maps.app.goo.gl/hC5jtgXCE1jMD3va6\" target=\"_blank\" rel=\"noopener\">函館山展望台駐車場</a></p>"},"tl_863c8a9e-e1b9-48c7-832f-13fa6867405d":{"title":"開車 前往 東急STAY函館朝市 燈之湯","meta":"Day01 ｜ 22:00 ~ 22:13 ｜ 交通 ｜ 移動中","html":"<p class=\"md-p\">約13分鐘，7.4公里</p>"},"tl_d1ae06a2-e6ea-4a8e-8ad0-9895cc4937c5":{"title":"【住宿】東急STAY函館朝市 燈之湯","meta":"Day01 ｜ 22:13 ~ 睡覺 ｜ 住宿 ｜ 道南","html":"<p class=\"md-p\">有溫泉，景色好像不錯<br/>停車位置:<a href=\"https://maps.app.goo.gl/MzkAvJ988KPNdcjN9\" target=\"_blank\" rel=\"noopener\">函館大手町朝市横駐車場</a><br/>有跟旁邊的停車場合作，共38個停車位，一天1000日幣，不能預約，到時候可以問問看</p>"},"tl_2b13d7a4-781d-4bdc-b595-754494d645a0":{"title":"【早餐】函館朝市","meta":"Day02 ｜ 08:00 ~ 09:00 ｜ 覓食 ｜ 道南","html":"<p class=\"md-p\">不知道吃啥的話，可以考慮<a href=\"https://maps.app.goo.gl/AqcvEwwSb8NPk6gy9\" target=\"_blank\" rel=\"noopener\">吉岡食堂</a></p><hr class=\"md-hr\" /><p class=\"md-p\">不知道吃啥的話，可以考慮吉岡食堂 <a href=\"https://maps.app.goo.gl/AqcvEwwSb8NPk6gy9\" target=\"_blank\" rel=\"noopener\">https://maps.app.goo.gl/AqcvEwwSb8NPk6gy9</a></p>"},"tl_af7076cb-2560-4334-b0c0-3717ec15563b":{"title":"開車 前往 立待岬","meta":"Day02 ｜ 09:00 ~ 09:10 ｜ 交通 ｜ 移動中","html":"<p class=\"md-p\">約9分鐘，3.6公里</p>"},"tl_cf091ba6-336b-4642-8379-b9ae7879bc2e":{"title":"【景點】立待岬","meta":"Day02 ｜ 09:10~ 10:10 ｜ 覓食 ｜ 道南","html":"<p class=\"md-p\">停車位置:<a href=\"https://maps.app.goo.gl/fcqMMcyq1DkFh1X47\" target=\"_blank\" rel=\"noopener\">立待岬駐車場</a></p>"},"tl_062780b9-75af-4be8-96d8-0cc73b5ae89f":{"title":"開車 前往 洞爺湖吃午餐","meta":"Day02 ｜ 10:10 ~ 12:40 ｜ 交通 ｜ 移動中","html":"<p class=\"md-p\">約2小時30分鐘，167公里</p>"},"tl_4493fe8d-7f6c-4d80-b01f-83400f409bed":{"title":"【午餐】ラーメン 一本亭","meta":"Day02 ｜ 12:40 ~ 13:40 ｜ 覓食 ｜ 道央","html":"<p class=\"md-p\">可竣挑的拉麵店<br/>停車位置:洞爺湖 <a href=\"https://maps.app.goo.gl/VWYuTPAErkJX5Ddw9\" target=\"_blank\" rel=\"noopener\">駐車場</a></p>"},"tl_2195596d-242d-4ea1-8f0f-036fd74707ef":{"title":"【午餐】餐廳望羊蹄 レストラン望羊蹄","meta":"Day02 ｜ 12:50 ~ 13:40 ｜ 覓食 ｜ 道央","html":"<p class=\"md-p\">有漢堡排跟蛋包飯，看起來很讚<br/>如果吃得下再說<br/>停車位置:洞爺湖 <a href=\"https://maps.app.goo.gl/VWYuTPAErkJX5Ddw9\" target=\"_blank\" rel=\"noopener\">駐車場</a></p>"},"tl_156db270-fa16-41e5-80c3-3e68f299bcb8":{"title":"【景點】洞爺湖","meta":"Day02 ｜ 13:40 ~ 14:00 ｜ 景點 ｜ 道央","html":"<p class=\"md-p\">如果沒有要住宿的話，應該就不用特別安排過來，晚上有煙火<br/>若來看湖景，應該也不用待太久</p>"},"tl_003a695b-6646-42e3-a4cb-ebb12111f0a7":{"title":"開車 前往 羊之丘展望台","meta":"Day02 ｜ 14:00 ~ 16:00 ｜ 交通 ｜ 移動中","html":"<p class=\"md-p\">約2小時，100公里<br/>如果有要去定山溪的話，可以插在這裡<br/>因為回程會經過，不過羊之丘就要隔天了</p>"},"tl_672abe8e-7101-46c1-8e5c-7930a63c8038":{"title":"【景點】羊之丘展望台 (可選)","meta":"Day02 ｜ 16:00 ~ 17:00 ｜ 景點 ｜ 道央","html":"<p class=\"md-p\">只營業至17:00 九月好像到18:00<br/>於門口買門票即可免費停車<br/>停車位置：羊之丘展望台附設停車場</p><div class=\"md-link-wrap\" style=\"display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;\"><a class=\"md-link-btn\" style=\"background:#263042;border-color:#3b4861;color:#e2e8f0;\" href=\"https://bobby.tw/2024-01-16-2756/\" target=\"_blank\" rel=\"noopener\">參考資料</a></div>"},"tl_8b3d1d5a-8be8-4fd1-8386-69925bb5a91e":{"title":"開車 前往 なごやか亭","meta":"Day02 ｜ 17:00 ~ 17:10 ｜ 交通 ｜ 移動中","html":"<p class=\"md-p\">約6分鐘，3.1公里</p>"},"tl_05398f13-54b3-4b70-b959-f355fd9d912e":{"title":"【晚餐】なごやか亭 福住店","meta":"Day02 ｜ 17:10 ~ 18:10 ｜ 覓食 ｜ 道央","html":"<p class=\"md-p\">好像不錯的壽司店<br/>停車位置：店家自有停車場</p><div class=\"md-link-wrap\" style=\"display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;\"><a class=\"md-link-btn\" style=\"background:#263042;border-color:#3b4861;color:#e2e8f0;\" href=\"https://youtu.be/plk1IriabX0\" target=\"_blank\" rel=\"noopener\">參考資料</a></div>"},"tl_3e3316db-09f8-4a76-8fad-bc5124a911b5":{"title":"開車 前往 藻岩山","meta":"Day02 ｜ 18:10 ~ 18:40 ｜ 交通 ｜ 移動中","html":"<p class=\"md-p\">約25分鐘，13.4公里</p>"},"tl_9401c8bc-f771-4610-afb7-f31ca0016daf":{"title":"【景點】藻岩山 山頂展望台","meta":"Day02 ｜ 18:40 ~ 19:30 ｜ 景點 ｜ 道央","html":"<p class=\"md-p\">北海道三大夜景之一<br/>停在山腰，再轉搭登山車道觀景台<br/>停車位置：<a href=\"https://maps.app.goo.gl/ETP6ktAdVwJQXWmV6\" target=\"_blank\" rel=\"noopener\">藻岩山中腹駅前駐車場</a></p>"},"tl_c3e7b756-87bc-497d-b295-498fc21904ca":{"title":"開車 前往 旭山紀念公園","meta":"Day02 ｜ 19:30 ~ 20:00 ｜ 交通 ｜ 移動中","html":"<p class=\"md-p\">約25分鐘，12.8公里</p>"},"tl_31be1368-fc81-4b40-b852-750c3fff4a8c":{"title":"【景點】旭山紀念公園","meta":"Day02 ｜ 20:00 ~ 20:30 ｜ 景點 ｜ 道央","html":"<p class=\"md-p\">夜景公園<br/>停車位置：旭山記念公園 <a href=\"https://maps.app.goo.gl/PCE7eLkGZUH93wUe9\" target=\"_blank\" rel=\"noopener\">第1駐車場</a></p>"},"tl_0e99918a-3e84-4830-b3d5-eb55c91c6b58":{"title":"開車 前往 札幌蒙特利埃德爾霍夫酒店","meta":"Day02 ｜ 20:30 ~ 20:45 ｜ 交通 ｜ 移動中","html":"<p class=\"md-p\">約15分鐘，6.1公里</p>"},"tl_7de0f943-b06c-4351-b4e5-13ba4edd54a9":{"title":"【宵夜】炭火居酒屋 炎","meta":"Day02 ｜ 20:45 ｜ 覓食 ｜ 道央","html":"<p class=\"md-p\">可自由選擇</p>"},"tl_e65f86f8-d9a6-4488-ac77-6c75cd5a358a":{"title":"【住宿】札幌蒙特利埃德爾霍夫酒店","meta":"Day02 ｜ 20:45 ~ 睡覺 ｜ 住宿 ｜ 道央","html":"<p class=\"md-p\">可以找找看宵夜居酒屋要吃哪裡<br/>停車位置：飯店私人停車位(每日JPY 1500)</p>"},"tl_201e9990-fd68-4ef0-9a5a-039a08d09e7d":{"title":"開車 前往 小樽三角市場","meta":"Day03 ｜ 08:00 ~ 08:40 ｜ 交通 ｜ 移動中","html":"<p class=\"md-p\">約40分鐘，37.3公里</p>"},"tl_adbdb65f-ba12-49d4-92ff-f83d5ca5632c":{"title":"【早餐+逛街】小樽三角市場","meta":"Day03 ｜ 08:40 ~ 10:00 ｜ 景點 ｜ 道央","html":"<p class=\"md-p\">停車位置：<a href=\"https://maps.app.goo.gl/wRRwKpkkz79YAyF69\" target=\"_blank\" rel=\"noopener\">小樽グランドパーキング</a><br/>每小時JPY 200<br/>可以考慮吃：<a href=\"https://maps.app.goo.gl/xTnejE7dKyWDEnS76\" target=\"_blank\" rel=\"noopener\">瀧波商店(海鮮丼飯)</a></p>"},"tl_7bb7134f-dc15-4dc2-8b57-a1b95a748212":{"title":"【景點】船見坂","meta":"Day03 ｜ 10:00 ~ 12:00 ｜ 景點 ｜ 道央","html":"<p class=\"md-p\" style=\"color:var(--muted);\">無額外備註內容</p>"},"tl_7d67393f-c809-4ed7-9283-b0b33bfd9e5d":{"title":"【景點】龍宮神社","meta":"Day03 ｜ 11:00 ~ 12:00 ｜ 景點 ｜ 道央","html":"<p class=\"md-p\" style=\"color:var(--muted);\">無額外備註內容</p>"},"tl_aaf9769e-3a81-43d6-b082-93615cfb6da4":{"title":"【景點】舊手宮線","meta":"Day03 ｜ 11:10 ~ 12:00 ｜ 景點 ｜ 道央","html":"<p class=\"md-p\" style=\"color:var(--muted);\">無額外備註內容</p>"},"tl_c0015f71-4f16-4935-a608-260a33813862":{"title":"【景點】小樽運河","meta":"Day03 ｜ 11:20 ~ 12:00 ｜ 景點 ｜ 道央","html":"<p class=\"md-p\" style=\"color:var(--muted);\">無額外備註內容</p>"},"tl_ad4deb10-18de-4d65-b88e-bb4e4b580a14":{"title":"【午餐】小樽蕎麦屋 籔半","meta":"Day03 ｜ 11:30 ~ 12:00 ｜ 景點 ｜ 道央","html":"<p class=\"md-p\">感覺很不錯的蕎麥麵參考:https://youtu.be/xEfoDNI82Wo</p>"},"tl_c8b92434-fa03-434f-8ad5-cc247d7390c0":{"title":"走路 前往 小樽堺町通り商店街","meta":"Day03 ｜ 12:00 ~ 12:10 ｜ 交通 ｜ 移動中","html":"<p class=\"md-p\">約20分鐘， 1.5公里<br/>主要是在地圖上沒找到停車場<br/>如果有得停車，也是可以開車來</p>"},"tl_1aa8634e-f4ea-4a58-b172-ef10c027731e":{"title":"【購物】小樽堺町通り商店街","meta":"Day03 ｜ 12:10 ~ 14:00 ｜ 景點 ｜ 道央","html":"<p class=\"md-p\" style=\"color:var(--muted);\">無額外備註內容</p>"},"tl_b16e3999-307e-4f8f-ac14-ef73288fe1fb":{"title":"【甜點】ルタエ 總店","meta":"Day03 ｜ 12:30 ~ 14:00 ｜ 景點 ｜ 道央","html":"<p class=\"md-p\" style=\"color:var(--muted);\">無額外備註內容</p>"},"tl_59df4f60-035c-4305-88af-2cec77660b01":{"title":"【逛街】小樽音樂盒堂 本館","meta":"Day03 ｜ 13:00~ 14:00 ｜ 景點 ｜ 道央","html":"<p class=\"md-p\" style=\"color:var(--muted);\">無額外備註內容</p>"},"tl_a6647b0c-4510-4a4f-9b59-3b94c4bf949b":{"title":"開車 前往 旭展望台","meta":"Day03 ｜ 14:00 ~ 14:15 ｜ 交通 ｜ 移動中","html":"<p class=\"md-p\">約10分鐘， 3.4公里<br/>從停車場的距離計算(<a href=\"https://maps.app.goo.gl/wRRwKpkkz79YAyF69\" target=\"_blank\" rel=\"noopener\">小樽グランドパーキング</a>)</p>"},"tl_f2111265-38d4-47e9-b9f4-5a1b95fe492f":{"title":"【景點】旭展望台","meta":"Day03 ｜ 14:15 ~ 14:45  ｜ 景點 ｜ 道央","html":"<p class=\"md-p\" style=\"color:var(--muted);\">無額外備註內容</p>"},"tl_a648989b-d06c-46c2-a4cb-538ded1cc8c9":{"title":"開車 前往 小樽公園","meta":"Day03 ｜ 14:45 ~ 15:00 ｜ 交通 ｜ 移動中","html":"<p class=\"md-p\">約7分鐘， 2.7公里</p>"},"tl_1dda9217-df93-4fdd-864f-ff025cac515b":{"title":"【景點】小樽公園","meta":"Day03 ｜ 15:00 ~ 15:30 ｜ 景點 ｜ 道央","html":"<p class=\"md-p\">停車位置：<a href=\"https://maps.app.goo.gl/A2LP4VzzhpX2HQ3K6\" target=\"_blank\" rel=\"noopener\">小樽公園駐車場</a></p>"},"tl_ebf037ac-457e-4207-a519-b65e1e5e9669":{"title":"【景點】天上寺","meta":"Day03 ｜ 15:30 ~ 16:00 ｜ 景點 ｜ 道央","html":"<p class=\"md-p\">沒有得停車，所以先去小樽公園</p>"},"tl_0d4b898f-7287-4cf4-b95f-c60f72785c38":{"title":"開車 前往 小樽迎浜館","meta":"Day03 ｜ 16:00 ~ 16:15 ｜ 交通 ｜ 移動中","html":"<p class=\"md-p\">約14分鐘， 9公里</p>"},"tl_8418f7dc-d6cf-419e-bcdb-0507043ce2b7":{"title":"【住宿】小樽迎浜館","meta":"Day03 ｜ 17:00 ~ 19:00 ｜ 住宿 ｜ 道央","html":"<p class=\"md-p\">先check in<br/>然後看夕陽，最後再去小樽市區吃飯<br/>停車位置：看起來旁邊有空地能夠停車</p>"},"tl_4711713a-974e-4802-aa2f-c4c260288a84":{"title":"開車 前往 小樽 準備吃晚餐","meta":"Day03 ｜ 19:00 ~ 19:15 ｜ 交通 ｜ 移動中","html":"<p class=\"md-p\">約14分鐘， 9公里</p>"},"tl_f20a4067-6a5d-4c73-9dc1-314354a977f8":{"title":"【晚餐】若鶏時代 なると 本店","meta":"Day03 ｜ 19:15 ~ 20:15 ｜ 覓食 ｜ 道央","html":"<p class=\"md-p\">網路推薦噴汁炸雞<br/>停車位置：<a href=\"https://maps.app.goo.gl/wRRwKpkkz79YAyF69\" target=\"_blank\" rel=\"noopener\">小樽グランドパーキング</a><br/>每小時JPY 200</p>"},"tl_314192a3-6e8e-495f-b29d-ded0540bce9f":{"title":"【晚餐】伊勢鮨壽司","meta":"Day03 ｜ 19:15 ~ 20:15 ｜ 覓食 ｜ 道央","html":"<p class=\"md-p\">北海道米其林餐廳<br/>停車位置：<a href=\"https://maps.app.goo.gl/wRRwKpkkz79YAyF69\" target=\"_blank\" rel=\"noopener\">小樽グランドパーキング</a><br/>每小時JPY 200</p>"},"tl_7fb085bb-2911-4a55-b447-46dbad6582de":{"title":"開車 前往 天狗山觀景台","meta":"Day03 ｜ 20:15 ~ 20:40 ｜ 交通 ｜ 移動中","html":"<p class=\"md-p\">約19分鐘， 9.6公里</p>"},"tl_3858c34b-b15d-477a-a795-5e9830cb5461":{"title":"【夜景】天狗山觀景台","meta":"Day03 ｜ 20:40 ~ 21:40 ｜ 景點 ｜ 道央","html":"<p class=\"md-p\">北海道三大夜景之一<br/>停車位置：<a href=\"https://maps.app.goo.gl/bzYHd5TYGZ3P3sxM7\" target=\"_blank\" rel=\"noopener\">天狗山駐車場</a><br/>天狗山上也有餐廳，如果肚子裝的下<br/>也可以邊吃飯邊看景</p>"},"tl_963bd64f-27e5-47d9-992b-1b6a3bf11719":{"title":"開車 前往 小樽迎浜館","meta":"Day03 ｜ 21:40 ~ 22:00 ｜ 交通 ｜ 移動中","html":"<p class=\"md-p\">約14分鐘， 9公里</p>"},"tl_afb62d58-7bab-442d-8019-d86a3c659c6f":{"title":"【住宿】小樽迎浜館","meta":"Day03 ｜ 22:00 ~ 睡覺 ｜ 住宿 ｜ 道央","html":"<p class=\"md-p\">最後休息<br/>停車位置：看起來旁邊有空地能夠停車</p>"},"tl_bebce4ba-30f4-4402-820d-d01c120f0107":{"title":"開車 前往 朝市食堂","meta":"Day04 ｜ 07:40 ~ 08:00 ｜ 交通 ｜ 移動中","html":"<p class=\"md-p\">約15分鐘，9.1公里</p>"},"tl_0b9addc2-7c72-4b04-87aa-3bafe20a881b":{"title":"【早餐】朝市食堂 (Asaichi [Shokudo](https://maps.app.goo.gl/KBtGUtYub7cuCFobA))","meta":"Day04 ｜ 08:00 ~ 08:40 ｜ 景點 ｜ 道央","html":"<p class=\"md-p\" style=\"color:var(--muted);\">無額外備註內容</p>"},"tl_432f85e4-5c83-4795-a9ef-eb1f7a5e2972":{"title":"開車 前往 白金青池","meta":"Day04 ｜ 08:40 ~ 11:40 ｜ 交通 ｜ 移動中","html":"<p class=\"md-p\">約2小時52分鐘，180公里</p>"},"tl_31dace70-fa46-46d3-aec0-099b5863dd90":{"title":"【景點】白金青池","meta":"Day04 ｜ 11:40 ~ 12:10 ｜ 景點 ｜ 道北","html":"<p class=\"md-p\" style=\"color:var(--muted);\">無額外備註內容</p>"},"tl_f160868b-5cda-4600-a0af-7ae648c4c1b9":{"title":"開車 前往 十勝岳望岳台","meta":"Day04 ｜ 12:10 ~ 12:20 ｜ 交通 ｜ 移動中","html":"<p class=\"md-p\">約11分鐘，8.4公里</p>"},"tl_aba721e1-4793-4191-a647-6bef423279a9":{"title":"【景點】十勝岳望岳台","meta":"Day04 ｜ 12:20 ~ 12:40 ｜ 景點 ｜ 道北","html":"<p class=\"md-p\" style=\"color:var(--muted);\">無額外備註內容</p>"},"tl_47e8aeae-7a77-4961-9a6a-a6264e20ed63":{"title":"開車 前往 富良野農夫市集","meta":"Day04 ｜ 12:40 ~ 13:20 ｜ 交通 ｜ 移動中","html":"<p class=\"md-p\">約42分鐘， 36公里</p>"},"tl_8780c4c8-9a8b-4389-82de-059a05869080":{"title":"【午餐+逛街】富良野農夫市集","meta":"Day04 ｜ 13:20 ~ 14:00 ｜ 景點 ｜ 道北","html":"<p class=\"md-p\" style=\"color:var(--muted);\">無額外備註內容</p>"},"tl_48a9163e-b27b-4b53-9de6-c7509a66744b":{"title":"開車 前往 朝日ケ丘総合公園","meta":"Day04 ｜ 14:00 ~ 14:10 ｜ 交通 ｜ 移動中","html":"<p class=\"md-p\">約4分鐘， 1.5公里</p>"},"tl_079e3816-e391-43cc-9d95-5e885074e800":{"title":"【景點】朝日ケ丘総合公園","meta":"Day04 ｜ 14:10 ~ 15:00 ｜ 景點 ｜ 道北","html":"<p class=\"md-p\">如果有去十勝岳望岳台<br/>這個公園可以考慮不去</p>"},"tl_e2902eb8-f86f-47be-9050-887e851a52a1":{"title":"開車 前往 森林精靈露台","meta":"Day04 ｜ 15:00 ~ 15:10 ｜ 交通 ｜ 移動中","html":"<p class=\"md-p\">約5分鐘，3公里</p>"},"tl_cd59194f-233c-4d97-80f2-4bf3d97d92d7":{"title":"【景點】森林精靈露台","meta":"Day04 ｜ 15:10 ~ 16:00 ｜ 景點 ｜ 道北","html":"<p class=\"md-p\" style=\"color:var(--muted);\">無額外備註內容</p>"},"tl_f27dd73b-cc32-444a-98d1-9ddaccb7c107":{"title":"開車 前往 Orix 札幌南6條店","meta":"Day04 ｜ 16:00 ~ 18:20  ｜ 交通 ｜ 移動中","html":"<p class=\"md-p\">約2小時7分鐘，117公里<br/>還車7點結束營業，所以7點前到就好<br/>最好是可以抓在6點半以前</p>"},"tl_fd5275ee-1374-43fd-af4a-b4f94ac42d6b":{"title":"【還車】Orix 札幌南6條店","meta":"Day04 ｜ 18:00 ~ 18:30 ｜ 交通 ｜ 道央","html":"<p class=\"md-p\">要記得去加油，他旁邊有加油站apollostation <a href=\"https://maps.app.goo.gl/mtc4ECTR92wQQdvC8\" target=\"_blank\" rel=\"noopener\">セルフ南5条SS</a><br/>把車還了，接下來就靠大眾跟雙腿玩市區</p>"},"tl_0292892d-c0ae-4b86-a213-3a91d6321cbd":{"title":"走路 前往 札幌格蘭貝爾酒店","meta":"Day04 ｜ 18:30 ~ 18:40 ｜ 交通 ｜ 移動中","html":"<p class=\"md-p\">約10分鐘， 750公尺<br/>選的這間住宿離還車地不遠<br/>所以拖行李過去應該還好</p>"},"tl_19300e6e-aba6-45b4-b7cb-aca96a7a5ee7":{"title":"【逛街】自由行動","meta":"Day04 ｜ 18:40 ~ 隨意 ｜ 景點 ｜ 道央","html":"<p class=\"md-p\" style=\"color:var(--muted);\">無額外備註內容</p>"},"tl_7da11cfd-55b7-4067-93a0-d780c74d51a9":{"title":"【燒肉】トトリ","meta":"Day04 ｜ 19:00 ~ ｜ 覓食 ｜ 道央","html":"<p class=\"md-p\">可參考</p>"},"tl_c1c3e172-3714-45e3-a931-903ab45d8cb8":{"title":"【購物】狸小路","meta":"Day04 ｜ 20:00 ~  ｜ 景點 ｜ 道央","html":"<p class=\"md-p\" style=\"color:var(--muted);\">無額外備註內容</p>"},"tl_4e356378-fb22-4ffe-844e-f210001f445a":{"title":"【宵夜】居酒屋 原始焼き酒場ルンゴカーニバル本店 大通 牡蠣","meta":"Day04 ｜ 22:00 ~ ｜ 景點 ｜ 道央","html":"<p class=\"md-p\">(可選) 我看到牡蠣就先記下來了</p>"},"tl_d278612a-3830-404d-bee9-1a0d80b88a51":{"title":"【住宿】札幌格蘭貝爾酒店","meta":"Day04 ｜ 23:00 ~ 睡覺 ｜ 住宿 ｜ 道央","html":"<p class=\"md-p\" style=\"color:var(--muted);\">無額外備註內容</p>"},"tl_593bf1df-3ec4-4f2f-aa69-f065e329267f":{"title":"【早餐】ありんこ オーロラタウン店","meta":"Day05 ｜ 08:00 ~ ｜ 景點 ｜ 道央","html":"<p class=\"md-p\">手作飯糰店，感覺不錯</p>"},"tl_7ce6b75c-1c1e-4470-960f-1d75cfde4d8f":{"title":"【景點】北海道神宮","meta":"Day05 ｜ 09:00 ~ 10:00 ｜ 景點 ｜ 道央","html":"<p class=\"md-p\" style=\"color:var(--muted);\">無額外備註內容</p>"},"tl_1ab9beb8-9ffc-48b2-bd77-e552aac2a7a6":{"title":"【景點】大通公園","meta":"Day05 ｜ 10:00 ~ 10:40 ｜ 景點 ｜ 道央","html":"<p class=\"md-p\">札幌秋季豐收節 9/6~9/29<br/>在大通公園會有很多美食攤販<br/>我們剛好可以體驗第一天<br/>這樣看起來下午再來時間更剛好</p>"},"tl_8dea2676-95fe-4282-85d1-ea6cd46771fd":{"title":"【景點】札幌電視塔","meta":"Day05 ｜ 10:40 ~  ｜ 景點 ｜ 道央","html":"<p class=\"md-p\" style=\"color:var(--muted);\">無額外備註內容</p>"},"tl_2cbdd3d5-355f-4794-b833-cece04443f94":{"title":"【景點】札幌市時計台","meta":"Day05 ｜ 10:40 ~  ｜ 景點 ｜ 道央","html":"<p class=\"md-p\" style=\"color:var(--muted);\">無額外備註內容</p>"},"tl_1026968d-ee1e-4033-9799-3d972c52f003":{"title":"【晚餐】GRILL KITCHEN","meta":"Day05 ｜ 18:00 ~ ｜ 覓食 ｜ 道央","html":"<p class=\"md-p\">漢堡排</p>"},"tl_2e1ee7f6-fbe2-4081-b052-23a55861b1b6":{"title":"【景點】JR塔展望室T38","meta":"Day05 ｜ 19:00 ~ ｜ 景點 ｜ 道央","html":"<p class=\"md-p\">160公尺高空，欣賞城市美景</p>"},"tl_88087e4a-d0f5-4209-a55b-6f3795efd1b3":{"title":"【逛街】薄野","meta":"Day05 ｜ 20:00 ~  ｜ 景點 ｜ 道央","html":"<p class=\"md-p\" style=\"color:var(--muted);\">無額外備註內容</p>"},"tl_afe60248-a244-416d-bf00-dcb4de9fe8a0":{"title":"早上10點前要回到機場","meta":"Day06 ｜ 08:00 ~ 09:00 ｜ 景點 ｜ 道央","html":"<p class=\"md-p\">從札幌車站搭JR過去大約40分鐘<br/>大家都說新千歲機場很好逛<br/>考慮搭上8點的快速JR直接過去<br/>然後在那邊逛街+吃東西<br/>畢竟我們的飛機是12:05 時間可能比較少</p>"},"tl_8d608f13-e26c-4f2b-bf97-1c6326b52395":{"title":"【甜點】KINOTOYA Shinchitose Airport factory","meta":"Day06 ｜ 09:01 ｜ 覓食 ｜ 道央","html":"<p class=\"md-p\">有名的牛奶冰淇淋</p>"},"tl_589086d0-01dc-4191-8f29-4a410833cb3b":{"title":"【甜點】ROYCE' 巧克力世界","meta":"Day06 ｜ 09:01 ｜ 覓食 ｜ 道央","html":"<p class=\"md-p\">甜點、泡芙、蛋糕</p>"},"tl_1087d788-73d4-450e-8d78-4bf73242d621":{"title":"【美食】Calbee PLUS 新千歲機場店","meta":"Day06 ｜ 09:01 ｜ 覓食 ｜ 道央","html":"<p class=\"md-p\">炸洋芋片</p>"},"tl_9556c1da-2e72-415f-a3b9-736dcb60c266":{"title":"【美食】函太郎 新千歳機場店","meta":"Day06 ｜ 09:01 ｜ 覓食 ｜ 道央","html":"<p class=\"md-p\"><a href=\"https://youtu.be/OVRTo6wKdS4\" target=\"_blank\" rel=\"noopener\">https://youtu.be/OVRTo6wKdS4</a></p>"}};
     const boardGrid = document.getElementById('board-grid');
+    const boardTopScroll = document.getElementById('board-top-scroll');
+    const boardTopSpacer = document.getElementById('board-top-spacer');
+    let syncingScroll = false;
+
+    function updateTopScrollbar() {
+      if (!boardGrid || !boardTopScroll || !boardTopSpacer) return;
+      const isDesktop = window.innerWidth >= 768;
+      const isSingle = boardGrid.classList.contains('single-mode');
+      const hasOverflow = boardGrid.scrollWidth > boardGrid.clientWidth + 4;
+      if (isDesktop && !isSingle && hasOverflow) {
+        boardTopSpacer.style.width = boardGrid.scrollWidth + 'px';
+        boardTopScroll.classList.add('visible');
+        boardTopScroll.scrollLeft = boardGrid.scrollLeft;
+      } else {
+        boardTopScroll.classList.remove('visible');
+      }
+    }
+
+    if (boardGrid && boardTopScroll) {
+      boardTopScroll.addEventListener('scroll', () => {
+        if (syncingScroll) return;
+        syncingScroll = true;
+        boardGrid.scrollLeft = boardTopScroll.scrollLeft;
+        syncingScroll = false;
+      });
+      boardGrid.addEventListener('scroll', () => {
+        if (syncingScroll) return;
+        syncingScroll = true;
+        boardTopScroll.scrollLeft = boardGrid.scrollLeft;
+        syncingScroll = false;
+      });
+      window.addEventListener('resize', updateTopScrollbar);
+      setTimeout(updateTopScrollbar, 60);
+    }
 
     function openDetailModal(id) {
       const d = DETAILS[id];
@@ -4860,6 +5008,8 @@ Hokkaido Expressway Pass</td>
         params.set('view', viewName);
         history.replaceState(null, '', '#' + params.toString());
       }
+      if (viewName === 'itinerary') setTimeout(updateTopScrollbar, 20);
+      if (viewName === 'map') setTimeout(ensureStaticRouteMap, 40);
     }
 
     function activateDay(dayName, updateHash = true) {
@@ -4881,6 +5031,7 @@ Hokkaido Expressway Pass</td>
         params.set('day', dayName);
         history.replaceState(null, '', '#' + params.toString());
       }
+      setTimeout(updateTopScrollbar, 20);
     }
 
     // 每日折疊記憶（localStorage）
@@ -4949,10 +5100,356 @@ Hokkaido Expressway Pass</td>
       const v = params.get('view');
       const d = params.get('day');
       if (v) activateView(v, false);
-      if (d) activateDay(d, false);
+      if (d) {
+        activateDay(d, false);
+        return;
+      }
+      // 若網址無指定日期且今天正好在旅遊期間內，自動標記並跳到當天
+      if (!v && META.startDate) {
+        const m = String(META.startDate).match(/^(d{4})-(d{2})-(d{2})$/);
+        if (m) {
+          const startDt = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+          const now = new Date();
+          const todayDt = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+          const diffDays = Math.round((todayDt - startDt) / 86400000);
+          if (diffDays >= 0 && diffDays < (META.totalDays || 1)) {
+            const todayLabel = 'Day' + String(diffDays + 1).padStart(2, '0');
+            const tabEl = document.querySelector('.day-tab[data-day="' + todayLabel + '"]');
+            if (tabEl) {
+              tabEl.classList.add('is-today');
+              if (!tabEl.querySelector('.today-dot')) {
+                const dot = document.createElement('span');
+                dot.className = 'today-dot';
+                tabEl.prepend(dot);
+              }
+              activateDay(todayLabel, false);
+            }
+          }
+        }
+      }
     }
     window.addEventListener('hashchange', syncFromHash);
     syncFromHash();
+
+    // --- 統計數據 SVG 圓餅圖渲染 ---
+    const STAT_COLORS = {
+      '交通／移動': '#a78bfa',
+      '交通': '#a78bfa',
+      '景點': '#38bdf8',
+      '覓食': '#fbbf24',
+      '住宿': '#34d399',
+      '購物': '#f472b6',
+      '伴手禮': '#f472b6',
+      '藥妝': '#fb7185',
+      '其他': '#94a3b8',
+    };
+    const FALLBACK_PALETTE = ['#38bdf8', '#a78bfa', '#fbbf24', '#34d399', '#f472b6', '#fb923c', '#94a3b8'];
+
+    function buildDonutSvg(entries, centerMain, centerSub) {
+      const total = entries.reduce((s, e) => s + e.value, 0);
+      if (total <= 0) {
+        return '<div class="empty small" style="width:100%;">此範圍尚無統計資料</div>';
+      }
+      const r = 72;
+      const c = 2 * Math.PI * r;
+      let offset = 0;
+      const circles = entries.map((e, idx) => {
+        const frac = e.value / total;
+        const dash = frac * c;
+        const color = STAT_COLORS[e.label] || FALLBACK_PALETTE[idx % FALLBACK_PALETTE.length];
+        const seg = '<circle cx="100" cy="100" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="26" stroke-dasharray="' + dash.toFixed(2) + ' ' + (c - dash).toFixed(2) + '" stroke-dashoffset="' + (-offset).toFixed(2) + '" />';
+        offset += dash;
+        return seg;
+      }).join('');
+
+      const legend = entries.map((e, idx) => {
+        const pct = ((e.value / total) * 100).toFixed(1);
+        const color = STAT_COLORS[e.label] || FALLBACK_PALETTE[idx % FALLBACK_PALETTE.length];
+        return '<div class="legend-row">' +
+          '<div class="legend-left"><span class="legend-dot" style="background:' + color + '"></span><span>' + e.label + (e.sub ? ' <span style="color:var(--muted);font-size:0.76rem;">(' + e.sub + ')</span>' : '') + '</span></div>' +
+          '<div class="legend-val"><strong>' + e.display + '</strong><span class="legend-pct">' + pct + '%</span></div>' +
+        '</div>';
+      }).join('');
+
+      return '<div class="pie-svg-wrap">' +
+        '<svg viewBox="0 0 200 200" width="200" height="200" style="transform:rotate(-90deg);">' +
+          '<circle cx="100" cy="100" r="' + r + '" fill="none" stroke="#1e293b" stroke-width="26" />' +
+          circles +
+        '</svg>' +
+        '<div class="pie-center"><strong>' + centerMain + '</strong><span>' + centerSub + '</span></div>' +
+      '</div>' +
+      '<div class="pie-legend">' + legend + '</div>';
+    }
+
+    function fmtHours(mins) {
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      if (h > 0 && m > 0) return h + 'h ' + m + 'm';
+      if (h > 0) return h + ' 小時';
+      return m + ' 分';
+    }
+
+    function renderTimeStats(scope) {
+      const pillsEl = document.getElementById('stats-time-pills');
+      const chartEl = document.getElementById('stats-time-chart');
+      if (!pillsEl || !chartEl) return;
+      const scopes = ['ALL'].concat(STATS.days || []);
+      pillsEl.innerHTML = scopes.map(s =>
+        '<button type="button" class="stats-pill ' + (s === scope ? 'active' : '') + '" data-scope="' + s + '" onclick="renderTimeStats(this.dataset.scope)">' + (s === 'ALL' ? '整個行程' : s) + '</button>'
+      ).join('');
+      const map = (STATS.timeByScope && STATS.timeByScope[scope]) || {};
+      const entries = Object.entries(map)
+        .filter(([, v]) => v > 0)
+        .sort((a, b) => b[1] - a[1])
+        .map(([label, mins]) => ({ label, value: mins, display: fmtHours(mins) }));
+      const totalMins = entries.reduce((s, e) => s + e.value, 0);
+      chartEl.innerHTML = buildDonutSvg(entries, fmtHours(totalMins), scope === 'ALL' ? '全行程時數' : scope + ' 時數');
+    }
+
+    function renderExpenseStats(mode) {
+      const chartEl = document.getElementById('stats-exp-chart');
+      if (!chartEl) return;
+      document.querySelectorAll('#stats-exp-pills .stats-pill').forEach(b => {
+        b.classList.toggle('active', b.dataset.expMode === mode);
+      });
+      const entries = (STATS.expenses || [])
+        .map(item => ({
+          label: item.cat,
+          sub: item.count + ' 項',
+          value: mode === 'perPerson' ? item.perPerson : item.total,
+          display: 'NT$ ' + Number(mode === 'perPerson' ? item.perPerson : item.total).toLocaleString(),
+        }))
+        .filter(e => e.value > 0)
+        .sort((a, b) => b.value - a.value);
+      const sum = mode === 'perPerson' ? STATS.grandPerPerson : STATS.grandTotal;
+      chartEl.innerHTML = buildDonutSvg(entries, 'NT$ ' + Number(sum || 0).toLocaleString(), mode === 'perPerson' ? '單人合計' : '總計 (' + STATS.confirmedCount + ' 項)');
+    }
+
+    renderTimeStats('ALL');
+    renderExpenseStats('total');
+
+    // 靜態頁「景點地圖」多色分段路線渲染（Leaflet）
+    const MAP_SEG_COLORS = ['#2563eb','#ea580c','#059669','#7c3aed','#db2777','#ca8a04','#0891b2','#e11d48','#4f46e5','#65a30d'];
+    let staticMapInst = null;
+    let staticMapGroup = null;
+    let staticMarkersById = {};
+    let staticActiveLayerId = '';
+    let staticHighlightSeg = null;
+    let staticActivePointId = '';
+
+    function fmtMapKm(m) {
+      if (!m || m <= 0) return '0 km';
+      return m < 1000 ? Math.round(m) + ' m' : (m / 1000).toFixed(1) + ' km';
+    }
+    function fmtMapDur(s) {
+      if (!s || s <= 0) return '0 分';
+      const mins = Math.round(s / 60);
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      if (h > 0 && m > 0) return h + ' 小時 ' + m + ' 分';
+      if (h > 0) return h + ' 小時';
+      return m + ' 分';
+    }
+    function escMap(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function setStaticMapMode(mode) {
+      document.querySelectorAll('.map-mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mapMode === mode));
+      const rw = document.getElementById('static-map-routes-wrap');
+      const ew = document.getElementById('static-map-embed-wrap');
+      if (rw) rw.style.display = mode === 'routes' ? 'block' : 'none';
+      if (ew) ew.style.display = mode === 'embed' ? 'block' : 'none';
+      if (mode === 'routes') setTimeout(ensureStaticRouteMap, 40);
+    }
+
+    function ensureStaticRouteMap() {
+      if (!ROUTE_MAP || !Array.isArray(ROUTE_MAP.layers) || ROUTE_MAP.layers.length === 0) return;
+      if (typeof L === 'undefined') return;
+      const el = document.getElementById('static-route-map');
+      if (!el) return;
+      if (!staticMapInst) {
+        staticMapInst = L.map(el, { zoomControl: true }).setView([35.6812, 139.7671], 10);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(staticMapInst);
+        staticMapGroup = L.layerGroup().addTo(staticMapInst);
+        staticActiveLayerId = ROUTE_MAP.layers[0].id;
+        renderStaticMapLayer(staticActiveLayerId);
+      } else {
+        staticMapInst.invalidateSize();
+      }
+    }
+
+    function focusStaticMapSeg(segIdx) {
+      const unselect = staticHighlightSeg === segIdx;
+      staticHighlightSeg = unselect ? null : segIdx;
+      staticActivePointId = '';
+      renderStaticMapLayer(staticActiveLayerId, !unselect);
+      if (!unselect && staticMapInst) {
+        const layer = ROUTE_MAP.layers.find(l => l.id === staticActiveLayerId);
+        const seg = layer && layer.segments && layer.segments[segIdx];
+        if (seg && seg.coords && seg.coords.length >= 2) {
+          staticMapInst.fitBounds(L.latLngBounds(seg.coords), { padding: [50, 50], maxZoom: 16, animate: true });
+        }
+      }
+    }
+
+    function focusStaticMapPoint(ptId) {
+      if (!ROUTE_MAP || !staticMapInst) return;
+      const layer = ROUTE_MAP.layers.find(l => l.id === staticActiveLayerId);
+      const pt = layer && (layer.points || []).find(p => p.id === ptId);
+      if (!pt) return;
+      staticActivePointId = ptId;
+      if (staticHighlightSeg !== null) {
+        staticHighlightSeg = null;
+        renderStaticMapLayer(staticActiveLayerId, true);
+      } else {
+        document.querySelectorAll('#static-map-sidebar .map-pt-row').forEach(row => {
+          row.classList.toggle('active', row.dataset.ptId === ptId);
+        });
+      }
+      staticMapInst.setView([pt.lat, pt.lng], 16, { animate: true });
+      setTimeout(() => {
+        if (staticMarkersById[ptId]) staticMarkersById[ptId].openPopup();
+      }, 180);
+    }
+
+    function renderStaticMapLayer(layerId, keepBounds) {
+      if (!ROUTE_MAP || !staticMapInst || !staticMapGroup) return;
+      const layer = ROUTE_MAP.layers.find(l => l.id === layerId) || ROUTE_MAP.layers[0];
+      if (!layer) return;
+      const sameLayer = staticActiveLayerId === layer.id;
+      if (!sameLayer) {
+        staticHighlightSeg = null;
+        staticActivePointId = '';
+      }
+      staticActiveLayerId = layer.id;
+
+      // 1. 圖層按鈕
+      const tabsEl = document.getElementById('static-map-layer-tabs');
+      if (tabsEl) {
+        tabsEl.innerHTML = ROUTE_MAP.layers.map(l => {
+          const cnt = (l.points || []).filter(p => p.enabled !== false).length;
+          return '<button type="button" class="day-tab ' + (l.id === layer.id ? 'active' : '') + '" data-layer-id="' + escMap(l.id) + '" onclick="renderStaticMapLayer(this.dataset.layerId)">' + escMap(l.name) + '<span class="badge">' + cnt + '</span></button>';
+        }).join('');
+      }
+
+      // 2. 地圖圖層
+      staticMapGroup.clearLayers();
+      staticMarkersById = {};
+      const boundsPts = [];
+      const activePts = (layer.points || []).filter(p => p.enabled !== false);
+
+      if (layer.connectRoute && Array.isArray(layer.segments)) {
+        const hasSelection = staticHighlightSeg !== null;
+        const orderedSegs = layer.segments
+          .map((seg, idx) => ({ seg: seg, idx: idx }))
+          .sort((a, b) => (staticHighlightSeg === a.idx ? 1 : 0) - (staticHighlightSeg === b.idx ? 1 : 0));
+
+        orderedSegs.forEach(({ seg, idx }) => {
+          const color = MAP_SEG_COLORS[idx % MAP_SEG_COLORS.length];
+          const isHi = staticHighlightSeg === idx;
+          if (!seg.coords || seg.coords.length < 2) return;
+          L.polyline(seg.coords, {
+            color: '#ffffff',
+            weight: isHi ? 12 : hasSelection ? 5 : 7,
+            opacity: hasSelection && !isHi ? 0.25 : 0.92,
+            lineCap: 'round',
+            lineJoin: 'round'
+          }).addTo(staticMapGroup);
+          L.polyline(seg.coords, {
+            color: color,
+            weight: isHi ? 7 : hasSelection ? 3 : 4,
+            opacity: hasSelection && !isHi ? 0.22 : 0.98,
+            dashArray: seg.isFallback ? '8 8' : undefined,
+            lineCap: 'round',
+            lineJoin: 'round'
+          }).on('click', () => focusStaticMapSeg(idx)).addTo(staticMapGroup);
+
+          if (!hasSelection || isHi) {
+            const mid = seg.coords[Math.floor(seg.coords.length / 2)];
+            const modeLabel = seg.travelMode === 'walk' ? '走路' : '開車';
+            const lbl = L.divIcon({
+              className: 'route-seg-label-clean',
+              html: '<div style="display:inline-block;width:max-content;background:#0f172a;color:#f8fafc;border:2px solid ' + color + ';border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,0.45);transform:translate(-50%,-50%);">第' + (idx + 1) + '段 · ' + modeLabel + ' ' + fmtMapKm(seg.distanceMeters) + '</div>',
+              iconSize: undefined,
+              iconAnchor: [0, 0]
+            });
+            L.marker(mid, { icon: lbl, zIndexOffset: isHi ? 1000 : 100 }).on('click', () => focusStaticMapSeg(idx)).addTo(staticMapGroup);
+          }
+          seg.coords.forEach(c => boundsPts.push(c));
+        });
+      }
+
+      activePts.forEach((pt, i) => {
+        const color = MAP_SEG_COLORS[i % MAP_SEG_COLORS.length];
+        const isEndpoint = staticHighlightSeg !== null && (i === staticHighlightSeg || i === staticHighlightSeg + 1);
+        const dimmed = staticHighlightSeg !== null && !isEndpoint;
+        const icon = L.divIcon({
+          className: 'route-point-marker',
+          html: '<div style="width:26px;height:26px;border-radius:999px;background:#0f172a;color:#fff;border:2.5px solid ' + color + ';display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,0.5);opacity:' + (dimmed ? '0.45' : '1') + ';">' + (i + 1) + '</div>',
+          iconSize: [26, 26],
+          iconAnchor: [13, 13]
+        });
+        const m = L.marker([pt.lat, pt.lng], { icon: icon, zIndexOffset: isEndpoint ? 900 : 0 }).addTo(staticMapGroup);
+        staticMarkersById[pt.id] = m;
+        m.bindPopup('<div style="min-width:150px;"><div style="font-weight:700;font-size:13px;color:#0f172a;margin-bottom:4px;">#' + (i + 1) + ' ' + escMap(pt.name) + '</div><a href="https://www.google.com/maps/search/?api=1&query=' + pt.lat + ',' + pt.lng + '" target="_blank" rel="noopener" style="font-size:12px;color:#2563eb;font-weight:600;">在 Google Maps 開啟 ↗</a></div>');
+        boundsPts.push([pt.lat, pt.lng]);
+      });
+
+      if (!keepBounds && boundsPts.length > 0) {
+        staticMapInst.fitBounds(L.latLngBounds(boundsPts), { padding: [36, 36], maxZoom: 15 });
+      }
+
+      // 3. 右側清單（維持同圖層捲動位置，避免點擊後彈回最上方）
+      const sideEl = document.getElementById('static-map-sidebar');
+      if (sideEl) {
+        const prevListEl = sideEl.querySelector('.map-side-list');
+        const prevScrollTop = sameLayer && prevListEl ? prevListEl.scrollTop : 0;
+        const navUrl = activePts.length > 1
+          ? 'https://www.google.com/maps/dir/' + activePts.slice(0, 10).map(p => p.lat + ',' + p.lng).join('/')
+          : activePts.length === 1
+          ? 'https://www.google.com/maps/search/?api=1&query=' + activePts[0].lat + ',' + activePts[0].lng
+          : '';
+        const segByFrom = {};
+        (layer.segments || []).forEach((s, idx) => { segByFrom[s.fromId] = { idx: idx, seg: s }; });
+
+        const listHtml = activePts.map((pt, i) => {
+          const color = MAP_SEG_COLORS[i % MAP_SEG_COLORS.length];
+          const segInfo = segByFrom[pt.id];
+          let segHtml = '';
+          if (segInfo) {
+            const sc = MAP_SEG_COLORS[segInfo.idx % MAP_SEG_COLORS.length];
+            const isWalk = segInfo.seg.travelMode === 'walk';
+            segHtml = '<button type="button" class="map-seg-btn ' + (staticHighlightSeg === segInfo.idx ? 'active' : '') + '" data-seg-idx="' + segInfo.idx + '" onclick="focusStaticMapSeg(Number(this.dataset.segIdx))">' +
+              '<span style="display:flex;align-items:center;gap:6px;"><span class="map-seg-dot" style="background:' + sc + ';"></span>第 ' + (segInfo.idx + 1) + ' 段（' + (segInfo.idx + 1) + '→' + (segInfo.idx + 2) + '）' + (segInfo.seg.isFallback ? '・直線' : '') + '<span class="map-mode-badge ' + (isWalk ? 'walk' : 'car') + '">' + (isWalk ? '走路' : '開車') + '</span></span>' +
+              '<span style="color:var(--accent);font-family:monospace;">' + fmtMapKm(segInfo.seg.distanceMeters) + ' · ' + fmtMapDur(segInfo.seg.durationSeconds) + '</span>' +
+            '</button>';
+          }
+          return '<button type="button" class="map-pt-row ' + (staticActivePointId === pt.id ? 'active' : '') + '" data-pt-id="' + escMap(pt.id) + '" onclick="focusStaticMapPoint(this.dataset.ptId)"><span class="map-pt-num" style="border-color:' + color + ';">' + (i + 1) + '</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escMap(pt.name) + '</span></button>' + segHtml;
+        }).join('');
+
+        sideEl.innerHTML =
+          '<div class="map-side-head">' +
+            '<div style="font-weight:700;font-size:0.95rem;">' + escMap(layer.name) + '</div>' +
+            (layer.connectRoute
+              ? '<div class="map-side-stats">' +
+                  '<div class="map-side-stat">當日總距離<strong>' + fmtMapKm(layer.totalDistanceMeters) + '</strong></div>' +
+                  '<div class="map-side-stat">預估總移動時間<strong style="color:#34d399;">' + fmtMapDur(layer.totalDurationSeconds) + '</strong></div>' +
+                '</div>'
+              : '<div style="font-size:0.78rem;color:var(--muted);margin:6px 0;">此圖層為純地點標記</div>') +
+            (navUrl ? '<a class="map-nav-link" href="' + navUrl + '" target="_blank" rel="noopener">在 Google Maps 開啟多點導航 ↗</a>' : '') +
+          '</div>' +
+          '<div class="map-side-list">' + listHtml + '</div>';
+
+        const newListEl = sideEl.querySelector('.map-side-list');
+        if (newListEl && prevScrollTop > 0) {
+          newListEl.scrollTop = prevScrollTop;
+        }
+      }
+    }
 
     function openLightbox(src) {
       document.getElementById('lightbox-img').src = src;
@@ -4981,6 +5478,94 @@ Hokkaido Expressway Pass</td>
         el.checked = el.dataset.defaultChecked === '1';
       });
     }
+
+    // 花費與統計數字 Count-Up 動畫（Starts counting: Middle, Speed: Normal, Feel: Smooth, One after another: on）
+    (function initCountUpNumbers() {
+      const els = Array.from(document.querySelectorAll('.countup-num'));
+      if (els.length === 0) return;
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const fmt = (el, val) => (el.dataset.prefix || '') + Math.round(val).toLocaleString() + (el.dataset.suffix || '');
+
+      if (reduced || typeof IntersectionObserver === 'undefined') {
+        els.forEach(el => {
+          const valSpan = el.querySelector('.cu-val');
+          if (valSpan) valSpan.textContent = fmt(el, Number(el.dataset.target || 0));
+        });
+        return;
+      }
+
+      const DURATION = 1200;
+      const STEP_DELAY = 90;
+      const MAX_DELAY = 450;
+      let batchIdx = 0;
+      let batchTimer = null;
+
+      function nextDelay() {
+        const d = Math.min(batchIdx * STEP_DELAY, MAX_DELAY);
+        batchIdx++;
+        if (batchTimer) clearTimeout(batchTimer);
+        batchTimer = setTimeout(() => { batchIdx = 0; batchTimer = null; }, 50);
+        return d;
+      }
+
+      function stopEl(el) {
+        if (el._cuTimer) { clearTimeout(el._cuTimer); el._cuTimer = null; }
+        if (el._cuRaf) { cancelAnimationFrame(el._cuRaf); el._cuRaf = null; }
+      }
+
+      function startEl(el, delay) {
+        stopEl(el);
+        const target = Number(el.dataset.target || 0);
+        const valSpan = el.querySelector('.cu-val');
+        if (!valSpan) return;
+        valSpan.textContent = fmt(el, 0);
+        const run = () => {
+          const start = performance.now();
+          const tick = (now) => {
+            const p = Math.min(1, (now - start) / DURATION);
+            const eased = 1 - Math.pow(1 - p, 3);
+            valSpan.textContent = fmt(el, target * eased);
+            if (p < 1) {
+              el._cuRaf = requestAnimationFrame(tick);
+            } else {
+              el._cuRaf = null;
+              valSpan.textContent = fmt(el, target);
+            }
+          };
+          el._cuRaf = requestAnimationFrame(tick);
+        };
+        if (delay > 0) {
+          el._cuTimer = setTimeout(run, delay);
+        } else {
+          run();
+        }
+      }
+
+      els.forEach(el => {
+        el._cuInView = false;
+        const valSpan = el.querySelector('.cu-val');
+        if (valSpan) valSpan.textContent = fmt(el, 0);
+      });
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const el = entry.target;
+          if (entry.isIntersecting) {
+            if (!el._cuInView) {
+              el._cuInView = true;
+              startEl(el, nextDelay());
+            }
+          } else if (el._cuInView) {
+            el._cuInView = false;
+            stopEl(el);
+            const valSpan = el.querySelector('.cu-val');
+            if (valSpan) valSpan.textContent = fmt(el, 0);
+          }
+        });
+      }, { root: null, rootMargin: '0px 0px -25% 0px', threshold: 0.1 });
+
+      els.forEach(el => io.observe(el));
+    })();
   </script>
 </body>
 </html>
