@@ -8,5 +8,5 @@
 
 - 2024/09 日本 北海道 自駕6日遊：https://trip.ldfun.tw/2024-09-hokkaido/
 - 2025/11 日本 神戶姬路岡山有馬 自由行6日遊：https://trip.ldfun.tw/2025-11-kobe/
-- 2026/11 日本 東京自駕六日遊 橫濱 箱根 河口湖：https://trip.ldfun.tw/2026-11-tokyo/
+- 2026/11 日本 東京 自駕6日遊 (橫濱 箱根 河口湖)：https://trip.ldfun.tw/2026-11-tokyo/
 <!-- TRAVEL_PLANS_LIST_END -->
